@@ -1,0 +1,43 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/LotLayout"
+  headers:
+    - name: Content-Type
+      value: multipart/form-data
+  body:
+    type: multipart-form
+    data:
+      - name: lotNo
+        type: text
+        value: L0012
+      - name: sequenceNo
+        type: text
+        value: "1"
+      - name: descs
+        type: text
+        value: Test123
+      - name: remarks
+        type: text
+        value: ""
+        disabled: true
+      - name: file
+        type: file
+        value:
+          - /C:/Users/HYPE AMD/Downloads/images (2).jpg
+      - name: lastUpdateStamp
+        type: text
+        value: AAAAACk3ZAY=
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

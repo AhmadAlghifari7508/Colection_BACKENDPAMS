@@ -1,0 +1,30 @@
+info:
+  name: GetLookup Lot
+  type: http
+  seq: 9
+
+http:
+  method: GET
+  url: "{{base_Url}}/api/GetLookup/TNLotInContract?page=1&pageSize=20&search=&applicationNo=PSLOE/WTC/26/01/003"
+  params:
+    - name: page
+      value: "1"
+      type: query
+    - name: pageSize
+      value: "20"
+      type: query
+    - name: search
+      value: ""
+      type: query
+    - name: applicationNo
+      value: PSLOE/WTC/26/01/003
+      type: query
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,97 @@
+info:
+  name: NoteContract / Leased Aggrement
+  type: folder
+  seq: 16
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar  
+    R = Required  
+    DT = DateTime  
+    D = Decimal  
+    NN = Not Null  
+    AN = Allow Nulls  
+    T = Text
+
+    ApplicationNo = V(20), R  
+    ApplicationDate = DT, R
+
+    OldApplicationNo = V(20), AN
+
+    ContractNo = V(30), AN  
+    ContractDate = DT, AN  
+    ContractSignedNo = V(30), AN  
+    ContractSignedDate = DT, AN
+
+    LOINo = V(30), AN  
+    LOIDate = DT, R  
+    LOISignedNo = V(30), AN  
+    LOISignedDate = DT, AN
+
+    CustomerType = V(1), R
+
+    CurrencyCd = V(4), AN  
+    ContractAmt = D, NN
+
+    PeggingRate = V(1), NN  
+    ProfitShareType = V(1), NN
+
+    ContactId = V(20), R  
+    ReferenceNo = V(60), NN
+
+    MarketingId = V(20), AN  
+    ReferralFeeAmt = D, AN
+
+    StartDate = DT, R  
+    EndDate = DT, R
+
+    LotThemeCd = V(5), AN  
+    LotClassSequenceNo = D, AN  
+    LotCategorySequenceNo = D, AN
+
+    ChargeArea = V(1), NN  
+    SolicitorId = V(20), AN  
+    MediaCd = V(5), AN
+
+    DebtorCd = V(10), R
+
+    UtilitiesStartDate = DT, R  
+    UtilitiesEndDate = DT, R
+
+    RentalComm = DT, AN  
+    ServiceComm = DT, AN  
+    SinkingComm = DT, AN
+
+    AvailableDate = DT, AN  
+    RenewalDate = DT, AN  
+    FirstRenewal = DT, AN  
+    SecondRenewal = DT, AN
+
+    NextReviewDate = DT, AN  
+    HandOverDate = DT, AN
+
+    FitOutFromDate = DT, AN  
+    FitOutToDate = DT, AN
+
+    OpeningDate = DT, AN
+
+    OperatingFromHour = V(5), AN  
+    OperatingToHour = V(5), AN
+
+    ReasonCd = V(5), AN  
+    ReasonDescs = V(150), NN
+
+    TerminatedBy = V(10), AN  
+    TerminatedDate = DT, AN
+
+    ProgressCd = V(8), AN
+
+    ContractStatus = V(1), AN  
+    Status = V(1), NN
+
+    LotList = V, NN  
+    Remarks = V, NN
+  type: text/markdown

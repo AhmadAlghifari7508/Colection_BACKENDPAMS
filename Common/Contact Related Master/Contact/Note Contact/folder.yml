@@ -1,0 +1,44 @@
+info:
+  name: Note Contact
+  type: folder
+  seq: 5
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar  
+    R = Required  
+    DT = DateTime  
+    D = Decimal  
+    NN = Not Null  
+    AN = Allow Nulls  
+    T = Text
+
+    ContactID = V(20), R
+
+    ContactClassCd = V(5), R
+
+    ParentID = V(20), AN
+
+    Category = V(1), NN
+
+    Government = V(1), NN
+
+    Name = V(50), R
+
+    Website = V(50), NN
+
+    TaxNo = V(30), R
+
+    TaxReferenceNo = V(30), NN
+
+    TaxRegistrationDate = DT, AN
+
+    TaxCollectable = V(1), NN
+
+    Remarks = T, NN
+
+    Untuk GetLookup ParentId di saat Edit, isi param ContactId dari ContactId user yang ingin mengedit, fungs nya untuk <> ContactId dari user yg ingin mengedit.
+  type: text/markdown

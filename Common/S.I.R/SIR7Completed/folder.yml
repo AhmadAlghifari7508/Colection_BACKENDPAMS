@@ -1,0 +1,7 @@
+info:
+  name: SIR7Completed
+  type: folder
+  seq: 9
+
+request:
+  auth: inherit

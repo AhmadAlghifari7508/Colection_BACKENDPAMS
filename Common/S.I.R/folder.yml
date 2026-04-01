@@ -1,0 +1,7 @@
+info:
+  name: S.I.R
+  type: folder
+  seq: 4
+
+request:
+  auth: inherit

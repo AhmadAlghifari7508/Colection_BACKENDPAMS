@@ -1,0 +1,35 @@
+info:
+  name: Component Detail Copy
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_url}}/api/MUDataAccess/components-detail?meterTypeCd=TEST005"
+  headers:
+    - name: Content-Type
+      value: application/json
+  params:
+    - name: meterTypeCd
+      value: TEST005
+      type: query
+      description: WAJIB
+    - name: meterCd
+      value: ""
+      type: query
+      description: saat edit aja
+      disabled: true
+  body:
+    type: json
+    data: ""
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "- chargeType = (F)Fix dan (P)Percentage"

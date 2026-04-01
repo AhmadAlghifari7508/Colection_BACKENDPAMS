@@ -1,0 +1,31 @@
+info:
+  name: Delete detail
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{base_url}}/api/MeterClass/detail"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: "{\r
+
+      \    \"MeterClassCd\" : \"BT88\",\r
+
+      \    \"meterComponentCd\": \"RRJ\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk16qQ=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,30 @@
+info:
+  name: Post Meter Readingnya, jadi status P
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{base_url}}/api/meterusageposting"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"PostingDate\": \"2026-01-26\",\r
+
+      \    \"MeterReadingNos\": [\r
+
+      \        \"EL-ENG/13/04/001\"\r
+
+      \        //,\"\"\r
+
+      \    ]\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

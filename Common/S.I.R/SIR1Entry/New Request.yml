@@ -1,0 +1,42 @@
+info:
+  name: New Request
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{base_url}}/api/SIR1Entry"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"subPortfolioCd\": \"001\",\r
+
+      \    // \"sirNo\": \"(Auto Number)\"\r
+
+      \    // \"sirDate\": \"DateTime.Now\"\r
+
+      \    \"requestName\": \"DANUH\",\r
+
+      \    \"referenceNo\": \"REF123\",\r
+
+      \    \"sirType\": \"F\",\r
+
+      \    \"moduleCd\": \"AP\",\r
+
+      \    \"formCd\": \"AP001\",\r
+
+      \    \"descs\": \"TEST Sir1\",\r
+
+      \    \"reason\": \"Testing\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,28 @@
+info:
+  name: New Request_2
+  type: http
+  seq: 6
+
+http:
+  method: DELETE
+  url: "{{base_url}}/api/LotLayout"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"lotNo\": \"L0012\",\r
+
+      \    \"sequenceNo\": \"1\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3ZAk=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

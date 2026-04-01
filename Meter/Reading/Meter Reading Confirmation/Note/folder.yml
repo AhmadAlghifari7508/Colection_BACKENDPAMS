@@ -1,0 +1,21 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    Di Source Code: status yang Y atau N keluar semua. Ga dipisah, nanti ketika save bisa UNCHECKED Dari Y ke N dan CHECKED Dari N ke Y. di satu endpoint
+
+    Sekarang dipisah jadi 4 Endpoint Baru:
+
+    GET /new: List data yang statusnya 'N' (New).
+
+    PUT /confirm: Untuk aksi CHECKED (N -> Y). Backend akan memaksa status menjadi 'Y'.
+
+    GET /confirmed: List data yang statusnya 'Y' (Confirmed).  
+    PUT /unconfirm: Untuk aksi UNCHECKED (Y -> N). Backend akan memaksa status menjadi 'N'.
+  type: text/markdown

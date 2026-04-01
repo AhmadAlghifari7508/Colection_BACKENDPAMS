@@ -1,0 +1,60 @@
+info:
+  name: Note CurrencyMaster
+  type: folder
+  seq: 5
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar
+
+    R = Required
+
+    DT = DateTime
+
+    D = Decimal
+
+    NN = Not Null
+
+    AN = Allow Nulls
+
+    T = Text
+
+    CurrencyCd = V(4), R
+
+    Descs = V(60), R
+
+    CurrencySign = V(5), NN
+
+    Operator = V(1), NN
+
+    Rate = D, R
+
+    UnitName = V(15), NN
+
+    SubUnitName = V(10), NN
+
+    RealizeForexGainAccountCd = V(20), AN
+
+    RealizeForexGainPrefixCd = V(8), AN
+
+    RealizeForexLossAccountCd = V(20), AN
+
+    RealizeForexLossPrefixCd = V(8), AN
+
+    UnrealizeForexGainAccountCd = V(20), AN
+
+    UnrealizeForexGainPrefixCd = V(8), AN
+
+    UnrealizeForexLossAccountCd = V(20), AN
+
+    UnrealizeForexLossPrefixCd = V(8), AN
+
+    GLForexGainAccountCd = V(20), AN
+
+    GLForexLossAccountCd = V(20), AN
+
+    T0 - T30 = V(20), AN
+  type: text/markdown

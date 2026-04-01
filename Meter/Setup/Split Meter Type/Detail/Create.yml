@@ -1,0 +1,32 @@
+info:
+  name: Create
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{base_url}}/api/splitmetercharges/detail"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"MeterSplitSequenceNo\": \"1\",\r
+
+      \  \"LotNo\": \"03F0010-M\",\r
+
+      \  \"BillingChargeTo\": \"T\",\r
+
+      \  \"SplitPercentage\": \"25.0000\",\r
+
+      \  \"Remarks\": \"\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

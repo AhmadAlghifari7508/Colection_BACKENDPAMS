@@ -1,0 +1,21 @@
+info:
+  name: Search
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_Url}}/api/ContractConfirmation2?search=PSME/WTC/12/02/005"
+  params:
+    - name: search
+      value: PSME/WTC/12/02/005
+      type: query
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

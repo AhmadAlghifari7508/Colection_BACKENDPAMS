@@ -1,0 +1,7 @@
+info:
+  name: Interface Error List
+  type: folder
+  seq: 3
+
+request:
+  auth: inherit

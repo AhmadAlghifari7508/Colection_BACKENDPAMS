@@ -1,0 +1,43 @@
+info:
+  name: Get By Id
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_Url}}/api/ContractDetailBillingInquiry/detail/{{billingSequnceNo}}/{{*applicationNo}}"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  \[if gte mso 9\]>1111\[if gte mso 9\]>\[if gte mso 9\]>MicrosoftInternetExplorer402DocumentNotSpecified7.8 磅Normal0\[if gte mso 9\]>
+
+  \[if gte mso 9\]>1111\[if gte mso 9\]>\[if gte mso 9\]>MicrosoftInternetExplorer402DocumentNotSpecified7.8 磅Normal0\[if gte mso 9\]>
+
+  \[if gte mso 9\]>1111\[if gte mso 9\]>\[if gte mso 9\]>MicrosoftInternetExplorer402DocumentNotSpecified7.8 磅Normal0\[if gte mso 9\]>
+
+  Charge Type: R = Rental, C = SC, F = SF, O = Other, M = Meter, W = Work Order
+
+  Billing Method: F = Full Month, C = Cut Off
+
+  Terms of Payment: R = In Advance. C = In Arrear
+
+  Status = Case "Y"  
+  Return "Billed Posted"  
+  Case "T"  
+  Return "Billed Unposted"  
+  Case "N"  
+  Return "New / Pending"  
+  Case "X"  
+  Return "Cancel"  
+  Case "P"  
+  Return "Posted"  
+  Case Else  
+  Return status

@@ -1,0 +1,141 @@
+info:
+  name: New Request
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{base_url}}/api/SubPortfolio"
+  body:
+    type: multipart-form
+    data:
+      - name: subPortfolioCd
+        type: text
+        value: TSS
+      - name: name
+        type: text
+        value: TES
+      - name: subPortfolioClassCd
+        type: text
+        value: "001"
+      - name: subPortfolioStart
+        type: text
+        value: 2026-01-05
+      - name: subPortfolioEnd
+        type: text
+        value: 2027-01-08
+      - name: referenceNo
+        type: text
+        value: ""
+        disabled: true
+      - name: address1
+        type: text
+        value: Jakarta
+      - name: address2
+        type: text
+        value: ""
+        disabled: true
+      - name: address3
+        type: text
+        value: ""
+        disabled: true
+      - name: address4
+        type: text
+        value: ""
+        disabled: true
+      - name: cityCd
+        type: text
+        value: RIJKT
+      - name: zipCode
+        type: text
+        value: ""
+        disabled: true
+      - name: phoneNo
+        type: text
+        value: ""
+        disabled: true
+      - name: faxNo
+        type: text
+        value: ""
+        disabled: true
+      - name: footerRemarks
+        type: text
+        value: ""
+        disabled: true
+      - name: taxAddress1
+        type: text
+        value: Jakarta
+        disabled: true
+      - name: taxAddress2
+        type: text
+        value: ""
+        disabled: true
+      - name: taxAddress3
+        type: text
+        value: ""
+        disabled: true
+      - name: taxAddress4
+        type: text
+        value: ""
+        disabled: true
+      - name: taxCityCd
+        type: text
+        value: ""
+      - name: taxZipCode
+        type: text
+        value: ""
+        disabled: true
+      - name: taxRegistrationNo
+        type: text
+        value: ""
+        disabled: true
+      - name: taxRegistrationDate
+        type: text
+        value: ""
+        disabled: true
+      - name: taxReferenceNo
+        type: text
+        value: ""
+        disabled: true
+      - name: standardTaxRunningCd
+        type: text
+        value: ""
+        disabled: true
+      - name: commonTaxRunningCd
+        type: text
+        value: ""
+        disabled: true
+      - name: arWithholdingTaxRunningCd
+        type: text
+        value: ""
+        disabled: true
+      - name: apWithholdingDeductionRunningCd
+        type: text
+        value: ""
+        disabled: true
+      - name: apvatDeductionRunningCd
+        type: text
+        value: ""
+        disabled: true
+      - name: holdWithholding
+        type: text
+        value: M
+      - name: holdVAT
+        type: text
+        value: C
+      - name: remarks
+        type: text
+        value: "123"
+      - name: pictureFile
+        type: file
+        value:
+          - /C:/Users/HYPE AMD/Downloads/images (2).jpg
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

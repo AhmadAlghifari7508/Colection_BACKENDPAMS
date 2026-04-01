@@ -1,0 +1,30 @@
+info:
+  name: GetLookup ApplicationNo
+  type: http
+  seq: 13
+
+http:
+  method: GET
+  url: "{{base_Url}}/api/GetLookup/TNApplicationNoForAddendum?page=1&pageSize=20&contractAddendumFor=&search="
+  params:
+    - name: page
+      value: "1"
+      type: query
+    - name: pageSize
+      value: "20"
+      type: query
+    - name: contractAddendumFor
+      value: ""
+      type: query
+    - name: search
+      value: ""
+      type: query
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

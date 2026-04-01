@@ -1,0 +1,71 @@
+info:
+  name: New Request
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_Url}}/api/ContractProfitSharing"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"applicationNo\": \"PSLOE/WTC/26/01/003\",\r
+
+      \    \"referenceNo\": \"Test123\",\r
+
+      \    \"trxType\": \"BB\",\r
+
+      \    \"currencyCd\": \"IDR\",\r
+
+      \    \"taxCd\": \"0000\",\r
+
+      \    \"fromAmt\": 8.00,\r
+
+      \    \"toAmt\": 11.00,\r
+
+      \    \"chargeType\": \"F\",\r
+
+      \    \"chargeValue\": 10.00,\r
+
+      \    \"minimumAmt\": 8.00,\r
+
+      \    \"remarks\": \"\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  R = Required
+
+  V = Varchar
+
+  D = Decimal
+
+  referenceNo = VARCCHAR(30)
+
+  trxType = V(8) R
+
+  currencyCd = V(4) R
+
+  taxCd = V(4) R
+
+  fromAmt = D(21, 5) R
+
+  toAmt = D(21, 5) R
+
+  chargeType = V(1), Value: F =Fixed, P = Percentage
+
+  chargeValue = D(21, 5) R,
+
+  minimunAmt = D(21, 5).
+
+  remarks = (NOT NULL)

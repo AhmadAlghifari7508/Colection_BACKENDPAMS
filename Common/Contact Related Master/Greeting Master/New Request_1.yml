@@ -1,0 +1,35 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/Greeting"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: "{\r
+
+      \    \"greetingCd\": \"TESS\",\r
+
+      \    \"descs\": \"Test123\",\r
+
+      \    \"basedOn\": \"B\",\r
+
+      \    \"greetingDate\": \"2026-01-02\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3YBE=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,7 @@
+info:
+  name: Contract / Leased Confirmation
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit

@@ -1,0 +1,28 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/View"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"viewCd\": \"TESS\",\r
+
+      \    \"descs\": \"TEST\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3Y58=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

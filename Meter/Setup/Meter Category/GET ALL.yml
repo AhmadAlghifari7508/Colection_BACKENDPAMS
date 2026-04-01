@@ -1,0 +1,118 @@
+info:
+  name: GET ALL
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{base_url}}/api/MeterCategory?page=1&pageSize=5"
+  headers:
+    - name: Content-Type
+      value: application/json
+  params:
+    - name: page
+      value: "1"
+      type: query
+    - name: pageSize
+      value: "5"
+      type: query
+    - name: search
+      value: SOLAR
+      type: query
+      disabled: true
+  body:
+    type: json
+    data: ""
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: GET ALL
+    request:
+      url: "{{base_url}}/api/MeterCategory"
+      method: GET
+      headers:
+        - name: Content-Type
+          value: application/json
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Date
+          value: Fri, 06 Mar 2026 06:59:13 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "success": true,
+              "data": [
+                  {
+                      "meterCategoryCd": "MC0006",
+                      "descs": "Meter Air",
+                      "remarks": "",
+                      "userInput": "danuh",
+                      "userEdit": "danuh",
+                      "timeInput": "2026-02-26T17:04:46.96",
+                      "timeEdit": "2026-02-26T17:04:46.96",
+                      "lastUpdateStamp": "AAAAACk24xw="
+                  },
+                  {
+                      "meterCategoryCd": "MC0005",
+                      "descs": "Meter Air",
+                      "remarks": "",
+                      "userInput": "admin",
+                      "userEdit": "admin",
+                      "timeInput": "2026-02-26T09:06:20.517",
+                      "timeEdit": "2026-02-26T09:06:20.517",
+                      "lastUpdateStamp": "AAAAACk24xE="
+                  },
+                  {
+                      "meterCategoryCd": "MC0003",
+                      "descs": "Meter Air",
+                      "remarks": "",
+                      "userInput": "admin",
+                      "userEdit": "admin",
+                      "timeInput": "2026-01-15T06:43:28.9",
+                      "timeEdit": "2026-01-15T06:43:28.9",
+                      "lastUpdateStamp": "AAAAACk17LQ="
+                  },
+                  {
+                      "meterCategoryCd": "MC0002",
+                      "descs": "Meter Airs",
+                      "remarks": "dd",
+                      "userInput": "admin",
+                      "userEdit": "danuh",
+                      "timeInput": "2026-01-12T03:07:00.03",
+                      "timeEdit": "2026-01-12T03:14:01.67",
+                      "lastUpdateStamp": "AAAAACk16kw="
+                  },
+                  {
+                      "meterCategoryCd": "ELECT",
+                      "descs": "ELECTRICITY",
+                      "remarks": " ",
+                      "userInput": "admin",
+                      "userEdit": "danuh",
+                      "timeInput": "2011-07-01T16:39:15.31",
+                      "timeEdit": "2026-01-12T02:35:18.43",
+                      "lastUpdateStamp": "AAAAACk16kc="
+                  }
+              ],
+              "totalCount": 11,
+              "page": 1,
+              "pageSize": 5,
+              "totalPages": 3,
+              "message": "Success"
+          }

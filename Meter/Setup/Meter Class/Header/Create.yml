@@ -1,0 +1,28 @@
+info:
+  name: Create
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{base_url}}/api/MeterClass"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"meterClassCd\": \"TEST10\",\r
+
+      \    \"descs\": \"Test Meter Class 01\",\r
+
+      \    \"remarks\": \"Testing purposes only\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

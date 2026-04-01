@@ -1,0 +1,26 @@
+info:
+  name: Delete
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{base_url}}/api/meterreading"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"MeterReadingNo\": \"ACQ-000008\",\r
+
+      \  \"lastUpdateStamp\": \"AAAAACk17fU=\" \r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

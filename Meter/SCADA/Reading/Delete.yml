@@ -1,0 +1,28 @@
+info:
+  name: Delete
+  type: http
+  seq: 8
+
+http:
+  method: DELETE
+  url: "{{base_url}}/api/ScadaReading"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"MeterCd\": \"7896\",\r
+
+      \    \"ReadingDate\": \"2026-02-11T00:00:00\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk18vQ=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,30 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/TransactionTypeGroup"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"trxTypeGroupCd\": \"TESS\",\r
+
+      \    \"descs\": \"TEST1234\",\r
+
+      \    \"moduleCd\": \"AP\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3IZk=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

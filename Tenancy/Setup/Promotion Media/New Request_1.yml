@@ -1,0 +1,28 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/PromotionMedia"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"mediaCd\": \"PM005\",\r
+
+      \    \"descs\": \"TESSTT\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3YCg=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,30 @@
+info:
+  name: Update
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/MeterClass"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"meterClassCd\": \"TEST01\",\r
+
+      \    \"descs\": \"Updated Test Meter Class 01\",\r
+
+      \    \"remarks\": \"Updated remarks\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk1i58=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

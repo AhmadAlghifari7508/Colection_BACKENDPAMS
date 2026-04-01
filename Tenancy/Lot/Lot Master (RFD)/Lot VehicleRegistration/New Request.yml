@@ -1,0 +1,30 @@
+info:
+  name: New Request
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{base_url}}/api/LotVehicleRegistration"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"lotNo\": \"L0012\",\r
+
+      \    \"vehicleNo\": \"10\",\r
+
+      \    \"carparkNo\": \"001\",\r
+
+      \    \"remarks\": \"TEST123\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

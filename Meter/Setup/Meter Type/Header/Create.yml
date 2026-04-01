@@ -1,0 +1,86 @@
+info:
+  name: Create
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{base_url}}/api/metertype"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"MeterTypeCd\": \"TEST007\",\r
+
+      \  \"Descs\": \"Meter Reading Sigle Syafira\",\r
+
+      \  \"MeterCategoryCd\": \"ELECT\",\r
+
+      \  \"MeterFormulaCd\": \"F 1 KVA\",\r
+
+      \  \"ReadingType\": \"S\",\r
+
+      \r
+
+      \  // kalau pilih S, kolom ini di di enabled false (NULL), kalau D wajb isi. \r
+
+      \  \"FirstRange\": 24,\r
+
+      \  \"SecondRange\": 0,\r
+
+      \  \"ThirdRange\": 0,\r
+
+      \  \"FourthRange\": 0,\r
+
+      \r
+
+      \  \"MeterTrxType\": \"BB\",\r
+
+      \  \"MeterCurrencyCd\": \"IDR\",\r
+
+      \  \"MeterTaxCd\": \"0000\",\r
+
+      \  \"MeterCreditTermsCd\": \"00\",\r
+
+      \  \"AdminTrxType\": \"BB\",\r
+
+      \  \"AdminCurrencyCd\": \"IDR\",\r
+
+      \  \"AdminTaxCd\": \"0000\",\r
+
+      \  \"AdminCreditTermsCd\": \"00\",\r
+
+      \  \"Remarks\": \"Insert test\",\r
+
+      \  \"ComponentValues\": [\r
+
+      \    //contoh dia ubah data BB nya aja selebihnya ga diubah sama\r
+
+      \     {\r
+
+      \        \"meterComponentCd\": \"BB\",\r
+
+      \        \"descs\": \"TARIF KWH\",\r
+
+      \        \"chargeType\": \"F\",\r
+
+      \        \"chargeValue\": 300000.00000\r
+
+      \    }\r
+
+      \    //Get semua componentnya dan kirim ulang setelah diubah user\r
+
+      \  ]\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: INGAT YA DISIINI ADA YANG DI ENABLED KOLOMNYA, GA BISA DIISI

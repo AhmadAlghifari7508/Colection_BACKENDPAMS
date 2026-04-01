@@ -1,0 +1,32 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar
+
+    R = Required
+
+    DT = DateTime
+
+    D = Decimal
+
+    NN = Not Null
+
+    AN = Allow Nulls
+
+    T = Text
+
+    CityCd = V(5), R
+
+    CountryCd= V(2), R
+
+    Descs = V(60), R
+
+    ProvinceCd = V(5), AN
+  type: text/markdown

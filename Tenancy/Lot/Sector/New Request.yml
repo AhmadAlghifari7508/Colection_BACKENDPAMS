@@ -1,0 +1,33 @@
+info:
+  name: New Request
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/api/Sector"
+  headers:
+    - name: Content-Type
+      value: ""
+  body:
+    type: multipart-form
+    data:
+      - name: sectorCd
+        type: text
+        value: TESS
+      - name: descs
+        type: text
+        value: TEST123
+      - name: pictureFile
+        type: file
+        value:
+          - /C:/Users/HYPE AMD/Downloads/images (2).jpg
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

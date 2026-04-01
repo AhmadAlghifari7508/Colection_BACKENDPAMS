@@ -1,0 +1,211 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 32
+
+http:
+  method: PUT
+  url: "{{base_Url}}/api/Contract"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"applicationNo\": \"PSMR/WTC/26/03/005\",\r
+
+      \    \"customerType\": \"T\",\r
+
+      \    \"applicationDate\": \"2026-03-27\",\r
+
+      \    \"oldApplicationNo\": null,\r
+
+      \    \"loiNo\": null,\r
+
+      \    \"loiDate\": \"2026-03-27\",\r
+
+      \    \"loiSignedNo\": null,\r
+
+      \    \"loiSignedDate\": null,\r
+
+      \    \"contractNo\": null,\r
+
+      \    \"contractDate\": \"2026-03-27\",\r
+
+      \    \"contractSignedNo\": null,\r
+
+      \    \"contractSignedDate\": null, \r
+
+      \    \"currencyCd\": null,\r
+
+      \    \"contractAmt\": 0.00,\r
+
+      \    \"peggingRate\": \"Y\",\r
+
+      \    \"profitShareType\": \"R\",\r
+
+      \    \"contactId\": \"CIATMBNI\",\r
+
+      \    \"referenceNo\": \"123\",\r
+
+      \    \"marketingId\": \"WTC120600489\",\r
+
+      \    \"referralFeeAmt\": 0.00,\r
+
+      \    \"startDate\": \"2026-03-27\",\r
+
+      \    \"endDate\": \"2026-03-27\",\r
+
+      \    \"lotThemeCd\": \"LTM01\",\r
+
+      \    \"lotClassSequenceNo\": 2,\r
+
+      \    \"lotCategorySequenceNo\": 3,\r
+
+      \    \"chargeArea\": \"G\",\r
+
+      \    \"progressCd\": null,\r
+
+      \    \"solicitorId\": null,\r
+
+      \    \"mediaCd\": null,\r
+
+      \    \"debtorCd\": \"ATMBNI\",\r
+
+      \    \"utilitiesStartDate\": \"2026-04-27\",\r
+
+      \    \"utilitiesEndDate\": \"2026-04-27\",\r
+
+      \    \"rentalComm\": \"2026-03-27\",\r
+
+      \    \"serviceComm\": \"2026-03-27\",\r
+
+      \    \"sinkingComm\": \"2026-03-27\",\r
+
+      \    \"availableDate\": null,\r
+
+      \    \"renewalDate\": null,\r
+
+      \    \"firstRenewal\": null,\r
+
+      \    \"secondRenewal\":  null,\r
+
+      \    \"nextReviewDate\": null,\r
+
+      \    \"handOverDate\": null,\r
+
+      \    \"fitOutFromDate\": null,\r
+
+      \    \"fitOutToDate\": null,\r
+
+      \    \"openingDate\": null,\r
+
+      \    \"operatingFromHour\": null,\r
+
+      \    \"operatingToHour\": null,\r
+
+      \    \"remarks\": \"Tes123\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3Yzc=\"\r
+
+      }\r\n"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  CustomerType = V(1), R
+
+  ApplicationDate = DT, R
+
+  OldApplicationNo = V(20)
+
+  LOINo = V(30)
+
+  LOIDate = DT
+
+  LOISignedNo = V(30)
+
+  LOISignedDate = DT
+
+  ContractNo = V(30)
+
+  ContractDate = DT
+
+  ContractSignedNo = V(30)
+
+  ContractSignedDate = DT
+
+  CurrencyCd = V(4)
+
+  ContractAmt = D(21,5)
+
+  PeggingRate = V(1) // Y = Yes, N = No
+
+  ProfitShareType = V(1) // S = Stagged, R = Range Scale
+
+  ContactId = V(20), R
+
+  ReferenceNo = V(60)
+
+  MarketingId = V(20)
+
+  ReferralFeeAmt = D(21,5)
+
+  StartDate = DT, R
+
+  EndDate = DT, R
+
+  LotThemeCd = V(5)
+
+  LotClassSequenceNo = D
+
+  LotCategorySequenceNo = D
+
+  ChargeArea = V(1) // G = Gross, S = Semi Gross, N = Net
+
+  SolicitorId = V(20)
+
+  MediaCd = V(5)
+
+  DebtorCd = V(10), R
+
+  UtilitiesStartDate = DT, R
+
+  UtilitiesEndDate = DT, R
+
+  RentalComm = DT
+
+  ServiceComm = DT
+
+  SinkingComm = DT
+
+  AvailableDate = DT
+
+  RenewalDate = DT
+
+  FirstRenewal = DT
+
+  SecondRenewal = DT
+
+  NextReviewDate = DT
+
+  HandOverDate = DT
+
+  FitOutFromDate = DT
+
+  FitOutToDate = DT
+
+  OpeningDate = DT
+
+  OperatingFromHour = V(5)
+
+  OperatingToHour = V(5)
+
+  ProgressCd = V(8)
+
+  Remarks = NN

@@ -1,0 +1,21 @@
+info:
+  name: picture/FileName
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: "{{base_url}}/api/SubPortfolio/picture/f97d8edf-32de-4151-9883-032a1ef248f9.jpg?subPortfolioCd=TSS"
+  params:
+    - name: subPortfolioCd
+      value: TSS
+      type: query
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

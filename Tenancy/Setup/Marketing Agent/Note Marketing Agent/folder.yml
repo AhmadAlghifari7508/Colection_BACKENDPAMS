@@ -1,0 +1,34 @@
+info:
+  name: Note Marketing Agent
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar  
+    R = Required  
+    DT = DateTime  
+    D = Decimal  
+    NN = Not Null  
+    AN = Allow Nulls  
+    T = Text
+
+    ContactId = V(20), R
+
+    ReferenceNo = V(20), NN
+
+    StartDate = DT, AN
+
+    CommissionType = V(1), NN  
+    CommissionValue = D, NN
+
+    Status = V(1), NN
+
+    ReasonCd = V(5), AN  
+    ReasonDescs = V(150), NN
+
+    Remarks = T, NN
+  type: text/markdown

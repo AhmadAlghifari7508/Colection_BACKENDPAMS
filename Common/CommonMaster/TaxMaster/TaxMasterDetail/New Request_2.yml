@@ -1,0 +1,28 @@
+info:
+  name: New Request_2
+  type: http
+  seq: 9
+
+http:
+  method: DELETE
+  url: "{{base_url}}/api/TaxMasterD"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"taxCd\": \"2102\",\r
+
+      \    \"taxType\": \"TES2\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk1tH0=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJEYW51aCIsInVzZXJOYW1lIjoiZGFudWgiLCJyb2xlIjoiTSIsInN1YlBvcnRmb2xpb0NkIjoiMDAxIiwibmJmIjoxNzY3NzczMjQyLCJleHAiOjE3NjgzNzgwNDIsImlzcyI6IkFQSSIsImF1ZCI6IlBhbXNDbGllbnQifQ.Sgr4kEWtGxN5nTHWa6KZPJBQNEWJ4vPyJWTzJuOrgyM
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

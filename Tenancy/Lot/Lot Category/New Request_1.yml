@@ -1,0 +1,32 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/LotCategory"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"lotCategorySequenceNo\": \"32\",\r
+
+      \   \"lotClassSequenceNo\": \"2\",\r
+
+      \    \"lotCategoryCd\": \"LC015\",\r
+
+      \    \"descs\": \"Food & Beverage\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3Y/U=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

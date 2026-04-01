@@ -1,0 +1,32 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    \[if gte mso 9\]>1111\[if gte mso 9\]>\[if gte mso 9\]>MicrosoftInternetExplorer402DocumentNotSpecified7.8 磅Normal0\[if gte mso 9\]>
+
+    V = Vachar
+
+    R = Required
+
+    DT = DateTime
+
+    D = Decimal
+
+    NN = Not Null
+
+    AN = Allow Nulls
+
+    T = Text
+
+    CreditTermsCd = V(2), R
+
+    Descs = V(60), R
+
+    DueDay = D, R
+  type: text/markdown

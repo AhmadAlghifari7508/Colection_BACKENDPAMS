@@ -1,0 +1,34 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar
+
+    R = Required
+
+    DT = DateTime
+
+    D = Decimal
+
+    NN = Not Null
+
+    AN = Allow Nulls
+
+    T = Text
+
+    SequenceNo = D, R
+
+    FromAmt = D, R
+
+    ToAmt = D, R
+
+    StampDutyAmt = D, R
+
+    Remarks = T, NN
+  type: text/markdown

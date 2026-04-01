@@ -1,0 +1,28 @@
+info:
+  name: Update Status Meter Class
+  type: http
+  seq: 2
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/MeterClassConfirmation/confirm"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"meterClassCd\": \"COPY01\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk1mtU=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: ubah ke Y

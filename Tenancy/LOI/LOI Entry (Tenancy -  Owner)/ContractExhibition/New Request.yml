@@ -1,0 +1,79 @@
+info:
+  name: New Request
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{base_Url}}/api/ContractExhibition"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"applicationNo\": \"PSLOE/WTC/26/01/003\",\r
+
+      \    \"subject\": \"Test\",\r
+
+      \    \"startDate\": \"2026-01-20\",\r
+
+      \    \"endDate\": \"2026-02-20\",\r
+
+      \    \"referenceNo\": \"123\",\r
+
+      \    \"blockCd\": \"MALL\",\r
+
+      \    \"floorCd\": \"ATM\",\r
+
+      \    \"sectorCd\": \"LB\",\r
+
+      \    \"grossArea\": 10.00,\r
+
+      \    \"semiGrossArea\": 10.00,\r
+
+      \    \"netArea\": 10.00,\r
+
+      \    \"remarks\": \"\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  V = Vachar
+
+  R = Required
+
+  D = Decimal
+
+  NN = Not Null
+
+  ApplicationNo = V(20), R
+
+  Subject = V(150), R
+
+  StartDate = R
+
+  EndDate = R
+
+  ReferenceNo = V(20), NN
+
+  BlockCd = V(5), R
+
+  FloorCd = V(5), R
+
+  SectorCd = V(5)
+
+  GrossArea = D(21, 5), R
+
+  SemiGrossArea = D(21, 5), R
+
+  NetArea = D(21, 5)
+
+  Remarks = NN

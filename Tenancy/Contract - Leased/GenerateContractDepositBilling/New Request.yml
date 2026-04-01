@@ -1,0 +1,29 @@
+info:
+  name: New Request
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{base_Url}}/api/GenerateContractDepositBilling"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"sequenceNos\": [13, 12]\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  SequenceNos = ApplicationNo yang ingin di Generated.
+
+  pesan yang di tampilkan menjadi ApplicationNo

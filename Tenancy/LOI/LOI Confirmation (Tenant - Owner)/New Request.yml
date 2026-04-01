@@ -1,0 +1,24 @@
+info:
+  name: New Request
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{base_Url}}/api/LOIConfirmation"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"applicationNos\": [\"PSMR/WTC/12/03/008\"]\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

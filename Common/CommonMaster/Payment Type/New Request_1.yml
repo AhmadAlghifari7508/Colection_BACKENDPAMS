@@ -1,0 +1,32 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/PaymentType"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"paymentCd\": \"Cash\",\r
+
+      \    \"descs\": \"Test\",\r
+
+      \    \"paymentType\": \"C\",\r
+
+      \    \"remarks\": \"Test1234\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3IZA=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

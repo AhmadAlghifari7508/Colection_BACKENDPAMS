@@ -1,0 +1,7 @@
+info:
+  name: Split Meter Type
+  type: folder
+  seq: 11
+
+request:
+  auth: inherit

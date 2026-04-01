@@ -1,0 +1,28 @@
+info:
+  name: New Request
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/api/LotClass"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"lotThemeCd\": \"LTM05\",\r
+
+      \    \"lotClassCd\": \"LTM17\",\r
+
+      \    \"descs\": \"TEST1\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

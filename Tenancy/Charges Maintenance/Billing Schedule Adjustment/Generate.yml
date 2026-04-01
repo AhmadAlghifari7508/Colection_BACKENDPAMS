@@ -1,0 +1,42 @@
+info:
+  name: Generate
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{base_url}}/api/BillingScheduleAdjustment"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"fromApplicationNo\": \"APP-2023-0001\",\r
+
+      \  \"toApplicationNo\": \"APP-2023-0010\",\r
+
+      \  \"trxType\": \"INV01\",\r
+
+      \  \"startDate\": \"2023-11-01T00:00:00Z\",\r
+
+      \  \"endDate\": \"2023-11-30T00:00:00Z\",\r
+
+      \  \"adjustmentType\": \"P\",\r
+
+      \  \"status\": \"A\",\r
+
+      \  \"adjustmentValue\": 10,\r
+
+      \  \"chargeTo\": \"H\",\r
+
+      \  \"remarks\": \"Testing adjustment\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

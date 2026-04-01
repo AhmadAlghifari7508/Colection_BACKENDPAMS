@@ -1,0 +1,32 @@
+info:
+  name: New Request
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/api/LotAccomodation"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"lotNo\": \"L0012\",\r
+
+      \    \"descs\": \"TEST123\",\r
+
+      \    \"qty\": 20,\r
+
+      \    \"size\": 10,\r
+
+      \    \"remarks\": \"TEST12345\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

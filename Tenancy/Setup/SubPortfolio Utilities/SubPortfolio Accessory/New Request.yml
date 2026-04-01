@@ -1,0 +1,30 @@
+info:
+  name: New Request
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{base_url}}/api/SubPortfolioAccessory"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"subPortfolioCd\": \"001\",\r
+
+      \    \"accessoryCd\": \"ACS\",\r
+
+      \    \"qty\": 20,\r
+
+      \    \"remarks\": \"Test\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

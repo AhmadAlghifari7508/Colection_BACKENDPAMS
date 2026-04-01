@@ -1,0 +1,312 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: "{{base_Url}}/api/CustomerDailySales"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"applicationNo\": \"PPJB/WTC/12/03/0004\",\r
+
+      \    \"sequenceNo\": 2,\r
+
+      \    \"trxDate\": \"2026-02-13\",\r
+
+      \    \"trxAmt\": 200.00,\r
+
+      \    \"remarks\": \"TES\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk2ZiA=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  \[if gte mso 9\]>1111\[if gte mso 9\]>\[if gte mso 9\]>MicrosoftInternetExplorer402DocumentNotSpecified7.8 磅Normal0\[if gte mso 9\]>  
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  V = Vachar
+
+  R = Required
+
+  DT = DateTime
+
+  D = Decimal
+
+  T = Text
+
+  NN = Not Null
+
+  ApplicationNo = V(20), R
+
+  TrxDate = DT, R
+
+  TrxAmt = D, R
+
+  Remarks = T,NN

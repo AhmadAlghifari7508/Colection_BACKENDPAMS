@@ -1,0 +1,117 @@
+info:
+  name: Get All
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{base_url}}/api/MeterClass?page=1&pageSize=5"
+  headers:
+    - name: Content-Type
+      value: application/json
+  params:
+    - name: page
+      value: "1"
+      type: query
+    - name: pageSize
+      value: "5"
+      type: query
+    - name: search
+      value: ""
+      type: query
+      disabled: true
+  body:
+    type: json
+    data: ""
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Get All
+    request:
+      url: "{{base_url}}/api/MeterClass?page=1&pageSize=5"
+      method: GET
+      headers:
+        - name: Content-Type
+          value: application/json
+      params:
+        - name: page
+          value: "1"
+          type: query
+        - name: pageSize
+          value: "5"
+          type: query
+        - name: search
+          value: ""
+          type: query
+          disabled: true
+      body:
+        type: json
+        data: ""
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Date
+          value: Wed, 18 Mar 2026 01:42:22 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "success": true,
+              "data": [
+                  {
+                      "meterClassCd": "TEST01",
+                      "descs": "Test Meter Class 01",
+                      "userEdit": "danuh",
+                      "timeEdit": "2026-02-27T09:10:39.93",
+                      "lastUpdateStamp": "AAAAACk24x4="
+                  },
+                  {
+                      "meterClassCd": "TEST10",
+                      "descs": "Test Meter Class 01",
+                      "userEdit": "admin",
+                      "timeEdit": "2026-02-18T14:45:02.613",
+                      "lastUpdateStamp": "AAAAACk2KeQ="
+                  },
+                  {
+                      "meterClassCd": "TEST05",
+                      "descs": "Test Meter Class 01",
+                      "userEdit": "admin",
+                      "timeEdit": "2026-02-18T14:27:24.957",
+                      "lastUpdateStamp": "AAAAACk2KeI="
+                  },
+                  {
+                      "meterClassCd": "FIR",
+                      "descs": "ev",
+                      "userEdit": "danuh",
+                      "timeEdit": "2026-02-18T14:25:47.167",
+                      "lastUpdateStamp": "AAAAACk2KeA="
+                  },
+                  {
+                      "meterClassCd": "TES",
+                      "descs": "ELECTRICITY 1 KVA",
+                      "userEdit": "danuh",
+                      "timeEdit": "2026-02-04T20:17:08.593",
+                      "lastUpdateStamp": "AAAAACk18bg="
+                  }
+              ],
+              "totalCount": 70,
+              "page": 1,
+              "pageSize": 5,
+              "totalPages": 14,
+              "message": "Success"
+          }

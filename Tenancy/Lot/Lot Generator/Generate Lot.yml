@@ -1,0 +1,44 @@
+info:
+  name: Generate Lot
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{base_Url}}/api/LotGenerator"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"baseLotNo\": \"L0002\",\r
+
+      \  \"formatLot\": \"$N\",\r
+
+      \  \"outputLength\": 5,\r
+
+      \  \"numberOfDigit\": 5,\r
+
+      \  \"startLotNo\": 5,\r
+
+      \  \"totalLot\": 2,\r
+
+      \  \"skip\": 5,\r
+
+      \  \"facility\": true,\r
+
+      \  \"accessory\": true,\r
+
+      \  \"accomodation\": true,\r
+
+      \  \"layout\": true\r
+
+      }\r\n"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

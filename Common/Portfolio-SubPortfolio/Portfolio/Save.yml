@@ -1,0 +1,85 @@
+info:
+  name: Save
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{base_url}}/api/Portfolio"
+  headers:
+    - name: Content-Type
+      value: multipart/form-data
+  body:
+    type: multipart-form
+    data:
+      - name: portfolioCd
+        type: text
+        value: PT
+      - name: name
+        type: text
+        value: PT Wisesa1
+      - name: "referenceNo "
+        type: text
+        value: ""
+        disabled: true
+      - name: address1
+        type: text
+        value: Jln Ampasit VI
+      - name: address2
+        type: text
+        value: ""
+        disabled: true
+      - name: address3
+        type: text
+        value: ""
+        disabled: true
+      - name: address4
+        type: text
+        value: ""
+        disabled: true
+      - name: cityCd
+        type: text
+        value: RIJKT
+      - name: zipCode
+        type: text
+        value: ""
+        disabled: true
+      - name: phoneNo
+        type: text
+        value: ""
+        disabled: true
+      - name: faxNo
+        type: text
+        value: ""
+        disabled: true
+      - name: website
+        type: text
+        value: ""
+        disabled: true
+      - name: SIRPrefix
+        type: text
+        value: ""
+        disabled: true
+      - name: CBUniquePaymentNo
+        type: text
+        value: Y
+      - name: remarks
+        type: text
+        value: ""
+        disabled: true
+      - name: pictureFile
+        type: file
+        value:
+          - /C:/Users/HYPE AMD/Downloads/images1.jpg
+      - name: lastUpdateStamp
+        type: text
+        value: AAAAACk3YH4=
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

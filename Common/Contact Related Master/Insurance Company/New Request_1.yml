@@ -1,0 +1,38 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 11
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/InsuranceCompany"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"contactID\": \"CIATMDKI\",\r
+
+      \    \"referenceNo\":\"123\",\r
+
+      \    \"startDate\": null,\r
+
+      \    \"status\": \"A\",\r
+
+      \    \"reasonCd\": null,\r
+
+      \    \"reasonDescs\": \"\",\r
+
+      \    \"remarks\": \"\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3Ypg=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

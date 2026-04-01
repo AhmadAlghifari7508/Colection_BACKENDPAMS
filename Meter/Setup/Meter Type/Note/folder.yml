@@ -1,0 +1,50 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    1. **Ambil Default (GET)**: Saat user memilih Formula, FE panggil `GET /api/MeterType/components?meterFormulaCd=...`.
+        
+    2. **Tampilkan di UI**: List komponen tadi ditampilkan di grid/form. User bisa mengubah `ChargeValue` jika perlu.
+        
+    3. **Kirim Semua (POST/PUT)**: Saat klik Save, FE **wajib mengirimkan seluruh list komponen** tersebut kembali ke body request (baik yang diubah maupun tidak).
+        
+        - **Kenapa harus semua?** Karena logika `Update` di level Detail seringkali bersifat "reset" di database. Dengan mengirim list lengkap, kita menjamin tidak ada komponen yang hilang secara tidak sengaja.
+            
+        - Jika user tidak mengubah apapun, FE tetap mengirim list default tadi, dan backend akan meng-upsert dengan nilai yang sama (aman).
+            
+
+    4\. Insert data baru dengan tipe
+
+    - single reading. Range harus null.
+        
+    - Double reading wajib mengisi keempat range.
+        
+
+    ### Kondisi Saat Edit & Dampaknya
+
+    #### 1\. Jika di Header di-edit, apakah Detail ikut berubah?
+
+    - **UpdateDetail**:
+        
+        - Jika FE mengirim `"UpdateDetail": true` pada list komponen di Header, maka **SEMUA** detail (meter unit) di bawahnya akan **otomatis ikut berubah** mengikuti nilai baru tersebut (diproses oleh SP `SMU_ComponentValue_U`).
+            
+        - Jika `"UpdateDetail": false` (default), maka perubahan hanya tersimpan di Header. Detail yang sudah ada **tidak akan berubah** (tetap menggunakan nilai lama mereka).
+            
+
+    #### 2\. Jika di Detail di-edit, apakah Header ikut berubah?
+
+    - **Tidak**. Perubahan di level Detail bersifat **Override**. Ia hanya berlaku untuk ID Meter tersebut saja. Header tetap aman dengan nilai standarnya.
+        
+
+    #### 3\. Jika di Header di-edit (Ganti Formula), bagaimana dengan Detail?
+
+    - Jika `MeterFormulaCd` diganti, maka daftar komponen di Header akan di-reset (mengikuti template formula baru).
+        
+    - Jika user melakukan ini dan melakukan save dengan `UpdateDetail: true`, maka Detail pun akan ikut menyesuaikan ke format komponen formula yang baru.
+  type: text/markdown

@@ -1,0 +1,32 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar  
+    R = Required  
+    DT = DateTime  
+    D = Decimal  
+    NN = Not Null  
+    AN = Allow Nulls  
+    T = Text
+
+    ProgressCd = V(8), R
+
+    StepCd = V(8), R
+
+    StepNo = D, NN
+
+    ParentStepCd = V(8), AN
+
+    Descs = V(60). R
+
+    EstimatedDays = D, NN
+
+    Remarks = T, NN
+  type: text/markdown

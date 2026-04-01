@@ -1,0 +1,28 @@
+info:
+  name: New Request_2
+  type: http
+  seq: 6
+
+http:
+  method: DELETE
+  url: "{{base_url}}/api/SubPortfolioInsurance"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"subPortfolioCd\": \"001\",\r
+
+      \    \"sequenceNo\": 7,\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3ZFA=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

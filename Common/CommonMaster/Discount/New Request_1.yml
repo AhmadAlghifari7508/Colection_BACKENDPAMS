@@ -1,0 +1,66 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 7
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/Discount"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"discountCd\": \"D7\",\r
+
+      \    \"descs\": \"Discount 7\",\r
+
+      \    \"type\": \"P\",\r
+
+      \    \"discountAmt\": 0,\r
+
+      \    \"discountRate1\": 1,\r
+
+      \    \"discountRate2\": 0,\r
+
+      \    \"discountRate3\": 0,\r
+
+      \    \"discountRate4\": 0,\r
+
+      \    \"discountRate5\": 0,\r
+
+      \    \"discountRate6\": 0,\r
+
+      \    \"accountCd\": null,\r
+
+      \    \"prefixCd\": null,\r
+
+      \    \"defferedAccountCd\": null,\r
+
+      \    \"defferedPrefixCd\": null,\r
+
+      \    \"t11\": null,\r
+
+      \    \"t2\": null,\r
+
+      \    \"t3\": null,\r
+
+      \    \"t4\": null,\r
+
+      \    \"t5\": null,\r
+
+      \    \"t6\": null,\r
+
+      \    \"t7\": null,\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk16bA=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJEYW51aCIsInVzZXJOYW1lIjoiZGFudWgiLCJyb2xlIjoiTSIsInN1YlBvcnRmb2xpb0NkIjoiMDAxIiwibmJmIjoxNzY3NzczMjQyLCJleHAiOjE3NjgzNzgwNDIsImlzcyI6IkFQSSIsImF1ZCI6IlBhbXNDbGllbnQifQ.Sgr4kEWtGxN5nTHWa6KZPJBQNEWJ4vPyJWTzJuOrgyM
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

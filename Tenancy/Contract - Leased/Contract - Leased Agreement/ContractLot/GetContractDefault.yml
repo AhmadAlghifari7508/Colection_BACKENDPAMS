@@ -1,0 +1,22 @@
+info:
+  name: GetContractDefault
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: "{{base_Url}}/api/ContractLot/defaults/{{*ApplicationNo}}"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Fungsi dari Endpoint ini untuk mengisi FromQuery di EndPoint GetLookupLot.
+
+  dan untuk ChargeArea untuk di isi di EndPoint LotHeader.

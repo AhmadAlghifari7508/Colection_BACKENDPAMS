@@ -1,0 +1,11 @@
+info:
+  name: Look-Up
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: Header
+  type: text/markdown

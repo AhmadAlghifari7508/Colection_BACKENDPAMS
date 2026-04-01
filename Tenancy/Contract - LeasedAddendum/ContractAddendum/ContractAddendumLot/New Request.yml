@@ -1,0 +1,87 @@
+info:
+  name: New Request
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: "{{base_Url}}/api/ContractAddendumLot"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"applicationNo\": \"PSLOE/WTC/26/01/003\",\r
+
+      \  \"addendumSequenceNo\": 2,\r
+
+      \  \"lotNo\": \"03F0070-M\",\r
+
+      \  \"grossArea\": 15.72000,\r
+
+      \  \"semiGrossArea\": 15.72000,\r
+
+      \  \"netArea\": 15.72000,\r
+
+      \  \"rentalCurrencyCd\": null,\r
+
+      \  \"rentalRate\": 1.00000,\r
+
+      \  \"rentalAmt\": 15.72000,\r
+
+      \  \"serviceCurrencyCd\": null,\r
+
+      \  \"serviceRate\": 0,\r
+
+      \  \"serviceAmt\": 0,\r
+
+      \  \"sinkingCurrencyCd\": null,\r
+
+      \  \"sinkingRate\": 0,\r
+
+      \  \"sinkingAmt\": 0,\r
+
+      \  \"remarks\": \"\"\r
+
+      }\r\n"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ApplicationNo = V(20), R, NN
+
+  AddendumSequenceNo = D, NN
+
+  LotNo = V(20), R, NN
+
+  GrossArea = D), NN
+
+  SemiGrossArea = D, NN
+
+  NetArea = D(21,5), NN
+
+  RentalCurrencyCd = V(4), AN
+
+  RentalRate = D(21,5), NN
+
+  RentalAmt = D(21,5), NN
+
+  ServiceCurrencyCd = V(4), AN
+
+  ServiceRate = D, NN
+
+  ServiceAmt = D, NN
+
+  SinkingCurrencyCd = V(4), AN
+
+  SinkingRate = D, NN
+
+  SinkingAmt = D, NN
+
+  Remarks = V, NN

@@ -1,0 +1,30 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar
+
+    R = Required
+
+    DT = DateTime
+
+    T = Text
+
+    FromApplicationNo = V(20), R
+
+    ToApplicationNo = V(20), R
+
+    FromTrxDate = DT, R
+
+    ToTrxDate = DT, R
+
+    BillingDate = DT,R
+
+    Remarks = T, NN
+  type: text/markdown

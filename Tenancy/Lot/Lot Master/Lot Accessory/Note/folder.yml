@@ -1,0 +1,24 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar  
+    R = Required  
+    DT = DateTime  
+    D = Decimal  
+    NN = Not Null  
+    AN = Allow Nulls  
+    T = Text
+
+    LotNo = V(20), R
+
+    AccessoryCd = V(5), R  
+    Qty = D, R  
+    Remarks = T, NN
+  type: text/markdown

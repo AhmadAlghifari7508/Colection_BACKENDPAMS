@@ -1,0 +1,31 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/Accessory"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: "{\r
+
+      \    \"accessoryCd\": \"TESS\",\r
+
+      \    \"descs\": \"Tess\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3YCQ=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

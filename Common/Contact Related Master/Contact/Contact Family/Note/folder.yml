@@ -1,0 +1,41 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar  
+    R = Required  
+    DT = DateTime  
+    D = Decimal  
+    NN = Not Null  
+    AN = Allow Nulls  
+    T = Text
+
+    ContactID = V(20), R  
+    SequenceNo = D, R
+
+    SalutationCd = V(5), AN  
+    Name = V(50), R
+
+    Relation = V(1), NN
+
+    BirthDate = DT, AN  
+    NationalityCd = V(3), AN  
+    ReligionCd = V(5), AN
+
+    Gender = V(1), NN
+
+    ICNo = V(30), NN  
+    Handphone = V(30), NN  
+    Email = V(50), NN
+
+    PictureFileName = V(60), NN  
+    ReferenceFileName = V(60), NN
+
+    Remarks = T, NN
+  type: text/markdown

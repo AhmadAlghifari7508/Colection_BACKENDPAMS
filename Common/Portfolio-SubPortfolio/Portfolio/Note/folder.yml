@@ -1,0 +1,42 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar  
+    R = Required  
+    DT = DateTime  
+    D = Decimal  
+    NN = Not Null  
+    AN = Allow Nulls  
+    T = Text
+
+    PortfolioCd = V(2),R  
+    Name = V(50), R  
+    ReferenceNo = V(20), NN
+
+    Address1 = V(50), R  
+    Address2 = V(50), NN  
+    Address3 = V(50), NN  
+    Address4 = V(50), NN
+
+    CityCd = V(5), R  
+    ZipCode = V(10), NN
+
+    PhoneNo = V(30), NN  
+    FaxNo = V(30), NN  
+    Website = V(50), NN
+
+    SIRPrefix = V(3), NN  
+    CBUniquePaymentNo = V(1), NN
+
+    Remarks = T, NN
+
+    PictureFileName = V(60), AN  
+    ReferenceFileName = V(60), AN
+  type: text/markdown

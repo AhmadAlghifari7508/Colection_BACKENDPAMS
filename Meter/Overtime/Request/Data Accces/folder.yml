@@ -1,0 +1,51 @@
+info:
+  name: Data Accces
+  type: folder
+  seq: 3
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    **Kolom SP, dari Hasil Data Access (**overtime-default**) -> dipakai di detail**
+
+    - **TrxType** → `string?` → Kode tipe transaksi dari `TN_Overtime`
+        
+    - **TrxTypeDescs** → `string?` → Deskripsi tipe transaksi
+        
+    - **CurrencyCd** → `string?` → Kode mata uang dari kontrak
+        
+    - **TaxCd** → `string?` → Kode pajak
+        
+    - **CreditTermsCd** → `string?` → Kode syarat kredit
+        
+    - **TaxDescs** → `string?` → Deskripsi pajak
+        
+    - **CurrencyDescs** → `string?` → Deskripsi mata uang
+        
+    - **CreditTermsDescs** → `string?` → Deskripsi syarat kredit
+        
+    - **ChargeType** → `string?` → Tipe charge ('F' = Flat, 'H' = Hourly)
+        
+    - **ChargeValue** → `decimal` → Nilai tarif yang terdaftar
+        
+    - **ChargeAmt** → `decimal` → Total biaya (dihitung otomatis di SP)
+        
+    - **FromHour** → `decimal` → Jam mulai (diambil dari header)
+        
+    - **ToHour** → `decimal` → Jam selesai (diambil dari header)
+        
+    - **FromMinute** → `decimal` → Menit mulai
+        
+    - **ToMinute** → `decimal` → Menit selesai
+        
+    - **StartDate** → `DateTime?` → Tanggal mulai lembur
+        
+    - **EndDate** → `DateTime?` → Tanggal selesai lembur
+        
+    - **TotalHour** → `decimal` → Total durasi dalam jam
+        
+
+    EndFragment
+  type: text/markdown

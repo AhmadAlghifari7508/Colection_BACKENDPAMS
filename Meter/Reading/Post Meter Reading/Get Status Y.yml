@@ -1,0 +1,58 @@
+info:
+  name: Get Status Y
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{base_url}}/api/meterusageposting"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Contoh coloum data yang bisa di post
+    request:
+      url: "{{base_url}}/api/meterusageposting"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Date
+          value: Wed, 18 Mar 2026 01:36:42 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "success": true,
+              "data": [
+                  {
+                      "meterReadingNo": "WT-ENG/12/11/001",
+                      "meterTypeCd": "MTWTR01",
+                      "descs": "Test Andriena  Meter",
+                      "cutoffDate": "2012-11-15T00:00:00",
+                      "billingDate": "2012-11-20T00:00:00",
+                      "userEdit": "ke Y",
+                      "timeEdit": "2026-02-23T10:35:44.133",
+                      "lastUpdateStamp": "AAAAACk2ZgI="
+                  }
+              ],
+              "totalCount": 1,
+              "page": 1,
+              "pageSize": 5,
+              "totalPages": 1,
+              "message": "Success"
+          }

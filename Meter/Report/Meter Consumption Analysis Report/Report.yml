@@ -1,0 +1,37 @@
+info:
+  name: Report
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_url}}/api/MeterCategoryConsumptionAnalysis?fromMeterCategoryCd=&toMeterCategoryCd=&fromMonthPeriod = 01&toMonthPeriod = 06&fromYearPeriod=2024&toYearPeriod=2026&format=pdf"
+  params:
+    - name: fromMeterCategoryCd
+      value: ""
+      type: query
+    - name: toMeterCategoryCd
+      value: ""
+      type: query
+    - name: "fromMonthPeriod "
+      value: " 01"
+      type: query
+    - name: "toMonthPeriod "
+      value: " 06"
+      type: query
+    - name: fromYearPeriod
+      value: "2024"
+      type: query
+    - name: toYearPeriod
+      value: "2026"
+      type: query
+    - name: format
+      value: pdf
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,33 @@
+info:
+  name: New Request
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/api/StampDuty"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: "{\r
+
+      \t\"fromAmt\": 300.00,\r
+
+      \t\"toAmt\": 400.00,\r
+
+      \t\"stampDutyAmt\": 10.00,\r
+
+      \t\"remarks\": \"Test Stamp Duty 2\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

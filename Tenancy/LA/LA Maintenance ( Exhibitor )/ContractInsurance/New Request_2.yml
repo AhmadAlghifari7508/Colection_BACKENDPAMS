@@ -1,0 +1,28 @@
+info:
+  name: New Request_2
+  type: http
+  seq: 8
+
+http:
+  method: DELETE
+  url: "{{base_Url}}/api/ContractInsurance"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"sequenceNo\": 2,\r
+
+      \    \"applicationNo\": \"PSLOE/WTC/26/01/003\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk18bk=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

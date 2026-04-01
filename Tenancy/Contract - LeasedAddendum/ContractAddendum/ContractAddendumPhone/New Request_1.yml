@@ -1,0 +1,41 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: "{{base_Url}}/api/ContractAddendumPhone"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"applicationNo\": \"PSLOE/WTC/26/01/003\",\r
+
+      \    \"addendumSequenceNo\": 2,\r
+
+      \    \"phoneNo\": \"021-809432847\",\r
+
+      \    \"descs\": \"Tes\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk24yI=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  V = VARCHAR
+
+  R = Required
+
+  PhoneNo = V(30), R
+
+  Descs = V(60)

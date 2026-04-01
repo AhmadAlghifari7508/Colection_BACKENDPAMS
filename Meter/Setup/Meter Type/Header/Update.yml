@@ -1,0 +1,78 @@
+info:
+  name: Update
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/metertype"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"MeterTypeCd\": \"TEST001\",\r
+
+      \  \"Descs\": \"Meter Update Component ADM\",\r
+
+      \  \"MeterCategoryCd\": \"ELECT\",\r
+
+      \  \"meterFormulaCd\": \"FBT88\",\r
+
+      \  \"ReadingType\": \"D\",\r
+
+      \  \"FirstRange\": 0,\r
+
+      \  \"SecondRange\": 0,\r
+
+      \  \"ThirdRange\": 0,\r
+
+      \  \"FourthRange\": 0,\r
+
+      \  \"MeterTrxType\": \"BB\",\r
+
+      \  \"MeterCurrencyCd\": \"IDR\",\r
+
+      \  \"MeterTaxCd\": \"0000\",\r
+
+      \  \"MeterCreditTermsCd\": \"00\",\r
+
+      \  \"AdminTrxType\": \"BB\",\r
+
+      \  \"AdminCurrencyCd\": \"IDR\",\r
+
+      \  \"AdminTaxCd\": \"0000\",\r
+
+      \  \"AdminCreditTermsCd\": \"00\",\r
+
+      \  \"Remarks\": \"Insert test\",\r
+
+      \  \"lastUpdateStamp\": \"AAAAACk17A4=\",\r
+
+      \  \"ComponentValues\": [\r
+
+      \     {\r
+
+      \        \"meterComponentCd\": \"ADM\",\r
+
+      \        \"descs\": \"ADMINISTRATION\",\r
+
+      \        \"chargeType\": \"F\",\r
+
+      \        \"chargeValue\": 100000.00000,\r
+
+      \        \"UpdateDetail\": false //ini kalau true. akan update untuk component detailnya, samain dengan component header yang di update \r
+
+      \    }\r
+
+      \  ]\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,7 @@
+info:
+  name: Meter Class Confirmation
+  type: folder
+  seq: 4
+
+request:
+  auth: inherit

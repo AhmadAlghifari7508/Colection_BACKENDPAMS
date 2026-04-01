@@ -1,0 +1,38 @@
+info:
+  name: Create Code
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{base_url}}/api/metercodegenerator"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"baseMeterTypeCd\": \"BT88\",\r
+
+      \  \"baseMeterCd\": \"LBT88\",\r
+
+      \  \"format\": \"PLN-$N\", //wajib ada $N untuk running numbernya\r
+
+      \  \"startNo\": 1, //angka awal running number\r
+
+      \  \"recordNo\": 5, //di FE Column No of Record(s). Jumlah code yang dibuat\r
+
+      \  \"skip\": 0, //Loncat angka antar meter -> misal skip 2, startno 1 jadi, = 1, 4, 7\r
+
+      \  \"outputLength\": 8,\r
+
+      \  \"numberOfDigit\": 4 //digit running -> jika, 4 jadi 0001\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

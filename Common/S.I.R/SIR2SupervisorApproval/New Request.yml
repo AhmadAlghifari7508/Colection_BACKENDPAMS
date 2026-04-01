@@ -1,0 +1,34 @@
+info:
+  name: New Request
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/SIR2SupervisorApproval"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"SIRNo\": \"00016\",\r
+
+      \    \"Category\": \"N\",\r
+
+      \    \"SIRStatus\": \"A\",\r
+
+      \    \"ReasonCd\": null,\r
+
+      \    \"ReasonDescs\": \"\",\r
+
+      \    \"Remarks\": \"Test SIR2\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

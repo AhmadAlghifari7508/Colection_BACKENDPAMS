@@ -1,0 +1,17 @@
+info:
+  name: Get By Key
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_url}}/api/TaxSubPortfolioD/001/2102/VAT"
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJEYW51aCIsInVzZXJOYW1lIjoiZGFudWgiLCJyb2xlIjoiTSIsInN1YlBvcnRmb2xpb0NkIjoiMDAxIiwibmJmIjoxNzY3NzczMjQyLCJleHAiOjE3NjgzNzgwNDIsImlzcyI6IkFQSSIsImF1ZCI6IlBhbXNDbGllbnQifQ.Sgr4kEWtGxN5nTHWa6KZPJBQNEWJ4vPyJWTzJuOrgyM
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

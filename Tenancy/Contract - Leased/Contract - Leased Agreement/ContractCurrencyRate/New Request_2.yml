@@ -1,0 +1,32 @@
+info:
+  name: New Request_2
+  type: http
+  seq: 7
+
+http:
+  method: DELETE
+  url: "{{base_Url}}/api/ContractCurrencyRate"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"applicationNo\": \"PSMR/WTC/26/03/006\",\r
+
+      \    \"currencyCd\": \"IDR\",\r
+
+      \    \"fromDate\": \"2026-03-31\",\r
+
+      \    \"toDate\": \"2027-02-21\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3ZFY=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

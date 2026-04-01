@@ -1,0 +1,23 @@
+info:
+  name: Data Access
+  type: folder
+  seq: 3
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    Get Component By Formula:  
+    dari MeterFormula/{{MeterFormulaCd}}/components  
+    jadi DataAccess/Components/header?meterFormulaCd=F 1 KVA&meterTypeCd=fe  
+    dan detailnya.
+
+    - Add Meter Type GET .../header meterFormulaCd
+        
+    - Edit Meter Type GET .../header meterTypeCd & meterFormulaCd
+        
+    - Add Meter Detail GET .../detail meterTypeCd
+        
+    - Edit Meter Detail GET .../detail meterTypeCd & meterCd
+  type: text/markdown

@@ -1,0 +1,22 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar  
+    R = Required  
+    DT = DateTime  
+    D = Decimal  
+    NN = Not Null  
+    AN = Allow Nulls  
+    T = Text
+
+    ProgrammerID = V(10), R  
+    Name = V(50), R  
+    Remarks = T, NN
+  type: text/markdown

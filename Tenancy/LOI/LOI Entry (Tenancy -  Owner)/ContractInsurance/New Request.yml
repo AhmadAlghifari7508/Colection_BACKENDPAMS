@@ -1,0 +1,303 @@
+info:
+  name: New Request
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{base_Url}}/api/ContractInsurance"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"applicationNo\": \"PSLOE/WTC/26/01/003\",\r
+
+      \    \"contactId\": \"WTC120900491\",\r
+
+      \    \"insuranceCategoryCd\": \"AR\",\r
+
+      \    \"startDate\": \"2026-02-04\",\r
+
+      \    \"endDate\": \"2026-02-04\",\r
+
+      \    \"insuranceAmt\": 10.00,\r
+
+      \    \"sumInsuredAmt\": 100.00\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  \[if gte mso 9\]>1111\[if gte mso 9\]>\[if gte mso 9\]>MicrosoftInternetExplorer402DocumentNotSpecified7.8 磅Normal0\[if gte mso 9\]>  
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  V = Vachar
+
+  R = Required
+
+  D = Decimal
+
+  DT = DateTime
+
+  NN = Not Null
+
+  ContactId = V(20), R
+
+  InsuranceCategoryId = V(5), R
+
+  StartDate = DT, R
+
+  EndDate = DT, R
+
+  InsuranceAmt = D(21, 5), R
+
+  SumInsuredAmt = D(21, 5), R

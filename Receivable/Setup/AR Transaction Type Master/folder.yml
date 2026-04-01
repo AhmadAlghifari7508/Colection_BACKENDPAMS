@@ -1,0 +1,7 @@
+info:
+  name: AR Transaction Type Master
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit

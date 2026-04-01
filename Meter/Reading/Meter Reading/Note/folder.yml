@@ -1,0 +1,50 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    **BAGIAN HEADER**
+
+    Data yang keluar, hanya yang berstatus N (NEW)
+
+    **Penjelasan**
+
+    - IsMeterTypeEditable **bernilai** **`false`**: Artinya sudah ada data pemakaian meter header yang diinput di detail. Oleh karena itu, field seperti **Meter Type** harus dikunci (**Disabled**) agar tidak terjadi ketidakkonsistenan data.
+        
+    - IsMeterTypeEditable **bernilai** **`true`**: User diperbolehkan mengubah **Meter Type**. ketika Edit
+        
+    - Look-Up = wajib pilih meter Type dulu. lalu pilih meter code, karna ini sesuai sama meter type yang diatas
+        
+    - Cutoff Date, Billing Date, dan Due Date = DEFAULT GETDATE, tapi bisa ganti user datenya
+        
+
+    **BAGIAN DETAIL,** Ketika post, ambil nilai dari DataAcces:
+
+    - **Lot no dari lot no meter code (READ ONLY)**
+        
+    - **previousReadingDate dari currentReadingDate (READ ONLY)**
+        
+    - **first (1st) PreviousReading dari firstCurrentReading (READ ONLY)**
+        
+    - **second (2nd) PreviousReading dari secondCurrentReading (READ ONLY)**
+        
+    - 1stCurrentReading defaultnya = 0 (BISA DI INPUT USER)
+        
+    - 2ndCurrentReading defaultnya = 0 **(READ ONLY)**
+        
+    - bagian Usage Reading, Read Only. **JANGAN LUPA FE buat**
+        
+
+    **hitung secara real-time (on-the-fly) di layar, saat user mengetik 1stCurrentReading**
+
+    - **1stUsage = 1stCurrentReading - 1stPreviousReading**
+        
+    - **2ndUsage = 1ndCurrentReading - 1ndPreviousReading**
+        
+    - Jadi, nilai CurrentReading harus lebih besar. dari Previous Reading kalau ga nanti ada pesan erorr, dari Validasi BE sudah ada
+  type: text/markdown

@@ -1,0 +1,17 @@
+info:
+  name: GET all
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_url}}/api/ARTransactionTypeMaster"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

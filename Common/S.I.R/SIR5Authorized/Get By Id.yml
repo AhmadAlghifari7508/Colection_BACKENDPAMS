@@ -1,0 +1,17 @@
+info:
+  name: Get By Id
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{base_url}}/api/SIR5Authorized/{{SIRNo}}"
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJEYW51aCIsInVzZXJOYW1lIjoiZGFudWgiLCJyb2xlIjoiTSIsInN1YlBvcnRmb2xpb0NkIjoiMDAxIiwibmJmIjoxNzY3OTQ4NzIwLCJleHAiOjE3Njg1NTM1MjAsImlzcyI6IkFQSSIsImF1ZCI6IlBhbXNDbGllbnQifQ.IM0HaUxD9c_kuMigtEVXTyigrUtQ-mct7QWOqbUanRQ
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

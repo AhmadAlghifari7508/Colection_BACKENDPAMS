@@ -1,0 +1,28 @@
+info:
+  name: New Request_2
+  type: http
+  seq: 6
+
+http:
+  method: DELETE
+  url: "{{base_url}}/api/LotAnalysisD"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"lotAnalysisCategory\": \"L2\",\r
+
+      \    \"lotAnalysisCd\": \"L2-003\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3ZB4=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

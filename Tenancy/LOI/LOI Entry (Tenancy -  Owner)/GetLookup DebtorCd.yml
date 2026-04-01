@@ -1,0 +1,33 @@
+info:
+  name: GetLookup DebtorCd
+  type: http
+  seq: 20
+
+http:
+  method: GET
+  url: "{{base_url}}/api/GetLookup/ARDebtor?page=1&pageSize=20&search&contactId=CIATMMANDIRI&status=Y"
+  params:
+    - name: page
+      value: "1"
+      type: query
+    - name: pageSize
+      value: "20"
+      type: query
+    - name: search
+      value: ""
+      type: query
+    - name: contactId
+      value: CIATMMANDIRI
+      type: query
+    - name: status
+      value: Y
+      type: query
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

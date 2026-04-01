@@ -1,0 +1,99 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    \[if gte mso 9\]>1111\[if gte mso 9\]>\[if gte mso 9\]>MicrosoftInternetExplorer402DocumentNotSpecified7.8 磅Normal0\[if gte mso 9\]>
+
+    V = Vachar
+
+    R = Required
+
+    DT = DateTime
+
+    D = Decimal
+
+    NN = Not Null
+
+    AN = Allow Nulls
+
+    T = Text
+
+    RunningCd = V(5), R
+
+    Descs = V(60), R
+
+    BasedOn = V(1), R
+
+    ResetOn = V(1), R
+
+    NumberDigit = D, R
+
+    FormatType = V(30), R
+
+    YearFormat = V(1), R
+
+    ModuleCd = V(2), AN
+
+    Remarks = T, NN
+
+    BasedOn = P(Portfolio), S(SubPortfolio).
+
+    ResetOn = M(Month), Y(Year), N(Never).
+
+    YearFormat = 4 = 4Digit, 2 = 2Digit
+
+    Logic JavaScript yg ada di VB.Net
+
+    " Sub And Functions"
+
+    ```
+        Private Sub CreateClientScript()
+            If Not Page.ClientScript.IsStartupScriptRegistered("BasedOnResetOn") Then
+                Dim sb As New StringBuilder
+                sb.Append("<script language=&#x27;JavaScript&#x27;>")
+                'Validasi Tahun, bila Reset Yearly Maka Format Harus Mengandung $Y
+                sb.AppendLine("function ValidateYear(oSrc, args) {")
+                sb.AppendLine("var rdbResetOnYear = document.getElementById('" & rbYear.ClientID & "');")
+                sb.AppendLine("var searchyear = /.*\$Y.*/")
+                sb.AppendLine("if (rdbResetOnYear.checked==true)")
+                sb.AppendLine("{")
+                sb.AppendLine("args.IsValid=searchyear.test(args.Value);")
+                sb.AppendLine("}")
+                sb.AppendLine("else")
+                sb.AppendLine("{")
+                sb.AppendLine("args.IsValid=true;")
+                sb.AppendLine("}")
+                sb.AppendLine("}")
+                sb.AppendLine("function ValidateMonthAndYear(oSrc,args)")
+                sb.AppendLine("{")
+                sb.AppendLine("    var rdbResetOnMonth = document.getElementById('" & rbMonth.ClientID & "');")
+                sb.AppendLine("    var inputString=args.Value; ")
+                sb.AppendLine("    if (rdbResetOnMonth.checked==true)")
+                sb.AppendLine("    {        ")
+                sb.AppendLine("        if ((inputString.indexOf('$Y') >= 0) && (inputString.indexOf('$M') >= 0))")
+                sb.AppendLine("        {")
+                sb.AppendLine("            args.IsValid = true;")
+                sb.AppendLine("        }")
+                sb.AppendLine("       else")
+                sb.AppendLine("        {")
+                sb.AppendLine("            args.IsValid = false;")
+                sb.AppendLine("        }")
+                sb.AppendLine("    }")
+                sb.AppendLine("    else")
+                sb.AppendLine("    {")
+                sb.AppendLine("        args.IsValid = true;")
+                sb.AppendLine("    }       ")
+                sb.AppendLine("}")
+                sb.AppendLine("</script>")
+                Page.ClientScript.RegisterStartupScript(Me.GetType, "BasedOnResetOn", sb.ToString)
+            End If
+        End Sub
+
+     ```
+  type: text/markdown

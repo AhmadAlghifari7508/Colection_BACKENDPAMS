@@ -1,0 +1,103 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar  
+    R = Required  
+    DT = DateTime  
+    D = Decimal  
+    NN = Not Null  
+    AN = Allow Nulls  
+    T = Text
+
+    ChargesSequenceNo = D, R
+
+    LotNo = V(20), AN
+
+    DefaultChargeType = V(1), NN  
+    TrxType = V(8), R
+
+    Descs = V(150), NN
+
+    CurrencyCd = V(4), R  
+    CreditTermsCd = V(2), R
+
+    ChargeBasis = V(1), NN  
+    BillingCycle = V(1), NN  
+    BillingPeriodDescs = V(1), NN  
+    BillingNumberingDescs = V(1), NN  
+    BillingMethod = V(1), NN
+
+    BillingInterval = D, R  
+    BillingDay = D, R  
+    BillingPeriodMod = D, NN  
+    BillingFixedDay = D, NN  
+    BillingFixedPeriodAhead = D, NN
+
+    TotalArea = D, NN  
+    BillingRate = D, NN  
+    BillingPercent = D, NN  
+    BillingFrequency = D, NN  
+    BillingAmt = D, NN
+
+    TermsPayment = V(1), NN
+
+    DiscountCd = V(5), AN  
+    DiscountAmt = D, NN
+
+    StartDate = DT, R  
+    EndDate = DT, R
+
+    AddressCd = V(5), R
+
+    FOCStart = DT, AN  
+    FOCEnd = DT, AN  
+    FOCAmt = D, NN
+
+    Remarks = V, NN
+
+    ...
+
+    fungsi dari endpoint GetContractStatus
+
+    if Status = A
+
+    Button Add,Edit, dan Delete = False (Disabled)
+
+    if Status = N
+
+    Button Add,Edit, dan Delete = true (Enabled)
+
+    ...
+
+    fungsi dari endpoint ValidateTrxType
+
+    Untuk mengecek apakah TrxType yang di pilih user valid atau tidak,
+
+    if TrxType nya valid maka return = " ", dan selanjutnya jalankan endpoint GetTrxTypeData untuk mengisi default value Descs dan CurrencyCd.
+
+    if TrxType nya invalid maka return = Invalid Transaction Type, dan tidak lanjut menjalankan endpoint GetTrxTypeData.
+
+    ...  
+    fungsi dari endpoint GetTrxTypeData untuk return Value TrxTypeDescs dan CurrencyCd, untuk mengisi Descs dan CurrencyCd.
+
+    ...
+
+    fungsi dari endpoint GetDiscountAmount untuk mengisi value DiscountAmt ketika DiscountCd nya <> " ".
+
+    param TrxAmt di endpoint ini = BillingAmt.
+
+    ...
+
+    endpoint GetContractDefault
+
+    data contractDefaults fungsi nya untuk mengisi default value CreditTerms, StartDate, EndDate, AddressCd, (AddressContactID dari value ContactId) di form Add atau edit. dan untuk mengisi param ContactID di endpoint GetLookup Address.
+
+    data chargesBillingDefaults fungsi nya untuk mengisi value Total Area, CurrencyCd, CurrencyDescs, BillingRate, dan BillingAmt. untuk CurrencyCd, CurrencyDescs, BillingRate, dan BillingAmt value nya sesuai dari ChargeType yang dipilih.
+  type: text/markdown

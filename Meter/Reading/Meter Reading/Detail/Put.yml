@@ -1,0 +1,48 @@
+info:
+  name: Put
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/meterreading/detail"
+  body:
+    type: json
+    data: "{\r
+
+      \    // NOTE: yang auto dari DataAcces\r
+
+      \  \"meterReadingNo\": \"ACQ-000009\",\r
+
+      \  \"meterSequenceNo\": \"29\",\r
+
+      \  \"meterTypeCd\": \"10560VAA\",\r
+
+      \  \"meterCd\": \"12345\", \r
+
+      \  \"lotNo\": \"03F0001-M\", //auto\r
+
+      \  \"firstCurrentReading\": 400,\r
+
+      \  \"secondCurrentReading\": 0, //auto\r
+
+      \  \"previousReadingDate\": \"2012-09-28T00:00:00\", //auto\r
+
+      \  \"firstPreviousReading\": 600.00, //auto\r
+
+      \  \"secondPreviousReading\": 0, //auto\r
+
+      \  \"remarks\": \"update\",\r
+
+      \  \"lastUpdateStamp\": \"AAAAACk17gI=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

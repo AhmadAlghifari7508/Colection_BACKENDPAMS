@@ -1,0 +1,130 @@
+info:
+  name: Post
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{base_url}}/api/ARSpecification"
+  body:
+    type: json
+    data: "{\r
+
+      \  //\"moduleCd\": \"AR\",\r
+
+      \  \"batchControl\": \"N\", // Y (Yes) / N (No)\r
+
+      \  \"batchNumbering\": \"A\", // Manual (M), Semi Auto (S), Auto (A)\r
+
+      \  \"amortizationPaymentControl\": \"N\", // Y (Yes) / N (No)\r
+
+      \  \"printDocument\": \"B\", // B (Before Posting) / A (After Posting)\r
+
+      \  \"temporaryInvoiceRunningCd\": \"ACQ\",\r
+
+      \  \"unidentifiedDebtorCd\": \"001\",\r
+
+      \  \"forexRevaluationTrxType\": \"ACQ\",\r
+
+      \  \"revaluationRunningCd\": \"ACQ\",\r
+
+      \  \"defaultReceiptBankCd\": \"MALL IN\",\r
+
+      \  \"maximumUnderPaymentAmt\": 999999999.00,\r
+
+      \  \"maximumOverPaymentAmt\": 9999999999.00,\r
+
+      \  \"depositBillingJournal\": \"N\", // Y (Yes) / N (No) - read only\r
+
+      \r
+
+      \  \"stampDutyBasedOn\": \"I\", // I (Invoice) / O (Official Receipt)\r
+
+      \  \"stampDutyTrxType\": \"DPI\",\r
+
+      \  \"stampDutyTaxCd\": \"1000\",\r
+
+      \r
+
+      \  \"journalMode\": \"W\", // C (Combine), S (Split AR-VAT), W (Split AR-VAT-WH) - read only\r
+
+      \  \"withholdingTreatment\": \"D\", // A (AR Expense), E (Expense), P (Prepaid), D (AR Prepaid) - read only\r
+
+      \  \"withholdingTrxType\": \"ADVOP01\",\r
+
+      \  \"vatTrxType\": \"ADVOP11\",\r
+
+      \  \"accruedWithholdingMode\": \"O\", // S (Standard) / O (Others) - read only\r
+
+      \  \"accruedWithholdingOthersAdditionalJournal\": \"N\", // Y (Yes) / N (No) - read only\r
+
+      \  \"cnOthersTrxType\": \"CN07\",\r
+
+      \  \"allocationOthersTrxType\": \"ALAD\",\r
+
+      \r
+
+      \  \"penaltyType\": \"Y\", // N (None), Y (Yearly %), M (Monthly %)\r
+
+      \  \"penaltyTrxType\": \"PEN\",\r
+
+      \  \"penaltyDaysInYear\": 365,\r
+
+      \  \"penaltyCurrencyCd\": \"IDR\",\r
+
+      \  \"penaltyTaxCd\": \"0000\",\r
+
+      \  \"penaltyValue\": 18.00,\r
+
+      \  \"penaltyAmt\": \"P\", // F (In Full) / P (In Partial)\r
+
+      \  \"penaltyIncludeWithholding\": \"N\", // Y (Yes) / N (No)\r
+
+      \  \r
+
+      \  \"age1\": 30,\r
+
+      \  \"age2\": 60,\r
+
+      \  \"age3\": 90,\r
+
+      \  \"age4\": 120,\r
+
+      \  \"age5\": 150,\r
+
+      \  \"age6\": 180,\r
+
+      \r
+
+      \  \"reminderRunningCd\": \"RE\",\r
+
+      \  \"reminder1\": 0,\r
+
+      \  \"reminder2\": 0,\r
+
+      \  \"reminder3\": 0,\r
+
+      \  \"reminder4\": 0,\r
+
+      \  \"remarks\": \"penalty rate per subportfolio\",\r
+
+      \r
+
+      \  //\"detailForexTrx\": \"N\", \r
+
+      \  //\"glModuleCd\": \"GL\",\r
+
+      \  //\"taxInvoiceTrxType\": null,\r
+
+      \  \"transactionCount\": 1 \r
+
+      }\r\n"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

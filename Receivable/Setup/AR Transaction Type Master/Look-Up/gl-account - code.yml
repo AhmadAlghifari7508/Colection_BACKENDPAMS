@@ -1,0 +1,39 @@
+info:
+  name: gl-account - code
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: "{{base_url}}/api/GetLookup/gl-account/code"
+  params:
+    - name: search
+      value: ""
+      type: query
+      disabled: true
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  - Debtor Account Code
+      
+  - Advance Account Code
+      
+  - Deposit Account Code
+      
+  - Under Payment Account Code
+      
+  - Over Payment Account Code
+      
+  - Income Account Code
+      
+  - Deferred Account Code
+      
+  - Rounding Correction Account Code

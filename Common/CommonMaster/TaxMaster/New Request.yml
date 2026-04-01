@@ -1,0 +1,30 @@
+info:
+  name: New Request
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{base_url}}/api/TaxMasterH"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"taxCd\": \"TES1\",\r
+
+      \    \"descs\": \"Test123\",\r
+
+      \    \"category\": \"E\",\r
+
+      \    \"joinLevel\": 0\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

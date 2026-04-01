@@ -1,0 +1,251 @@
+info:
+  name: Insert
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/api/ARTransactionTypeMaster"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"trxType\": \"TESTFIRA\",\r
+
+      \  \"descs\": \"TESTING INSERT\",\r
+
+      \  \"shortDescs\": \"INSERT\",\r
+
+      \  \"trxClass\": \"I\", \r
+
+      \  \"trxTypeGroupCd\": null,\r
+
+      \  \"runningCd\": \"ACQ\",\r
+
+      \  \"glAmortizationRunningCd\": \"ACQ\",\r
+
+      \  \"journalType\": \"I\",\r
+
+      \  \"amortizeStatus\": \"M\",\r
+
+      \  \"journalCategory\": \"D\",\r
+
+      \  \"indirectRunningCd\": \"ACQ\",\r
+
+      \  \"glTrxType\": \"ACQ\",\r
+
+      \  \"glAmortizationTrxType\": \"ACQ\",\r
+
+      \  \"currencyCd\": \"AUD\",\r
+
+      \  \"fixAmt\": 100000.0,\r
+
+      \  \"taxCd\": \"0000\",\r
+
+      \  \"taxBasePercent\": 100.0,\r
+
+      \  \"allocPriority\": 9,\r
+
+      \  \"stampDuty\": \"Y\",\r
+
+      \  \"debtorCreditorPrefixCd\": null,\r
+
+      \  \"debtorCreditorAccountCd\": null,\r
+
+      \  \"incomeExpensePrefixCd\": null,\r
+
+      \  \"incomeExpenseAccountCd\": null,\r
+
+      \  \"defferedPrefixCd\": null,\r
+
+      \  \"defferedAccountCd\": null,\r
+
+      \  \"penaltyStatus\": \"N\",\r
+
+      \  \"t1\": null,\r
+
+      \  \"t2\": null,\r
+
+      \  \"t11\": \"ANY_VALUE\",\r
+
+      \  \"lastUpdateStamp\": null\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Insert
+    request:
+      url: "{{base_url}}/api/ARTransactionTypeMaster"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"trxType\": \"TESTFIRA\",\r
+
+          \  \"descs\": \"TESTING INSERT\",\r
+
+          \  \"shortDescs\": \"INSERT\",\r
+
+          \  \"trxClass\": \"I\", \r
+
+          \  \"trxTypeGroupCd\": null,\r
+
+          \  \"runningCd\": \"ACQ\",\r
+
+          \  \"glAmortizationRunningCd\": \"ACQ\",\r
+
+          \  \"journalType\": \"I\",\r
+
+          \  \"amortizeStatus\": \"M\",\r
+
+          \  \"journalCategory\": \"D\",\r
+
+          \  \"indirectRunningCd\": \"ACQ\",\r
+
+          \  \"glTrxType\": \"ACQ\",\r
+
+          \  \"glAmortizationTrxType\": \"ACQ\",\r
+
+          \  \"currencyCd\": \"AUD\",\r
+
+          \  \"fixAmt\": 100000.0,\r
+
+          \  \"taxCd\": \"0000\",\r
+
+          \  \"taxBasePercent\": 100.0,\r
+
+          \  \"allocPriority\": 9,\r
+
+          \  \"stampDuty\": \"Y\",\r
+
+          \  \"debtorCreditorPrefixCd\": null,\r
+
+          \  \"debtorCreditorAccountCd\": null,\r
+
+          \  \"incomeExpensePrefixCd\": null,\r
+
+          \  \"incomeExpenseAccountCd\": null,\r
+
+          \  \"defferedPrefixCd\": null,\r
+
+          \  \"defferedAccountCd\": null,\r
+
+          \  \"penaltyStatus\": \"N\",\r
+
+          \  \"t1\": null,\r
+
+          \  \"t2\": null,\r
+
+          \  \"t11\": \"ANY_VALUE\",\r
+
+          \  \"lastUpdateStamp\": null\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Date
+          value: Wed, 18 Feb 2026 07:09:46 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "success": true,
+              "data": {
+                  "trxType": "TESTFIRA",
+                  "moduleCd": "AR",
+                  "descs": "TESTING INSERT",
+                  "shortDescs": "INSERT",
+                  "trxClass": "I",
+                  "trxTypeGroupCd": null,
+                  "runningCd": "ACQ",
+                  "glAmortizationRunningCd": "ACQ",
+                  "journalType": "I",
+                  "amortizeStatus": "M",
+                  "journalCategory": "D",
+                  "indirectRunningCd": "ACQ",
+                  "glTrxType": "ACQ",
+                  "glAmortizationTrxType": "ACQ",
+                  "glModuleCd": "GL",
+                  "currencyCd": "AUD",
+                  "fixAmt": 100000,
+                  "taxCd": "0000",
+                  "taxBasePercent": 100,
+                  "allocPriority": 9,
+                  "stampDuty": "Y",
+                  "debtorCreditorAccountCd": null,
+                  "debtorCreditorPrefixCd": null,
+                  "advanceAccountCd": null,
+                  "advancePrefixCd": null,
+                  "depositAccountCd": null,
+                  "depositPrefixCd": null,
+                  "underPaymentAccountCd": null,
+                  "underPaymentPrefixCd": null,
+                  "overPaymentAccountCd": null,
+                  "overPaymentPrefixCd": null,
+                  "incomeExpenseAccountCd": null,
+                  "incomeExpensePrefixCd": null,
+                  "defferedAccountCd": null,
+                  "defferedPrefixCd": null,
+                  "roundingAccountCd": null,
+                  "roundingPrefixCd": null,
+                  "penaltyStatus": "N",
+                  "preDefinedJournalCd": null,
+                  "lineDescs": "",
+                  "nextPeriodReversal": "N",
+                  "currencyControl": "N",
+                  "allowChangeTAnalysis": "N",
+                  "t0": "PT",
+                  "t1": null,
+                  "t2": null,
+                  "t3": null,
+                  "t4": null,
+                  "t5": null,
+                  "t6": null,
+                  "t7": null,
+                  "t8": null,
+                  "t9": null,
+                  "t10": null,
+                  "t11": "ANY_VALUE",
+                  "t12": null,
+                  "t13": null,
+                  "t14": null,
+                  "t15": null,
+                  "t16": null,
+                  "t17": null,
+                  "t18": null,
+                  "t19": null,
+                  "t20": null,
+                  "t21": null,
+                  "t22": null,
+                  "t23": null,
+                  "t24": null,
+                  "t25": null,
+                  "t26": null,
+                  "t27": null,
+                  "t28": null,
+                  "t29": null,
+                  "t30": null,
+                  "remarks": "",
+                  "userInput": "danuh",
+                  "userEdit": "danuh"
+              },
+              "message": "Success"
+          }

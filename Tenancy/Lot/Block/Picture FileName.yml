@@ -1,0 +1,26 @@
+info:
+  name: Picture FileName
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: "{{base_url}}/api/Block/picture/90a23fa8-8f0e-4b30-9d51-f2dd4c3d0d01.jpg"
+  headers:
+    - name: Content-Type
+      value: multipart/form-data
+  body:
+    type: multipart-form
+    data:
+      - name: ""
+        type: text
+        value: af7b6dae-bde4-4705-8749-9eff9c1d7cc9.png
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,30 @@
+info:
+  name: New Request
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/api/CurrencyMasterTaxRate"
+  body:
+    type: json
+    data: "{\r
+
+      \            \"currencyCd\": \"TES\",\r
+
+      \            \"startDate\": \"2026-05-01\",\r
+
+      \            \"endDate\": \"2027-04-30\",\r
+
+      \            \"rate\": 10.00\r
+
+      }\r\n"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

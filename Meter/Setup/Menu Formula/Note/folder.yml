@@ -1,0 +1,83 @@
+info:
+  name: Note
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    | No | Contoh Salah | Alasan Gagal | Contoh Benar |
+    | --- | --- | --- | --- |
+    | 1 | `$N1-$P1` | Tidak dibungkus kurung siku `[]` | `[$M1=$N1.-$P1.]` |
+    | 2 | `[$M1=$N1-$P1]` | Variabel `$N1` dan `$P1` kurang titik `.` | `[$M1=$N1.-$P1.]` |
+    | 3 | `[$CPLN. \\\* 100]` | Kode PLN tidak ada di **MeterClass** | `[$CADMIN. \\\* 100]` |
+    | 4 | `[$M1.=$N1.]` | Sisi kiri (`$M1`) tidak boleh pakai titik | `[$M1=$N1.]` |
+
+    ### 📜 Panduan Penulisan Formula (`Prescription`)
+
+    Formula di sistem ini menggunakan perpaduan antara **Assignment (Penugasan)** di dalam kurung siku `[...]` dan **View (Tampilan Akhir)** di luar kurung siku.
+
+    **Ini udah di Validasi semua di BE**
+
+    ---
+
+    #### 1\. Aturan Kurung Siku `[...]`
+
+    - Setiap rumus perhitungan harus dibungkus dalam kurung siku.
+        
+    - **Wajib Berpasangan:** Jumlah `[` harus sama dengan `]`.
+        
+    - **Tidak Boleh Nesting:** Kamu tidak bisa membuat kurung di dalam kurung seperti `[[...]]`.
+        
+    - **Contoh:** `[$M1=$N1.-$P1.]` (Benar), `$M1=$N1.-$P1.` (Salah, tidak ada kurung).
+        
+
+    #### 2\. Aturan Titik `.` pada Variable
+
+    Ini adalah aturan yang paling sering membuat validasi gagal:
+
+    - **Variable Tetap (Fixed) & Komponen (****`$C`****) Wajib Pakai Titik:** Setiap variable sistem atau kode komponen harus diakhiri dengan titik `.` jika ia berdiri sebagai operan. Contohnya: **Variabel Component ($Cxx.) DAN Variabel Fixed (System Variable) = $P1. $N1. $U1. $DOC. $DP. $DC. - Sisi Kanan**
+        
+    - **Salah:** `$N1`, `$P1`, `$CADMIN`
+        
+    - **Benar:** `$N1.`, `$P1.`, `$CADMIN.`
+        
+    - **Variable Memori (****`$M`****,** **`$A`****,** **`$B`****,** **`$T`****) Tidak Pakai Titik di dalam Penugasan:** - Sisi Kiri
+        
+        - **Contoh:** `[$M1=$N1.-$P1.]` -> `$M1` di sisi kiri (left side) tidak pakai titik.
+            
+
+    #### 3\. Validasi Komponen (`$C`)
+
+    - Setiap variable yang diawali dengan **`$C`** dianggap sebagai **Meter Component**.
+        
+    - MeterClass yang sedang diedit.
+        
+    - MeterClass cuma ada `ADMIN` dan `MAINT`, maka `$CADMIN.` valid, tapi `$CPLN.` akan gagal saat di-save.
+        
+
+    #### 4\. Struktur Assignment (Sisi Kiri `=`)
+
+    - Sisi kiri dari tanda sama dengan `=` di dalam kurung siku hanya boleh diawali dengan:
+        
+        1. `$M` (Memory)
+            
+        2. `$B` (Billing)
+            
+        3. `$A` (Administration)
+            
+        4. `$T` (Total / Temporary)
+            
+    - **Contoh:** `[$M_TOTAL=$N1.-$P1.]`
+        
+
+    #### 5\. Aturan VIEW (Tulisan di luar kurung)
+
+    - Apa pun yang tertulis di luar kurung siku `[...]` dianggap sebagai "View" atau hasil yang akan ditampilkan/dicetak.
+        
+    - Jika kamu memanggil variable di area View, variable tersebut **tetap harus pakai titik**.
+        
+    - **Contoh:** `[$M1=$N1.-$P1.] Pakai air sebanyak $M1. m3` _(Keterangan:_ `_$M1_` _dihitung di dalam kurung, lalu ditampilkan di area View menggunakan titik)._
+  type: text/markdown

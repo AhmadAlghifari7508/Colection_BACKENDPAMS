@@ -1,0 +1,33 @@
+info:
+  name: lookup-Lot By ApplicarionNo
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{base_Url}}/api/GetLookup/TNLot?page=1&pageSize=20&search=&applicationNo=PSLOE/WTC/26/01/003&excludeOccupant=true"
+  params:
+    - name: page
+      value: "1"
+      type: query
+    - name: pageSize
+      value: "20"
+      type: query
+    - name: search
+      value: ""
+      type: query
+    - name: applicationNo
+      value: PSLOE/WTC/26/01/003
+      type: query
+    - name: excludeOccupant
+      value: "true"
+      type: query
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

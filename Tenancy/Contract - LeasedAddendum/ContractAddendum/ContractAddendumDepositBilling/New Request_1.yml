@@ -1,0 +1,330 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 13
+
+http:
+  method: PUT
+  url: "{{base_Url}}/api/ContractAddendumDepositBilling"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"addendumDepositSequenceNo\": 6,\r
+
+      \    \"addendumSequenceNo\": 2,\r
+
+      \    \"sequenceNo\": 0,\r
+
+      \    \"applicationNo\": \"PSLOE/WTC/26/01/003\",\r
+
+      \    \"trxType\": \"AA\",\r
+
+      \    \"descs\": \"Invoice Deposit\",\r
+
+      \    \"billingDate\": \"2026-02-05\",\r
+
+      \    \"billingDueDate\": \"2026-02-07\",\r
+
+      \    \"creditTermsCd\": \"00\",\r
+
+      \    \"AddressCd\": \"01\",\r
+
+      \    \"currencyCd\": \"IDR\",\r
+
+      \    \"depositAmt\": 11.00,\r
+
+      \    \"refundDate\": \"2026-02-06\",\r
+
+      \    \"remarks\": \"Tes123\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk242c=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  \[if gte mso 9\]>1111\[if gte mso 9\]>\[if gte mso 9\]>MicrosoftInternetExplorer402DocumentNotSpecified7.8 磅Normal0\[if gte mso 9\]>  
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  V = Vachar
+
+  R = Required
+
+  DT = DateTime
+
+  D = Decimal
+
+  TrxType = V(8), R
+
+  Descs = V(150)
+
+  BillingDate = DT, R
+
+  CreditTermsCd = V(2)
+
+  AddressCd = V(5)
+
+  CurrencyCd = V(4), R
+
+  DepositAmt = D(21, 5), R

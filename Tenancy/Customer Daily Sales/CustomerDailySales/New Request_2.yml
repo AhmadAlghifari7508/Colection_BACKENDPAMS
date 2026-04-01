@@ -1,0 +1,28 @@
+info:
+  name: New Request_2
+  type: http
+  seq: 7
+
+http:
+  method: DELETE
+  url: "{{base_Url}}/api/CustomerDailySales"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"applicationNo\": \"PPJB/WTC/12/03/0004\",\r
+
+      \    \"sequenceNo\": 1,\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk2ZiI=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

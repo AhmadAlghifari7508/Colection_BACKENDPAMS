@@ -1,0 +1,89 @@
+info:
+  name: PUT
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/MeterFormula"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: "{\r
+
+      \  \"MeterFormulaCd\": \"FBT88\",\r
+
+      \  \"MeterClassCd\": \"BT87\", // disable kalau statusnya Y aja, udah ada validasi\r
+
+      \  \"Prescription\": \"[$M1 = ($CFM.) * ($CJNMIN.)]\",\r
+
+      \  \"Descs\": \"update\",\r
+
+      \  \"Remarks\": \"\",\r
+
+      \  \"LastUpdateStamp\": \"AAAAACkxyho=\"\r
+
+      }\r\n"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: validasi, status Y ganti MeterClass
+    request:
+      url: "{{base_url}}/api/MeterFormula"
+      method: PUT
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: "{\r
+
+          \  \"MeterFormulaCd\": \"FBT88\",\r
+
+          \  \"MeterClassCd\": \"BT87\", // disable kalau statusnya Y aja, udah ada validasi\r
+
+          \  \"Prescription\": \"[$M1 = ($CFM.) * ($CJNMIN.)]\",\r
+
+          \  \"Descs\": \"update\",\r
+
+          \  \"Remarks\": \"\",\r
+
+          \  \"LastUpdateStamp\": \"AAAAACkxyho=\"\r
+
+          }\r\n"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Date
+          value: Wed, 11 Mar 2026 04:24:26 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "success": false,
+              "message": "Cannot change Meter Class because the Meter Formula is already confirmed."
+          }
+
+docs: |-
+  Kalau status data yang mau Di edit
+
+  1. N (New): disable MeterFormulaCd
+      
+  2. Y (confirmed): disable MeterFormulaCd dan MeterClassCd

@@ -1,0 +1,26 @@
+info:
+  name: New Request_2
+  type: http
+  seq: 33
+
+http:
+  method: DELETE
+  url: "{{base_Url}}/api/Contract"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"applicationNo\": \"PPJB/WTC/26/03/0004\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3Y2g=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

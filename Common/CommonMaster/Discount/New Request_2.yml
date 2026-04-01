@@ -1,0 +1,26 @@
+info:
+  name: New Request_2
+  type: http
+  seq: 8
+
+http:
+  method: DELETE
+  url: "{{base_url}}/api/Discount"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"discountCd\": \"D9\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk16ao=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

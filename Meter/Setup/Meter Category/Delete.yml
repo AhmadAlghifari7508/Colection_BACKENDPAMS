@@ -1,0 +1,68 @@
+info:
+  name: Delete
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{base_url}}/api/MeterCategory"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: "{\r
+
+      \  \"meterCategoryCd\": \"SOLAR\",\r
+
+      \  \"LastUpdateStamp\": \"AAAAACkUX3k=\"\r
+
+      }\r\n"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Delete
+    request:
+      url: "{{base_url}}/api/MeterCategory"
+      method: DELETE
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: "{\r
+
+          \  \"meterCategoryCd\": \"MC0006\",\r
+
+          \  \"LastUpdateStamp\": \"AAAAACk24xU=\"\r
+
+          }\r\n"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Date
+          value: Thu, 26 Feb 2026 09:11:57 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "success": true,
+              "message": "Deleted successfully",
+              "data": true,
+              "statusCode": 200
+          }

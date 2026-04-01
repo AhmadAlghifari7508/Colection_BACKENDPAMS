@@ -1,0 +1,66 @@
+info:
+  name: Create
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{base_url}}/api/splitmetercharges"
+  body:
+    type: json
+    data: "\r
+
+      \r
+
+      // Contoh 1: Status = \"A\" (Active)\r
+
+      // {\r
+
+      //   \"MeterTypeCd\": \"01\",\r
+
+      //   \"MeterCd\": \"03F0012-M\",\r
+
+      //   \"Descs\": \"Contoh Active\",\r
+
+      //   \"Status\": \"A\",\r
+
+      //   \"ReasonCd\": null,        // HARUS NULL untuk Status Active\r
+
+      //   \"ReasonDescs\": \"\",       // Bisa string kosong\r
+
+      //   \"Remarks\": \"\"\r
+
+      // }\r
+
+      \r
+
+      //Contoh 2: Status = \"N\" (Non-Active)\r
+
+      {\r
+
+      \  \"MeterTypeCd\": \"01\",\r
+
+      \  \"MeterCd\": \"03F0012-M\",\r
+
+      \  \"Descs\": \"Contoh Non-Active 2\",\r
+
+      \  \"Status\": \"N\",\r
+
+      \  \"ReasonCd\": \"RS09\",      // WAJIB diisi dengan valid ReasonCd\r
+
+      \  \"ReasonDescs\": \"CACAT/ RUSAK\", // Bisa diisi atau otomatis dari CM_Reason\r
+
+      \  \"Remarks\": \"\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: INGAT YA DISIINI ADA YANG DI ENABLED KOLOMNYA, GA BISA DIISI

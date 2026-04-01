@@ -1,0 +1,11 @@
+info:
+  name: Post Meter Reading
+  type: folder
+  seq: 3
+
+request:
+  auth: inherit
+
+docs:
+  content: get status yang Y, lalu ketika posting keubah jadi P statusnya
+  type: text/markdown

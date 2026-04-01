@@ -1,0 +1,36 @@
+info:
+  name: Put
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/splitmetercharges/detail"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"MeterSplitSequenceNo\": \"2\",\r
+
+      \  \"MeterSplitDetailSequenceNo\": \"2\",\r
+
+      \  \"LotNo\": \"03F0010-M\",\r
+
+      \  \"BillingChargeTo\": \"O\",\r
+
+      \  \"SplitPercentage\": \"50.0000\",\r
+
+      \  \"Remarks\": \"\",\r
+
+      \  \"LastUpdateStamp\": \"AAAAACk160M=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

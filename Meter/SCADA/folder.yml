@@ -1,0 +1,14 @@
+info:
+  name: SCADA
+  type: folder
+  seq: 7
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    kurang di menu interface erorr list
+
+    source code belum nemu
+  type: text/markdown

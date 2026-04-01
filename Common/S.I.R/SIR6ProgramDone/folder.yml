@@ -1,0 +1,7 @@
+info:
+  name: SIR6ProgramDone
+  type: folder
+  seq: 8
+
+request:
+  auth: inherit

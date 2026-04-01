@@ -1,0 +1,435 @@
+info:
+  name: After Get
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{base_url}}/api/meterreadingafterposting?page=1&pageSize=5&search="
+  params:
+    - name: fromMeterType
+      value: "null"
+      type: query
+      disabled: true
+    - name: toMeterType
+      value: "null"
+      type: query
+      disabled: true
+    - name: fromMeterCd
+      value: ""
+      type: query
+      disabled: true
+    - name: toMeterCd
+      value: ""
+      type: query
+      disabled: true
+    - name: fromBillingDate
+      value: ""
+      type: query
+      disabled: true
+    - name: toBillingDate
+      value: ""
+      type: query
+      disabled: true
+    - name: fromCutoffDate
+      value: ""
+      type: query
+      disabled: true
+    - name: toCutoffDate
+      value: ""
+      type: query
+      disabled: true
+    - name: page
+      value: "1"
+      type: query
+    - name: pageSize
+      value: "5"
+      type: query
+    - name: search
+      value: ""
+      type: query
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: After Get
+    request:
+      url: "{{base_url}}/api/meterreadingafterposting"
+      method: GET
+      params:
+        - name: fromMeterType
+          value: "null"
+          type: query
+          disabled: true
+        - name: toMeterType
+          value: "null"
+          type: query
+          disabled: true
+        - name: fromMeterCd
+          value: ""
+          type: query
+          disabled: true
+        - name: toMeterCd
+          value: ""
+          type: query
+          disabled: true
+        - name: fromBillingDate
+          value: ""
+          type: query
+          disabled: true
+        - name: toBillingDate
+          value: ""
+          type: query
+          disabled: true
+        - name: fromCutoffDate
+          value: ""
+          type: query
+          disabled: true
+        - name: toCutoffDate
+          value: ""
+          type: query
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Date
+          value: Mon, 02 Mar 2026 08:08:41 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "success": true,
+              "message": "Success",
+              "data": [
+                  {
+                      "meterSequenceNo": 28,
+                      "meterReadingNo": "EL-ENG/13/04/001",
+                      "subPortfolioCd": "001",
+                      "meterCd": "MC-L7#123D",
+                      "meterTypeCd": "10560VAA",
+                      "firstCurrentReading": 250,
+                      "secondCurrentReading": 0,
+                      "firstPreviousReading": 195,
+                      "secondPreviousReading": 0,
+                      "billingDate": "2013-04-11T00:00:00",
+                      "cutoffDate": "2013-04-11T00:00:00",
+                      "timeEdit": "2026-01-26T11:36:47.49",
+                      "lastUpdateStamp": "AAAAACk17w0="
+                  },
+                  {
+                      "meterSequenceNo": 17,
+                      "meterReadingNo": "EL-ENG/12/11/004",
+                      "subPortfolioCd": "001",
+                      "meterCd": "10 KVA Rq",
+                      "meterTypeCd": "10KVA Rq",
+                      "firstCurrentReading": 100,
+                      "secondCurrentReading": 0,
+                      "firstPreviousReading": 0,
+                      "secondPreviousReading": 0,
+                      "billingDate": "2012-11-08T00:00:00",
+                      "cutoffDate": "2012-11-08T00:00:00",
+                      "timeEdit": "2013-04-11T11:25:47.893",
+                      "lastUpdateStamp": "AAAAACkzeSo="
+                  },
+                  {
+                      "meterSequenceNo": 24,
+                      "meterReadingNo": "EL-ENG/12/11/010",
+                      "subPortfolioCd": "001",
+                      "meterCd": "LBT88-2",
+                      "meterTypeCd": "BT88",
+                      "firstCurrentReading": 200,
+                      "secondCurrentReading": 200,
+                      "firstPreviousReading": 0,
+                      "secondPreviousReading": 0,
+                      "billingDate": "2012-08-01T00:00:00",
+                      "cutoffDate": "2012-07-31T00:00:00",
+                      "timeEdit": "2012-11-08T16:23:36.073",
+                      "lastUpdateStamp": "AAAAACkxy24="
+                  },
+                  {
+                      "meterSequenceNo": 25,
+                      "meterReadingNo": "EL-ENG/12/11/010",
+                      "subPortfolioCd": "001",
+                      "meterCd": "LBT88-3",
+                      "meterTypeCd": "BT88",
+                      "firstCurrentReading": 400,
+                      "secondCurrentReading": 400,
+                      "firstPreviousReading": 0,
+                      "secondPreviousReading": 0,
+                      "billingDate": "2012-08-01T00:00:00",
+                      "cutoffDate": "2012-07-31T00:00:00",
+                      "timeEdit": "2012-11-08T16:23:36.073",
+                      "lastUpdateStamp": "AAAAACkxy3E="
+                  },
+                  {
+                      "meterSequenceNo": 26,
+                      "meterReadingNo": "EL-ENG/12/11/010",
+                      "subPortfolioCd": "001",
+                      "meterCd": "LBT88-4",
+                      "meterTypeCd": "BT88",
+                      "firstCurrentReading": 1000,
+                      "secondCurrentReading": 1000,
+                      "firstPreviousReading": 0,
+                      "secondPreviousReading": 0,
+                      "billingDate": "2012-08-01T00:00:00",
+                      "cutoffDate": "2012-07-31T00:00:00",
+                      "timeEdit": "2012-11-08T16:23:36.073",
+                      "lastUpdateStamp": "AAAAACkxy3Q="
+                  },
+                  {
+                      "meterSequenceNo": 27,
+                      "meterReadingNo": "EL-ENG/12/11/010",
+                      "subPortfolioCd": "001",
+                      "meterCd": "LBT88-5",
+                      "meterTypeCd": "BT88",
+                      "firstCurrentReading": 2000,
+                      "secondCurrentReading": 2000,
+                      "firstPreviousReading": 0,
+                      "secondPreviousReading": 0,
+                      "billingDate": "2012-08-01T00:00:00",
+                      "cutoffDate": "2012-07-31T00:00:00",
+                      "timeEdit": "2012-11-08T16:23:36.073",
+                      "lastUpdateStamp": "AAAAACkxy3c="
+                  },
+                  {
+                      "meterSequenceNo": 23,
+                      "meterReadingNo": "EL-ENG/12/11/010",
+                      "subPortfolioCd": "001",
+                      "meterCd": "LBT88",
+                      "meterTypeCd": "BT88",
+                      "firstCurrentReading": 3600,
+                      "secondCurrentReading": 3600,
+                      "firstPreviousReading": 3600,
+                      "secondPreviousReading": 3600,
+                      "billingDate": "2012-08-01T00:00:00",
+                      "cutoffDate": "2012-07-31T00:00:00",
+                      "timeEdit": "2012-11-08T16:23:36.07",
+                      "lastUpdateStamp": "AAAAACkxy2s="
+                  },
+                  {
+                      "meterSequenceNo": 22,
+                      "meterReadingNo": "EL-ENG/12/11/009",
+                      "subPortfolioCd": "001",
+                      "meterCd": "LBT88",
+                      "meterTypeCd": "BT88",
+                      "firstCurrentReading": 3600,
+                      "secondCurrentReading": 3600,
+                      "firstPreviousReading": 1600,
+                      "secondPreviousReading": 1600,
+                      "billingDate": "2012-07-01T00:00:00",
+                      "cutoffDate": "2012-06-30T00:00:00",
+                      "timeEdit": "2012-11-08T16:09:50.8",
+                      "lastUpdateStamp": "AAAAACkxysA="
+                  },
+                  {
+                      "meterSequenceNo": 21,
+                      "meterReadingNo": "EL-ENG/12/11/008",
+                      "subPortfolioCd": "001",
+                      "meterCd": "LBT88",
+                      "meterTypeCd": "BT88",
+                      "firstCurrentReading": 1600,
+                      "secondCurrentReading": 1600,
+                      "firstPreviousReading": 600,
+                      "secondPreviousReading": 600,
+                      "billingDate": "2012-06-01T00:00:00",
+                      "cutoffDate": "2012-05-31T00:00:00",
+                      "timeEdit": "2012-11-08T16:08:38.65",
+                      "lastUpdateStamp": "AAAAACkxyrA="
+                  },
+                  {
+                      "meterSequenceNo": 20,
+                      "meterReadingNo": "EL-ENG/12/11/007",
+                      "subPortfolioCd": "001",
+                      "meterCd": "LBT88",
+                      "meterTypeCd": "BT88",
+                      "firstCurrentReading": 600,
+                      "secondCurrentReading": 600,
+                      "firstPreviousReading": 200,
+                      "secondPreviousReading": 200,
+                      "billingDate": "2012-05-01T00:00:00",
+                      "cutoffDate": "2012-04-30T00:00:00",
+                      "timeEdit": "2012-11-08T16:06:12.987",
+                      "lastUpdateStamp": "AAAAACkxyqA="
+                  },
+                  {
+                      "meterSequenceNo": 19,
+                      "meterReadingNo": "EL-ENG/12/11/006",
+                      "subPortfolioCd": "001",
+                      "meterCd": "LBT88",
+                      "meterTypeCd": "BT88",
+                      "firstCurrentReading": 200,
+                      "secondCurrentReading": 200,
+                      "firstPreviousReading": 0,
+                      "secondPreviousReading": 0,
+                      "billingDate": "2012-04-01T00:00:00",
+                      "cutoffDate": "2012-03-31T00:00:00",
+                      "timeEdit": "2012-11-08T16:04:44.04",
+                      "lastUpdateStamp": "AAAAACkxypA="
+                  },
+                  {
+                      "meterSequenceNo": 18,
+                      "meterReadingNo": "EL-ENG/12/11/005",
+                      "subPortfolioCd": "001",
+                      "meterCd": "LBT88",
+                      "meterTypeCd": "BT88",
+                      "firstCurrentReading": 0,
+                      "secondCurrentReading": 0,
+                      "firstPreviousReading": 0,
+                      "secondPreviousReading": 0,
+                      "billingDate": "2012-03-01T00:00:00",
+                      "cutoffDate": "2012-02-28T00:00:00",
+                      "timeEdit": "2012-11-08T16:03:20.677",
+                      "lastUpdateStamp": "AAAAACkxyoA="
+                  },
+                  {
+                      "meterSequenceNo": 16,
+                      "meterReadingNo": "EL-ENG/12/11/003",
+                      "subPortfolioCd": "001",
+                      "meterCd": "001",
+                      "meterTypeCd": "test",
+                      "firstCurrentReading": 35,
+                      "secondCurrentReading": 0,
+                      "firstPreviousReading": 0,
+                      "secondPreviousReading": 0,
+                      "billingDate": "2012-11-06T00:00:00",
+                      "cutoffDate": "2012-11-06T00:00:00",
+                      "timeEdit": "2012-11-06T19:01:17.64",
+                      "lastUpdateStamp": "AAAAACkxxSc="
+                  },
+                  {
+                      "meterSequenceNo": 13,
+                      "meterReadingNo": "EL-ENG/12/11/001",
+                      "subPortfolioCd": "001",
+                      "meterCd": "03F0012-M",
+                      "meterTypeCd": "01",
+                      "firstCurrentReading": 100,
+                      "secondCurrentReading": 0,
+                      "firstPreviousReading": 0,
+                      "secondPreviousReading": 0,
+                      "billingDate": "2012-11-01T00:00:00",
+                      "cutoffDate": "2012-10-31T00:00:00",
+                      "timeEdit": "2012-11-02T15:27:54.873",
+                      "lastUpdateStamp": "AAAAACkxua8="
+                  },
+                  {
+                      "meterSequenceNo": 11,
+                      "meterReadingNo": "EL-ENG/12/09/001",
+                      "subPortfolioCd": "001",
+                      "meterCd": "MC-03F0055-M",
+                      "meterTypeCd": "10560VAA",
+                      "firstCurrentReading": 80,
+                      "secondCurrentReading": 0,
+                      "firstPreviousReading": 75,
+                      "secondPreviousReading": 0,
+                      "billingDate": "2012-09-28T00:00:00",
+                      "cutoffDate": "2012-09-28T00:00:00",
+                      "timeEdit": "2012-09-28T17:20:38.9",
+                      "lastUpdateStamp": "AAAAACkvUr4="
+                  },
+                  {
+                      "meterSequenceNo": 7,
+                      "meterReadingNo": "EL-ENG/10/01/001",
+                      "subPortfolioCd": "001",
+                      "meterCd": "MC-L7#123D",
+                      "meterTypeCd": "10560VAA",
+                      "firstCurrentReading": 195,
+                      "secondCurrentReading": 0,
+                      "firstPreviousReading": 145,
+                      "secondPreviousReading": 0,
+                      "billingDate": "2010-01-31T00:00:00",
+                      "cutoffDate": "2010-01-20T00:00:00",
+                      "timeEdit": "2012-03-08T14:38:13.873",
+                      "lastUpdateStamp": "AAAAACkbqmI="
+                  },
+                  {
+                      "meterSequenceNo": 6,
+                      "meterReadingNo": "EL-ENG/09/12/001",
+                      "subPortfolioCd": "001",
+                      "meterCd": "MC-L7#123D",
+                      "meterTypeCd": "10560VAA",
+                      "firstCurrentReading": 145,
+                      "secondCurrentReading": 0,
+                      "firstPreviousReading": 105,
+                      "secondPreviousReading": 0,
+                      "billingDate": "2009-12-31T00:00:00",
+                      "cutoffDate": "2009-12-19T00:00:00",
+                      "timeEdit": "2012-03-08T12:16:42.27",
+                      "lastUpdateStamp": "AAAAACkbqkw="
+                  },
+                  {
+                      "meterSequenceNo": 4,
+                      "meterReadingNo": "EL-ENG/12/02/003",
+                      "subPortfolioCd": "001",
+                      "meterCd": "MC-L7#123D",
+                      "meterTypeCd": "10560VAA",
+                      "firstCurrentReading": 105,
+                      "secondCurrentReading": 0,
+                      "firstPreviousReading": 75,
+                      "secondPreviousReading": 0,
+                      "billingDate": "2009-12-01T00:00:00",
+                      "cutoffDate": "2009-11-20T00:00:00",
+                      "timeEdit": "2012-02-26T15:19:24.873",
+                      "lastUpdateStamp": "AAAAACkasEQ="
+                  },
+                  {
+                      "meterSequenceNo": 3,
+                      "meterReadingNo": "EL-ENG/12/02/002",
+                      "subPortfolioCd": "001",
+                      "meterCd": "MC-L7#123D",
+                      "meterTypeCd": "10560VAA",
+                      "firstCurrentReading": 75,
+                      "secondCurrentReading": 0,
+                      "firstPreviousReading": 55,
+                      "secondPreviousReading": 0,
+                      "billingDate": "2009-11-01T00:00:00",
+                      "cutoffDate": "2009-10-19T00:00:00",
+                      "timeEdit": "2012-02-26T15:10:46.17",
+                      "lastUpdateStamp": "AAAAACkasEE="
+                  },
+                  {
+                      "meterSequenceNo": 2,
+                      "meterReadingNo": "EL-ENG/12/02/001",
+                      "subPortfolioCd": "001",
+                      "meterCd": "7896",
+                      "meterTypeCd": "10560VAA",
+                      "firstCurrentReading": 175,
+                      "secondCurrentReading": 0,
+                      "firstPreviousReading": 125,
+                      "secondPreviousReading": 0,
+                      "billingDate": "2012-04-01T00:00:00",
+                      "cutoffDate": "2012-03-19T00:00:00",
+                      "timeEdit": "2012-02-26T13:31:54.593",
+                      "lastUpdateStamp": "AAAAACkasD4="
+                  },
+                  {
+                      "meterSequenceNo": 1,
+                      "meterReadingNo": "EL-ENG/12/01/001",
+                      "subPortfolioCd": "001",
+                      "meterCd": "12345",
+                      "meterTypeCd": "10560VAA",
+                      "firstCurrentReading": 525,
+                      "secondCurrentReading": 0,
+                      "firstPreviousReading": 500,
+                      "secondPreviousReading": 0,
+                      "billingDate": "2011-12-01T00:00:00",
+                      "cutoffDate": "2011-11-20T00:00:00",
+                      "timeEdit": "2012-01-26T17:18:13.833",
+                      "lastUpdateStamp": "AAAAACkasDs="
+                  }
+              ],
+              "statusCode": 200
+          }

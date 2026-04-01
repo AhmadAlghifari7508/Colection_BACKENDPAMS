@@ -1,0 +1,233 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 21
+
+http:
+  method: PUT
+  url: "{{base_Url}}/api/ContractAddendum"
+  body:
+    type: json
+    data: "{\r
+
+      \        \"sequenceNo\": 3,\r
+
+      \        \"applicationNo\": \"PSMR/WTC/26/03/003\",\r
+
+      \        \"addendumReffNo\": \"PSMR/WTC/26/03/003\",\r
+
+      \        \"addendumDate\": \"2026-03-02\",\r
+
+      \        \"addendumDescs\": \"\",\r
+
+      \        \"loiSignedNo\": null,\r
+
+      \        \"loiSignedDate\": null,\r
+
+      \        \"contractNo\": null,\r
+
+      \        \"contractSignedNo\": null,\r
+
+      \        \"contractSignedDate\": null,\r
+
+      \        \"addendumContractAmt\": 0.00,\r
+
+      \        \"peggingRate\": \"Y\",\r
+
+      \        \"profitShareType\": \"R\",\r
+
+      \        \"contactId\": \"CIATMBNI\",\r
+
+      \        \"referenceNo\": \"123\",\r
+
+      \        \"marketingId\": \"WTC120600489\",\r
+
+      \        \"referralFeeAmt\": 0.00,\r
+
+      \        \"startDate\": \"2026-01-26\",\r
+
+      \        \"endDate\": \"2026-02-26\",\r
+
+      \        \"lotThemeCd\": \"LTM01\",\r
+
+      \        \"lotClassSequenceNo\": null,\r
+
+      \        \"lotCategorySequenceNo\": null,\r
+
+      \        \"chargeArea\": \"G\",\r
+
+      \        \"mediaCd\": null,\r
+
+      \        \"debtorCd\": \"ATMBNI\",\r
+
+      \        \"utilitiesStartDate\": \"2026-01-26\",\r
+
+      \        \"utilitiesEndDate\": \"2026-01-26\",\r
+
+      \        \"rentalComm\": \"2026-01-26\",\r
+
+      \        \"serviceComm\": \"2026-01-26\",\r
+
+      \        \"sinkingComm\": \"2026-01-26\",\r
+
+      \        \"availableDate\": null,\r
+
+      \        \"renewalDate\": null,\r
+
+      \        \"firstRenewal\": null,\r
+
+      \        \"secondRenewal\": null,\r
+
+      \        \"nextReviewDate\": null,\r
+
+      \        \"handOverDate\": null,\r
+
+      \        \"fitOutFromDate\": null,\r
+
+      \        \"fitOutToDate\": null,\r
+
+      \        \"openingDate\": null,\r
+
+      \        \"operatingFromHour\": null,\r
+
+      \        \"operatingToHour\": null,\r
+
+      \        \"remarks\": \"Test123\",\r
+
+      \        \"lastUpdateStamp\": \"AAAAACk248o=\"\r
+
+      }\r\n"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  CustomerType: O = Owner, T = Tenant, E = Exhibitor
+
+  PeggingRate: Y = Yes, N = No
+
+  ProfitSharingType: S = Stagged, R = Range Scale
+
+  ChargeArea: G = Gross Area, S = SemiGross Area, N = Net Area
+
+  FromQuery nya get value dari value yg di isi oleh user.
+
+  fungsi dari FromQuery di Endpoint ini di gunakan untuk validasi Request StartDate dan EndDate dari User, jika Overlap maka akan di tampilkan pesan error:  
+  {  
+  "success": false,  
+  "message": "New Start Date And End Date For At Least One Lot In This Contract Overlaps Another Contract/Booking/WaitingList"  
+  }
+
+  V = Vachar
+
+  R = Required
+
+  DT = DateTime
+
+  D = Decimal
+
+  NN = Not Null
+
+  AN = Allow Null
+
+  ApplicationNo = V(20), R, NN  
+    
+  AddendumReffNo = V(20), NN  
+    
+  AddendumDate = DT, R, NN  
+    
+  AddendumDescs = V(150), NN
+
+  CustomerType = V(1), AN  
+    
+  ApplicationDate = DT, AN
+
+  LOINo = V(30), R, AN  
+    
+  LOIDate = DT, R, AN
+
+  LOISignedNo = V(30), AN  
+    
+  LOISignedDate = DT, AN
+
+  ContractNo = V(30), AN  
+    
+  ContractDate = DT, AN
+
+  ContractSignedNo = V(30), AN  
+    
+  ContractSignedDate = DT, AN
+
+  CurrencyCd = V(4), AN  
+    
+  ContractAmt = D(21,5), AN  
+    
+  AddendumContractAmt = D(21,5), NN
+
+  PeggingRate = V(1), AN  
+    
+  ProfitShareType = V(1), AN
+
+  ContactID = V(20), R, AN
+
+  ReferenceNo = V(20), AN  
+    
+  MarketingID = V(20), AN  
+    
+  ReferralFeeAmt = D(21,5), AN
+
+  StartDate = DT, R, AN  
+    
+  EndDate = DT, R, AN
+
+  LotThemeCd = V(5), AN  
+    
+  LotClassSequenceNo = D(18,0), AN  
+    
+  LotCategorySequenceNo = D(18,0), AN
+
+  ChargeArea = V(1), AN  
+    
+  SequenceNo = D, AN
+
+  SolicitorId = V(20), AN  
+    
+  MediaCd = V(5), AN  
+    
+  DebtorCd = V(10), AN
+
+  UtilitiesStartDate = DT, AN  
+    
+  UtilitiesEndDate = DT, AN
+
+  RentalComm = DT, AN  
+    
+  ServiceComm = DT, AN  
+    
+  SinkingComm = DT, AN  
+    
+  AvailableDate = DT, AN  
+    
+  RenewalDate = DT, AN  
+    
+  FirstRenewal = DT, AN  
+    
+  SecondRenewal = DT, AN  
+    
+  NextReviewDate = DT, AN  
+    
+  HandOverDate = DT, AN  
+    
+  FitOutFromDate = DT, AN  
+    
+  FitOutToDate = DT, AN  
+    
+  OpeningDate = DT, AN
+
+  Remarks = V, AN

@@ -1,0 +1,26 @@
+info:
+  name: New Request_2
+  type: http
+  seq: 6
+
+http:
+  method: DELETE
+  url: "{{base_url}}/api/BillingScheduleRounding"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"currencyCd\": \"IDR\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3Yps=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

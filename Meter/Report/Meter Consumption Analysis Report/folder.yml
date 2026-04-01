@@ -1,0 +1,11 @@
+info:
+  name: Meter Consumption Analysis Report
+  type: folder
+  seq: 9
+
+request:
+  auth: inherit
+
+docs:
+  content: Harus cek Source code FE. ada combobox di month
+  type: text/markdown

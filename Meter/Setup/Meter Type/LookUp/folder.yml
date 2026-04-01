@@ -1,0 +1,16 @@
+info:
+  name: LookUp
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    currency: ganti url jadi GetLookup/CMCurrency dari Overtime/lookup-currency
+
+    Tax: jadi GetLookup/CMTaxCode dari Overtime/lookup-tax-master-h
+
+    Creadit: jadi GetLookup/CMCreditTerms dari Overtime/lookup-credit-terms
+  type: text/markdown

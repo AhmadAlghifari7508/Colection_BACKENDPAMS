@@ -1,0 +1,7 @@
+info:
+  name: Financier Company
+  type: folder
+  seq: 11
+
+request:
+  auth: inherit

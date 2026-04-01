@@ -1,0 +1,38 @@
+info:
+  name: Get All
+  type: http
+  seq: 10
+
+http:
+  method: GET
+  url: "{{base_Url}}/api/ContractAddendum?page=1&pageSize=5&search="
+  params:
+    - name: contractAddendumFor
+      value: T
+      type: query
+      disabled: true
+    - name: page
+      value: "1"
+      type: query
+    - name: pageSize
+      value: "5"
+      type: query
+    - name: search
+      value: ""
+      type: query
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  {{base_Url}}/api/ContractAddendum/?contractAddendumFor=
+
+  isi dari FromQuery contractAddendumFor adalah CustomerType, jadi fungsi nya ini itu untuk menentukan CustomerType apa aja yang ingin di tampilkan.
+
+  T = Tenant, O = Owner, E = Exhibitor. jika ingin semuanya maka null kan aja value nya

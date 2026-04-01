@@ -1,0 +1,32 @@
+info:
+  name: NOTE
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    1. Jika isEditable bernilai false, FE WAJIB men-disable/read-only field berikut:
+        
+
+    - txtLotNo / luLotNo (Input Text/Lookup Lot Number)
+        
+    - rblBillingChargeTo (Radio Button Billing Charge)
+        
+    - txtRequestDate (Date Picker Request Date)NOTE: Jika FE secara sengaja / bypass mengirimkan payload yang mengubah value pada 3 input di atas saat isHeaderEditable == false, maka server Backend akan langsung menolaknya secara keras (throwing HTTP 400 Exception).
+        
+
+    2\. BAGIAN EndDate harus lebih besar daripada StartDate
+
+    3\. Total Hours langsung hitung saat masukin jam start dan end
+
+    4\. Aturan Tanggal (Date Boundaries)
+
+    Saat Input Detail: StartDate dan EndDate pada Detail HARUS dan WAJIB berada di dalam range tanggal milik Header.Jika Header = 13:00 s/d 18:00  
+    Detail = 14:00 s/d 16:00 (✅ Valid)  
+    Detail = 12:00 s/d 16:00 (❌ Ditolak oleh backend)
+
+    Saat Edit Header: Jika Header sudah punya Detail, user tidak diperbolehkan mengecilkan durasi Header yang dapat menyebabkan jam detail di dalamnya menjadi "keluar batas". Backend akan memblokirnya secara otomatis.
+  type: text/markdown

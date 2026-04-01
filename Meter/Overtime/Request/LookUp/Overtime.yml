@@ -1,0 +1,102 @@
+info:
+  name: Overtime
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_url}}/api/GetLookup/TNOvertimeMU?OvertimeSequenceNo=3"
+  params:
+    - name: page
+      value: "1"
+      type: query
+      disabled: true
+    - name: pageSize
+      value: "20"
+      type: query
+      disabled: true
+    - name: search
+      value: ""
+      type: query
+      disabled: true
+    - name: OvertimeSequenceNo
+      value: "3"
+      type: query
+      description: |
+        WAJIB, sesuai cd dari headernya. ambil nilai OvertimeSequenceNo
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Coloumn2 lookup
+    request:
+      url: "{{base_url}}/api/GetLookup/TNOvertimeMU?OvertimeSequenceNo=3"
+      method: GET
+      params:
+        - name: page
+          value: "1"
+          type: query
+          disabled: true
+        - name: pageSize
+          value: "20"
+          type: query
+          disabled: true
+        - name: search
+          value: ""
+          type: query
+          disabled: true
+        - name: OvertimeSequenceNo
+          value: "3"
+          type: query
+          description: |
+            WAJIB, sesuai cd dari headernya. ambil nilai OvertimeSequenceNo
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Date
+          value: Wed, 25 Mar 2026 08:29:30 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "success": true,
+              "data": [
+                  {
+                      "overtimeCd": "AC",
+                      "descs": "Overtime AC",
+                      "chargeType": "F",
+                      "userEdit": "EPRO",
+                      "timeEdit": "2012-11-07T09:19:17.7",
+                      "lastUpdateStamp": "AAAAACkxxTw="
+                  },
+                  {
+                      "overtimeCd": "ECL",
+                      "descs": "Overtime Electric",
+                      "chargeType": "F",
+                      "userEdit": "EPRO",
+                      "timeEdit": "2012-11-07T09:28:44.73",
+                      "lastUpdateStamp": "AAAAACkxxUE="
+                  }
+              ],
+              "totalCount": 2,
+              "page": 1,
+              "pageSize": 20,
+              "totalPages": 1,
+              "message": "Success"
+          }
+
+docs: Sebenarnya ini, belum ada data yang sesuai (kosong). di source code juga. makanya belum bisa post karna ga ada overtime yang cocok kena Validasi di data access GetOvertimeDefaultAsync di service ('Invalid Overtime Code or Contract')

@@ -1,0 +1,38 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/ContactClass"
+  body:
+    type: json
+    data: "{\r
+
+      \         \"contactClassCd\": \"TES\",\r
+
+      \            \"descs\": \"TEST123\",\r
+
+      \            \"taxTrxPrefix1\": \"10\",\r
+
+      \            \"replacementTaxTrxPrefix1\": \"\",\r
+
+      \            \"maximumTaxAmt\": 0.00,\r
+
+      \            \"taxTrxPrefix2\": \"20\",\r
+
+      \            \"replacementTaxTrxPrefix2\": \"\",\r
+
+      \            \"lastUpdateStamp\": \"AAAAACk3YBc=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

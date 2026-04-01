@@ -1,0 +1,28 @@
+info:
+  name: New Reminder
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/api/Reminder"
+  body:
+    type: json
+    data: "{\r
+
+      \t\"reminderDate\": \"2026-03-01T15:10\",\r
+
+      \t\"descs\": \"Test\",\r
+
+      \t\"remarks\": \"r\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

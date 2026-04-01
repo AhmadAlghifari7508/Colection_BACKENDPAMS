@@ -1,0 +1,29 @@
+info:
+  name: Delete
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{base_url}}/api/MeterClass"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: "{\r
+
+      \    \"meterClassCd\": \"TEST01\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk1i6E=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJEYW51aCIsInVzZXJOYW1lIjoiZGFwYSBnYW50ZW5nIiwicm9sZSI6Ik0iLCJuYmYiOjE3NjUxODcyMzQsImV4cCI6MTc2NTc5MjAzNCwiaXNzIjoiQVBJIiwiYXVkIjoiUGFtc0NsaWVudCJ9.ffh3VV57b_SNEiNlpCztQhy4rU6_kA9G8pA1ZT26Zh4
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,17 @@
+info:
+  name: Get All
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{base_url}}/api/Marketing"
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJEYW51aCIsInVzZXJOYW1lIjoiZGFudWgiLCJyb2xlIjoiTSIsInN1YlBvcnRmb2xpb0NkIjoiMDAxIiwibmJmIjoxNzY4MTc3NDU3LCJleHAiOjE3Njg3ODIyNTcsImlzcyI6IkFQSSIsImF1ZCI6IlBhbXNDbGllbnQifQ.oKJaz_EjkTxtuTtLiDj6o_AaoagRNOuH7b1xE30Jx80
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

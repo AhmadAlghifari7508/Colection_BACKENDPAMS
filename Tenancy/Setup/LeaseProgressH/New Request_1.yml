@@ -1,0 +1,30 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/LeaseProgressH"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"ProgressCd\": \"Tes\",\r
+
+      \    \"Descs\": \"Test12345\",\r
+
+      \    \"Remarks\": \"\",\r
+
+      \    \"LastUpdateStamp\": \"AAAAACk3X/o=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

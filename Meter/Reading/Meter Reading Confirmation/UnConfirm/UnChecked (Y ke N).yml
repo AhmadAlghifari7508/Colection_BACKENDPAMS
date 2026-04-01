@@ -1,0 +1,28 @@
+info:
+  name: UnChecked (Y ke N)
+  type: http
+  seq: 2
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/meterreadingconfirmation"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"meterReadingNo\": \"EL-ENG/13/04/001\",\r
+
+      \    \"status\": \"Y\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk17wk=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

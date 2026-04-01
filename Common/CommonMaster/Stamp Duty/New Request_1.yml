@@ -1,0 +1,37 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/StampDuty"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: "{\r
+
+      \t\"sequenceNo\": 3,\r
+
+      \t\"fromAmt\": 100.00,\r
+
+      \t\"toAmt\": 200.00,\r
+
+      \t\"stampDutyAmt\": 10.00,\r
+
+      \t\"remarks\": \"Test\",\r
+
+      \t\"lastUpdateStamp\": \"AAAAACk3IYY=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

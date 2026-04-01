@@ -1,0 +1,32 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/CurrencyMasterMrRate"
+  body:
+    type: json
+    data: "{\r
+
+      \            \"currencyCd\": \"IDR\",\r
+
+      \            \"startDate\": \"2027-05-01\",\r
+
+      \            \"endDate\": \"2027-07-30\",\r
+
+      \            \"rate\": 11.00,\r
+
+      \            \"lastUpdateStamp\": \"AAAAACk25Ok=\"\r
+
+      }\r\n"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

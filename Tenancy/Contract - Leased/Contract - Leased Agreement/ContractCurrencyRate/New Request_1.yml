@@ -1,0 +1,36 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: "{{base_Url}}/api/ContractCurrencyRate"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"applicationNo\": \"PSMR/WTC/26/03/006\",\r
+
+      \    \"currencyCd\": \"IDR\",\r
+
+      \    \"fromDate\": \"2026-03-31\",\r
+
+      \    \"toDate\": \"2027-02-21\",\r
+
+      \    \"currencyRate\": \"10.00\",\r
+
+      \    \"remarks\": \"Test12345\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3ZFQ=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

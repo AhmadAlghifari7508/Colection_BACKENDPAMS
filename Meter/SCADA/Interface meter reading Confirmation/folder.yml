@@ -1,0 +1,7 @@
+info:
+  name: Interface meter reading Confirmation
+  type: folder
+  seq: 4
+
+request:
+  auth: inherit

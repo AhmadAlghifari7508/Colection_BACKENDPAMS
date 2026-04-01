@@ -1,0 +1,70 @@
+info:
+  name: New Request
+  type: http
+  seq: 11
+
+http:
+  method: POST
+  url: "{{base_url}}/api/CurrencyMaster"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"currencyCd\": \"TES2\",\r
+
+      \    \"Descs\": \"TEST123\",\r
+
+      \    \"CurrencySign\":  \"123\",\r
+
+      \    \"operator\": \"*\",\r
+
+      \    \"rate\": \"1.00\",\r
+
+      \    \"unitName\": \"TEST\",\r
+
+      \    \"subUnitName\": \"Test123\",\r
+
+      \    \"realizeForexGainAccountCd\": \"100-010-000\",\r
+
+      \    \"realizeForexGainPrefixCd\": null,\r
+
+      \    \"realizeForexLossAccountCd\": null,\r
+
+      \    \"realizeForexLossPrefixCd\":\"Debitis\",\r
+
+      \    \"unrealizeForexGainAccountCd\": null,\r
+
+      \    \"unrealizeForexGainPrefixCd\": null,\r
+
+      \    \"unrealizeForexLossAccountCd\": null,\r
+
+      \    \"UnrealizeForexLossPrefixCd\": null,\r
+
+      \    \"gLForexGainAccountCd\": null,\r
+
+      \    \"gLForexLossAccountCd\": null,\r
+
+      \    \"t11\": null,\r
+
+      \    \"t2\": \"T2-001\",\r
+
+      \    \"t3\": null,\r
+
+      \    \"t4\": null,\r
+
+      \    \"t5\": null,\r
+
+      \    \"t6\": null,\r
+
+      \    \"t7\": null\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

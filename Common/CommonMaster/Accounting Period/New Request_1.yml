@@ -1,0 +1,28 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{base_url}}/api/AccountingPeriod"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"finYear\": 2030,\r
+
+      \    \"finPeriod\": 11,\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3Y+c=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

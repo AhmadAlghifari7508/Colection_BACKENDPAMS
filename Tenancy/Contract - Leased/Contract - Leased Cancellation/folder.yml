@@ -1,0 +1,7 @@
+info:
+  name: Contract / Leased Cancellation
+  type: folder
+  seq: 3
+
+request:
+  auth: inherit

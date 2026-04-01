@@ -1,0 +1,28 @@
+info:
+  name: New Request_2
+  type: http
+  seq: 18
+
+http:
+  method: DELETE
+  url: "{{base_Url}}/api/ContractBilling"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"applicationNo\": \"PSLOE/WTC/26/01/003\",\r
+
+      \    \"billingSequenceNo\": \"7056\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk18I4=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

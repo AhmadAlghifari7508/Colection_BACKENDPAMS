@@ -1,0 +1,53 @@
+info:
+  name: New Request
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_Url}}/api/ContractCancellation"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"applicationNo\": \"PSLOE/WTC/26/01/005\",\r
+
+      \    \"terminatedDate\": \"2026-02-09\",\r
+
+      \    \"reasonCd\": \"RS01\",\r
+
+      \    \"reasonDescs\": \"RESCHEDULING\",\r
+
+      \    \"remarks\": \"\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk18e0=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  V = Vachar
+
+  R = Required
+
+  DT = DateTime
+
+  D = Decimal
+
+  NN = Not Null
+
+  TerminateDate = DT, R
+
+  ReasonCd = V(5), R
+
+  ReasonDescs = V(150), R
+
+  Remarks = NN

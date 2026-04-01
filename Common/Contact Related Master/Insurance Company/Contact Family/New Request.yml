@@ -1,0 +1,64 @@
+info:
+  name: New Request
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{base_url}}/api/ContactFamily"
+  body:
+    type: multipart-form
+    data:
+      - name: contactID
+        type: text
+        value: AR-001/01-2026
+      - name: salutationCd
+        type: text
+        value: "01"
+      - name: name
+        type: text
+        value: Test
+      - name: relation
+        type: text
+        value: P
+      - name: birthDate
+        type: text
+        value: 2026-01-22
+      - name: nationalityCd
+        type: text
+        value: "001"
+      - name: religionCd
+        type: text
+        value: ""
+      - name: gender
+        type: text
+        value: F
+      - name: iCNo
+        type: text
+        value: ""
+        disabled: true
+      - name: handphone
+        type: text
+        value: ""
+        disabled: true
+      - name: email
+        type: text
+        value: ""
+        disabled: true
+      - name: remarks
+        type: text
+        value: ""
+        disabled: true
+      - name: pictureFile
+        type: file
+        value:
+          - /C:/Users/HYPE AMD/Downloads/images1.jpg
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

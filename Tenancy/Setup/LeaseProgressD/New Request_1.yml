@@ -1,0 +1,38 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/LeaseProgressD"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"ProgressCd\": \"001\",\r
+
+      \    \"StepCd\": \"LOI-005\",\r
+
+      \    \"Descs\": \"Test\",\r
+
+      \    \"StepNo\": 5,\r
+
+      \    \"EstimatedDays\": 5,\r
+
+      \    \"ParentStepCd\": \"LOI-002\",\r
+
+      \    \"Remarks\": \"\",\r
+
+      \    \"LastUpdateStamp\": \"AAAAACk3X/0=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

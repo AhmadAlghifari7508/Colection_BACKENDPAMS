@@ -1,0 +1,7 @@
+info:
+  name: Unsuccesful Meter Reading Import
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit

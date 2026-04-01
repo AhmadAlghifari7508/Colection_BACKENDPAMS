@@ -1,0 +1,7 @@
+info:
+  name: LOI Confirmation (Tenant / Owner)
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit

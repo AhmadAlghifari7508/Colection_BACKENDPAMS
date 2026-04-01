@@ -1,0 +1,37 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/SubPortfolioCarpark"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: "{\r
+
+      \    \"subPortfolioCd\": \"001\",\r
+
+      \    \"carparkNo\": \"003\",\r
+
+      \    \"carparkType\": \"R\",\r
+
+      \    \"carparkCategory\": \"O\",\r
+
+      \    \"remarks\": \"TEST123\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3ZFE=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,32 @@
+info:
+  name: New Request
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{base_url}}/api/ContactBusinessType"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"contactID\": \"AR-001/01-2026\",\r
+
+      \    \"businessTypeCd\": \"IT\",\r
+
+      \    \"coreBusiness\": \"Y\",\r
+
+      \    \"businessName\": \"Wisesa\",\r
+
+      \    \"remarks\": \"Test\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

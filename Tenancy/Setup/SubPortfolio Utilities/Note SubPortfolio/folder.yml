@@ -1,0 +1,66 @@
+info:
+  name: Note SubPortfolio
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar  
+    R = Required  
+    DT = DateTime  
+    D = Decimal  
+    NN = Not Null  
+    AN = Allow Nulls  
+    T = Text
+
+    SubPortfolioCd = V(3),R  
+    Name = V(50), R  
+    SubPortfolioClassCd = V(5), R
+
+    SubPortfolioStart = DT, AN  
+    SubPortfolioEnd = DT, AN
+
+    ReferenceNo = V(20), NN
+
+    Address1 = V(50), R  
+    Address2 = V(50), NN  
+    Address3 = V(50), NN  
+    Address4 = V(50), NN
+
+    CityCd = V(5), R  
+    ZipCode = V(10), NN
+
+    PhoneNo = V(30), NN  
+    FaxNo = V(30), NN
+
+    FooterRemarks = T, NN
+
+    TaxAddress1 = V(50), NN  
+    TaxAddress2 = V(50), NN  
+    TaxAddress3 = V(50), NN  
+    TaxAddress4 = V(50), NN
+
+    TaxCityCd = V(5), AN  
+    TaxZipCode = V(10), NN
+
+    TaxRegistrationNo = V(30), NN  
+    TaxRegistrationDate = DT, AN  
+    TaxReferenceNo = V(20), NN
+
+    StandardTaxRunningCd = V(5), AN  
+    CommonTaxRunningCd = V(5), AN  
+    ARWithholdingTaxRunningCd = V(5), AN  
+    APWithholdingDeductionRunningCd = V(5), AN  
+    APVATDeductionRunningCd = V(5), AN
+
+    HoldWithholding = V(1), NN  
+    HoldVAT = V(1), NN
+
+    Remarks = T, NN
+
+    PictureFileName = V(60), AN  
+    ReferenceFileName = V(60), AN
+  type: text/markdown

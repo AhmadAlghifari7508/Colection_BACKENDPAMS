@@ -1,0 +1,61 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar  
+    R = Required  
+    DT = DateTime  
+    D = Decimal  
+    NN = Not Null  
+    AN = Allow Nulls  
+    T = Text
+
+    ContactID = V(20), R  
+    ContactPersonnelID = V(10), R  
+    ContactType = V(1), NN
+
+    SalutationCd = V(5), AN
+
+    FullName = V(50), R  
+    FamilyName = V(50), NN
+
+    Address1 = V(50), R  
+    Address2 = V(50), NN  
+    Address3 = V(50), NN  
+    Address4 = V(50), NN
+
+    CityCd = V(5), AN  
+    ZipCode = V(10), NN
+
+    PhoneNo = V(30), NN  
+    FaxNo = V(30), NN  
+    Handphone = V(30), NN
+
+    Email = V(50), NN  
+    JobTitle = V(30), NN
+
+    BirthDate = DT, AN  
+    NationalityCd = V(3), AN  
+    ReligionCd = V(5), AN
+
+    Gender = V(1), NN  
+    MaritalStatus = V(1), NN
+
+    Children = D, NN
+
+    ICNo = V(30), NN  
+    PassportNo = V(30), NN  
+    KIMSNo = V(30), NN  
+    KITANo = V(30), NN
+
+    PictureFileName = V(60), NN  
+    ReferenceFileName = V(60), NN
+
+    Remarks = T, NN
+  type: text/markdown

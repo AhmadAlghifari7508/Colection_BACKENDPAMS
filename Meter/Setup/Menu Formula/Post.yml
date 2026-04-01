@@ -1,0 +1,308 @@
+info:
+  name: Post
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{base_url}}/api/MeterFormula"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"MeterFormulaCd\": \"TEST100\",\r
+
+      \  \"MeterClassCd\": \"BT87\", \r
+
+      \  \"Prescription\": \"$M1 = ($CFM.) * ($CJNMIN.)]\",\r
+
+      \  \"Descs\": \"update\",\r
+
+      \  \"Remarks\": \"\"\r
+
+      }\r\n"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: pesan berhasil
+    request:
+      url: "{{base_url}}/api/MeterFormula"
+      method: POST
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: "{\r
+
+          \  \"MeterFormulaCd\": \"test10\",\r
+
+          \  \"MeterClassCd\": \"1 KVA\",\r
+
+          \  \"Prescription\": \"[$M1 = ($CBB.) * ($CFM.)]\",\r
+
+          \  //gagal kalau ga pakai titik misal CFM aja. atau CAA. \r
+
+          \  // dan gagal kalau C (Component) yang bukan ada di MeterClass\r
+
+          \  \"Descs\": \"w\",\r
+
+          \  \"Remarks\": \"\"\r
+
+          }\r\n"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Date
+          value: Wed, 11 Mar 2026 02:27:02 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "success": true,
+              "message": "Meter Formula created successfully."
+          }
+  - name: validasi kurang []
+    request:
+      url: "{{base_url}}/api/MeterFormula"
+      method: POST
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: "{\r
+
+          \  \"MeterFormulaCd\": \"test10\",\r
+
+          \  \"MeterClassCd\": \"1 KVA\",\r
+
+          \  \"Prescription\": \"[$M1 = ($CBB.) * ($CFM.)\",\r
+
+          \  //gagal kalau ga pakai titik misal CFM aja. atau CAA. \r
+
+          \  // dan gagal kalau C (Component) yang bukan ada di MeterClass\r
+
+          \  \"Descs\": \"w\",\r
+
+          \  \"Remarks\": \"\"\r
+
+          }\r\n"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Date
+          value: Wed, 11 Mar 2026 03:12:56 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "success": false,
+              "message": "Unbalanced brackets '[' and ']' in prescription."
+          }
+  - name: kurang . (titik) di component
+    request:
+      url: "{{base_url}}/api/MeterFormula"
+      method: POST
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: "{\r
+
+          \  \"MeterFormulaCd\": \"test10\",\r
+
+          \  \"MeterClassCd\": \"1 KVA\",\r
+
+          \  \"Prescription\": \"[$M1 = ($CBB) * ($CFM.)]\",\r
+
+          \  //gagal kalau ga pakai titik misal CFM aja. atau CAA. \r
+
+          \  // dan gagal kalau C (Component) yang bukan ada di MeterClass\r
+
+          \  \"Descs\": \"w\",\r
+
+          \  \"Remarks\": \"\"\r
+
+          }\r\n"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Date
+          value: Wed, 11 Mar 2026 03:14:06 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "success": false,
+              "message": "Variable '$CBB)' must end with '.' (dot)."
+          }
+  - name: variabel tetap, ga pake titik
+    request:
+      url: "{{base_url}}/api/MeterFormula"
+      method: POST
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: "{\r
+
+          \  \"MeterFormulaCd\": \"test10\",\r
+
+          \  \"MeterClassCd\": \"1 KVA\",\r
+
+          \  \"Prescription\": \"[$M1. = ($CBB.) * ($CFM.)]\",\r
+
+          \  //gagal kalau ga pakai titik misal CFM aja. atau CAA. \r
+
+          \  // dan gagal kalau C (Component) yang bukan ada di MeterClass\r
+
+          \  \"Descs\": \"w\",\r
+
+          \  \"Remarks\": \"\"\r
+
+          }\r\n"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Date
+          value: Wed, 11 Mar 2026 03:14:41 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "success": false,
+              "message": "Assignment variable '$M1.' must not contain operator characters."
+          }
+  - name: component ga ada di class
+    request:
+      url: "{{base_url}}/api/MeterFormula"
+      method: POST
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: "{\r
+
+          \  \"MeterFormulaCd\": \"test10\",\r
+
+          \  \"MeterClassCd\": \"BT88\",\r
+
+          \  \"Prescription\": \"[$M1 = ($CBB.) * ($CFM.)]\",\r
+
+          \  //gagal kalau ga pakai titik misal CFM aja. atau CAA. \r
+
+          \  // dan gagal kalau C (Component) yang bukan ada di MeterClass\r
+
+          \  \"Descs\": \"w\",\r
+
+          \  \"Remarks\": \"\"\r
+
+          }\r\n"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Date
+          value: Wed, 11 Mar 2026 03:20:28 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "success": false,
+              "message": "Component '$CBB.' is not registered in the selected Meter Class."
+          }
+  - name: nama Formula Duplicate
+    request:
+      url: "{{base_url}}/api/MeterFormula"
+      method: POST
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: "{\r
+
+          \  \"MeterFormulaCd\": \"test10\",\r
+
+          \  \"MeterClassCd\": \"1 KVA\",\r
+
+          \  \"Prescription\": \"[$M1 = ($CBB.) * ($CFM.)]\",\r
+
+          \  //gagal kalau ga pakai titik misal CFM aja. atau CAA. \r
+
+          \  // dan gagal kalau C (Component) yang bukan ada di MeterClass\r
+
+          \  \"Descs\": \"w\",\r
+
+          \  \"Remarks\": \"\"\r
+
+          }\r\n"
+    response:
+      status: 409
+      statusText: Conflict
+      headers:
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Date
+          value: Wed, 11 Mar 2026 03:44:00 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "success": false,
+              "message": "Meter Formula Code 'test10' is already in use. Please use a different code."
+          }
+
+docs: |-
+  Case "N" : lblStatus.Text = "New"  
+  Case "Y" : lblStatus.Text = "Confirmed"

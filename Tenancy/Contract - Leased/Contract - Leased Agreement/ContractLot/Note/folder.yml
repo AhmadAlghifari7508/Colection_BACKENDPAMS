@@ -1,0 +1,66 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar  
+    R = Required  
+    DT = DateTime  
+    D = Decimal  
+    NN = Not Null  
+    AN = Allow Nulls  
+    T = Text
+
+    ApplicationNo = V(20), R  
+    LotNo = V(20), R
+
+    GrossArea = D, NN  
+    SemiGrossArea = D, NN  
+    NetArea = D, NN
+
+    RentalCurrencyCd = V(4), AN  
+    RentalRate = D, NN  
+    RentalAmt = D, NN
+
+    ServiceCurrencyCd = V(4), AN  
+    ServiceRate = D, NN  
+    ServiceAmt = D, NN
+
+    SinkingCurrencyCd = V(4), AN  
+    SinkingRate = D, NN  
+    SinkingAmt = D, NN
+
+    Remarks = T, NN
+
+    ...
+
+    Note endpoint GetContractStatus
+
+    Fungsi dari Endpoint ini untuk menentukan Button Add,Edit dan Delete Enabled atau tidak.  
+    if Status = A
+
+    Button Add,Edit, dan Delete = False (Disabled)
+
+    if Status = N
+
+    Button Add,Edit, dan Delete = true (Enabled)
+
+    ...
+
+    Note endpoint GetContractDefault
+
+    Fungsi dari Endpoint ini untuk mengisi FromQuery di EndPoint GetLookupLot.
+
+    dan untuk ChargeArea di isi di EndPoint LotHeader.
+
+    ...
+
+    Note endpoint LotHeader
+
+    Fungsi EndPoint ini untuk mengisi default value GrossArea,SemiGrossArea dan NetArea, ketika user memilih LotNo dari Lookup Lot.
+  type: text/markdown

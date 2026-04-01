@@ -1,0 +1,50 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar
+
+    R = Required
+
+    DT = DateTime
+
+    D = Decimal
+
+    T = Text
+
+    NN = Not Null
+
+    AN = AllowNull
+
+    AddendumSequenceNo = SequenceNo dari data ContractAddendum yang di pilih di data grid
+
+    ApplicationNo = V(20), R
+
+    AddendumSequenceNo = D,
+
+    ReferenceNo = V(20), NN
+
+    TrxType = V(8), R
+
+    CurrencyCd = V(4), R
+
+    TaxCd = V(4), R
+
+    FromAmt = D, R
+
+    ToAmt = D, R
+
+    ChargeType = V(1), F = Fixed, P = Percentage
+
+    ChargeValue = D, R
+
+    MinimumAmt = D, NN
+
+    Remarks = T, NN
+  type: text/markdown

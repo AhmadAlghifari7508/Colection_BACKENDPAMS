@@ -1,0 +1,42 @@
+info:
+  name: Update
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/overtimeentry"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"OvertimeSequenceNo\": \"3\", //PKnya\r
+
+      \  \"lotNo\": \"00001\",\r
+
+      \  \"billingChargeTo\": \"T\",\r
+
+      \  \"requestDate\": \"2026-01-29T00:00:00\",\r
+
+      \  \"requestBy\": \"fira\",\r
+
+      \  \"descs\": \"test update header\",\r
+
+      \  \"startDate\": \"2026-01-29T12:00:00\",\r
+
+      \  \"endDate\": \"2026-01-29T18:00:00\",\r
+
+      \  \"remarks\": \"Update\",\r
+
+      \  \"lastUpdateStamp\": \"AAAAACk3Yvg=\"\r
+
+      }\r\n"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

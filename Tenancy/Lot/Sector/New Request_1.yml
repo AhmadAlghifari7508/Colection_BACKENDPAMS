@@ -1,0 +1,36 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/Sector"
+  headers:
+    - name: Content-Type
+      value: multipart/form-data
+  body:
+    type: multipart-form
+    data:
+      - name: sectorCd
+        type: text
+        value: TESS
+      - name: descs
+        type: text
+        value: TEST12345
+      - name: pictureFile
+        type: file
+        value:
+          - /C:/Users/HYPE AMD/Downloads/images (2).jpg
+      - name: lastUpdateStamp
+        type: text
+        value: AAAAACk3Y7U=
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

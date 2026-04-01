@@ -1,0 +1,36 @@
+info:
+  name: GetLookup TransActionType Copy
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{base_url}}/api/GetLookup/CMTransTypeBySubPortfolio?moduleCd=AR&page=1&pageSize=20&search=&trxClass=T&excludeNullRunningCd=true"
+  params:
+    - name: moduleCd
+      value: AR
+      type: query
+    - name: page
+      value: "1"
+      type: query
+    - name: pageSize
+      value: "20"
+      type: query
+    - name: search
+      value: ""
+      type: query
+    - name: trxClass
+      value: T
+      type: query
+    - name: excludeNullRunningCd
+      value: "true"
+      type: query
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

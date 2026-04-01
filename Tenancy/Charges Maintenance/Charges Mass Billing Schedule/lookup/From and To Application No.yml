@@ -1,0 +1,31 @@
+info:
+  name: From and To Application No
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_url}}/api/GetLookup/TNApplicationNo?page=1&pageSize=20&status=A&search="
+  params:
+    - name: page
+      value: "1"
+      type: query
+    - name: pageSize
+      value: "20"
+      type: query
+    - name: status
+      value: A
+      type: query
+      description: WAJIB
+    - name: search
+      value: ""
+      type: query
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

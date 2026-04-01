@@ -1,0 +1,7 @@
+info:
+  name: Notice After Meter Reading Confirmation
+  type: folder
+  seq: 3
+
+request:
+  auth: inherit

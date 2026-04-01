@@ -1,0 +1,37 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    fungsi dari endpoint GetContractStatus
+
+    if Status = A
+
+    Button Add,Edit, dan Delete = False (Disabled)
+
+    if Status = N
+
+    Button Add,Edit, dan Delete = true (Enabled)
+
+    ...
+
+    fungsi dari endpoint ValidateTrxType
+
+    Untuk mengecek apakah TrxType yang di pilih user valid atau tidak,
+
+    if TrxType nya valid maka return = " ", dan selanjutnya jalankan endpoint GetTrxTypeData untuk mengisi default value Descs dan CurrencyCd.
+
+    if TrxType nya invalid maka return = Invalid Transaction Type, dan tidak lanjut menjalankan endpoint GetTrxTypeData.
+
+    ...  
+    fungsi dari endpoint GetTrxTypeData untuk return Value TrxTypeDescs dan CurrencyCd, untuk mengisi Descs dan CurrencyCd.
+
+    ...
+
+    fungsi dari endpoint Get Default ContractDepositBilling untuk mengisi value AddressCd ketika di FormAdd,Edit. mengisi value labelAddressDescs dengan Address1, dan untuk value ContactID untuk mengisi param ContactID di endpoint GetLookup Address.
+  type: text/markdown

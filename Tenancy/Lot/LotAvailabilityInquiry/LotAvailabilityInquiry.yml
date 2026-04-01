@@ -1,0 +1,183 @@
+info:
+  name: LotAvailabilityInquiry
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{base_Url}}/api/LotAvailabilityInquiry?page=1&pageSize=5&search=&fromCutoffDate=2026-03-26&toCutoffDate=2026-03-26&status=Y&fromLot=&toLot=&fromLotType=&toLotType=&fromBlock=&toBlock=&fromFloor=&toFloor=&fromTheme=&toTheme=&fromClass=&toClass=&fromCategory=&toCategory=&fromDirection=&toDirection=&fromSector=&toSector=&fromView=&toView=&fromGross=&toGross=&fromSemiGross=&toSemiGross=&fromNet=&toNet=&fromRoom=&toRoom=&furnish=A&fromL0=&toL0=&fromL1=&toL1=&fromL2=&toL2=&fromL3=&toL3=&fromL4=&toL4=&fromL5=&toL5=&fromL6=&toL6=&fromL7=&toL7=&fromL8=&toL8=&fromL9=&toL9="
+  params:
+    - name: page
+      value: "1"
+      type: query
+    - name: pageSize
+      value: "5"
+      type: query
+    - name: search
+      value: ""
+      type: query
+    - name: fromCutoffDate
+      value: 2026-03-26
+      type: query
+    - name: toCutoffDate
+      value: 2026-03-26
+      type: query
+    - name: status
+      value: Y
+      type: query
+    - name: fromLot
+      value: ""
+      type: query
+    - name: toLot
+      value: ""
+      type: query
+    - name: fromLotType
+      value: ""
+      type: query
+    - name: toLotType
+      value: ""
+      type: query
+    - name: fromBlock
+      value: ""
+      type: query
+    - name: toBlock
+      value: ""
+      type: query
+    - name: fromFloor
+      value: ""
+      type: query
+    - name: toFloor
+      value: ""
+      type: query
+    - name: fromTheme
+      value: ""
+      type: query
+    - name: toTheme
+      value: ""
+      type: query
+    - name: fromClass
+      value: ""
+      type: query
+    - name: toClass
+      value: ""
+      type: query
+    - name: fromCategory
+      value: ""
+      type: query
+    - name: toCategory
+      value: ""
+      type: query
+    - name: fromDirection
+      value: ""
+      type: query
+    - name: toDirection
+      value: ""
+      type: query
+    - name: fromSector
+      value: ""
+      type: query
+    - name: toSector
+      value: ""
+      type: query
+    - name: fromView
+      value: ""
+      type: query
+    - name: toView
+      value: ""
+      type: query
+    - name: fromGross
+      value: ""
+      type: query
+    - name: toGross
+      value: ""
+      type: query
+    - name: fromSemiGross
+      value: ""
+      type: query
+    - name: toSemiGross
+      value: ""
+      type: query
+    - name: fromNet
+      value: ""
+      type: query
+    - name: toNet
+      value: ""
+      type: query
+    - name: fromRoom
+      value: ""
+      type: query
+    - name: toRoom
+      value: ""
+      type: query
+    - name: furnish
+      value: A
+      type: query
+    - name: fromL0
+      value: ""
+      type: query
+    - name: toL0
+      value: ""
+      type: query
+    - name: fromL1
+      value: ""
+      type: query
+    - name: toL1
+      value: ""
+      type: query
+    - name: fromL2
+      value: ""
+      type: query
+    - name: toL2
+      value: ""
+      type: query
+    - name: fromL3
+      value: ""
+      type: query
+    - name: toL3
+      value: ""
+      type: query
+    - name: fromL4
+      value: ""
+      type: query
+    - name: toL4
+      value: ""
+      type: query
+    - name: fromL5
+      value: ""
+      type: query
+    - name: toL5
+      value: ""
+      type: query
+    - name: fromL6
+      value: ""
+      type: query
+    - name: toL6
+      value: ""
+      type: query
+    - name: fromL7
+      value: ""
+      type: query
+    - name: toL7
+      value: ""
+      type: query
+    - name: fromL8
+      value: ""
+      type: query
+    - name: toL8
+      value: ""
+      type: query
+    - name: fromL9
+      value: ""
+      type: query
+    - name: toL9
+      value: ""
+      type: query
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

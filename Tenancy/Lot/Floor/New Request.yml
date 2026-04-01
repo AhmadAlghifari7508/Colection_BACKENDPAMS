@@ -1,0 +1,49 @@
+info:
+  name: New Request
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{base_url}}/api/Floor"
+  headers:
+    - name: Content-Type
+      value: multipart/form-data
+  body:
+    type: multipart-form
+    data:
+      - name: blockCd
+        type: text
+        value: PARK
+      - name: floorCd
+        type: text
+        value: Test1
+      - name: descs
+        type: text
+        value: Test
+      - name: grossArea
+        type: text
+        value: "100.00"
+      - name: semiGrossArea
+        type: text
+        value: "100.00"
+      - name: netArea
+        type: text
+        value: "100.00"
+      - name: PictureFile
+        type: file
+        value:
+          - /C:/Users/HYPE AMD/Downloads/images (2).jpg
+      - name: ""
+        type: text
+        value: ""
+        disabled: true
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

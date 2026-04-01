@@ -1,0 +1,20 @@
+info:
+  name: Reading
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    Status DI Meter Reading
+
+    1. N (New) -> Entry
+        
+    2. Y (Confirmed) -> Confirmation
+        
+    3. P (Posted) -> Setup - Post meter reading
+        
+    4. X (Cancelled) -> menu Maintenance
+  type: text/markdown

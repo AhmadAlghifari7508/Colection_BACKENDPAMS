@@ -1,0 +1,31 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/Country"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: "{\r
+
+      \    \"countryCd\": \"SG\",\r
+
+      \    \"descs\": \"Tes123\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3IZc=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,77 @@
+info:
+  name: Note Lot Master
+  type: folder
+  seq: 7
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar  
+    R = Required  
+    DT = DateTime  
+    D = Decimal  
+    NN = Not Null  
+    AN = Allow Nulls  
+    T = Text
+
+    LotNo = V(20), R
+
+    LotType = V(8), R  
+    BlockCd = V(5), R  
+    FloorCd = V(5), R
+
+    Descs = V(60), NN
+
+    Address1 = V(50), NN  
+    Address2 = V(50), NN  
+    Address3 = V(50), NN  
+    Address4 = V(50), NN
+
+    CityCd = V(5), AN  
+    ZipCode = V(10), NN
+
+    LotThemeCd = V(5), AN  
+    LotClassSequenceNo = D, AN  
+    LotCategorySequenceNo = D, AN
+
+    OwnerID = V(20), AN  
+    OccupantId = V(20), AN
+
+    DirectionCd = V(5), AN  
+    SectorCd = V(5), AN  
+    ViewCd = V(5), AN  
+    AreaCd = V(10), AN  
+    MeasurementCd = V(5), AN
+
+    GrossArea = D, NN  
+    SemiGrossArea = D, NN  
+    NetArea = D, NN
+
+    ChargeArea = V(1), NN  
+    Furnished = V(1), NN
+
+    TotalRoom = D, NN  
+    YearDevelopment = D, NN
+
+    InsuranceNo = V(30), NN
+
+    ParkingLot = D, NN  
+    Electricity = D, NN
+
+    L0 = V(8), AN  
+    L1 = V(8), AN  
+    L2 = V(8), AN  
+    L3 = V(8), AN  
+    L4 = V(8), AN  
+    L5 = V(8), AN  
+    L6 = V(8), AN  
+    L7 = V(8), AN  
+    L8 = V(8), AN  
+    L9 = V(8), AN
+
+    PictureFileName = V(60), AN  
+    ReferenceFileName = V(60), AN  
+    Remarks = T, NN
+  type: text/markdown

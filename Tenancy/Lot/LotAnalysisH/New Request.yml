@@ -1,0 +1,30 @@
+info:
+  name: New Request
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{base_url}}/api/LotAnalysisH"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"lotAnalysisCategory\": \"L7\",\r
+
+      \    \"descs\": \"Test\",\r
+
+      \    \"shortDescs\": \"Test7\",\r
+
+      \    \"remarks\": \"\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

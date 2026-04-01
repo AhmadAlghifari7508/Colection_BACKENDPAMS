@@ -1,0 +1,31 @@
+info:
+  name: GetLookupCMRunningCodeH Copy
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{base_url}}/api/GetLookup/CMRunningCodeH?page=1&pageSize=20&search="
+  params:
+    - name: moduleCd
+      value: ""
+      type: query
+      disabled: true
+    - name: page
+      value: "1"
+      type: query
+    - name: pageSize
+      value: "20"
+      type: query
+    - name: search
+      value: ""
+      type: query
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

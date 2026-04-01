@@ -1,0 +1,45 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/RunningCode"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: "{\r
+
+      \        \"runningCd\": \"PSLUE\",\r
+
+      \        \"descs\": \"Exhibitor LOI\",\r
+
+      \        \"basedOn\": \"S\",\r
+
+      \        \"resetOn\": \"M\",\r
+
+      \        \"numberDigit\": 3,\r
+
+      \        \"formatType\": \"PSLOE/WTC/$Y/$M/$N\",\r
+
+      \        \"yearFormat\": \"2\",\r
+
+      \        \"moduleCd\": \"TN\",\r
+
+      \        \"remarks\": \"Test123\",\r
+
+      \        \"lastUpdateStamp\": \"AAAAACk25MY=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

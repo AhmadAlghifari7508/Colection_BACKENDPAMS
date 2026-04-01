@@ -1,0 +1,30 @@
+info:
+  name: New Request
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{base_url}}/api/TaxMasterD2"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"taxCd\": \"2102\",\r
+
+      \    \"taxType\": \"WHT\",\r
+
+      \    \"startAmt\": \"100\",\r
+
+      \    \"taxRate\": \"10\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

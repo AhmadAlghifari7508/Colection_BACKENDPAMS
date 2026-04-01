@@ -1,0 +1,27 @@
+info:
+  name: Get All
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{base_url}}/api/TaxMasterH?page=1&pageSize=5&search=2102"
+  params:
+    - name: page
+      value: "1"
+      type: query
+    - name: pageSize
+      value: "5"
+      type: query
+    - name: search
+      value: "2102"
+      type: query
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

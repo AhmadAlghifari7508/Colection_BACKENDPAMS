@@ -1,0 +1,23 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar  
+    R = Required  
+    DT = DateTime  
+    D = Decimal  
+    NN = Not Null  
+    AN = Allow Nulls  
+    T = Text
+
+    BlockCd = V(5), R  
+    Descs = V(60), R  
+    PictureFileName = V(60), AN  
+    ReferenceFileName = V(60), AN
+  type: text/markdown

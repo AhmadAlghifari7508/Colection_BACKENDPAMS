@@ -1,0 +1,87 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 17
+
+http:
+  method: PUT
+  url: "{{base_Url}}/api/ContractBilling"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"billingSequenceNo\": \"7057\",\r
+
+      \  \"applicationNo\": \"PSLOE/WTC/26/01/003\",\r
+
+      \  \"trxType\": \"BB\",\r
+
+      \  \"descs\": \"BEGINNING BALANCE\",\r
+
+      \  \"billingDate\": \"2026-01-30\",\r
+
+      \  \"billingDueDate\": \"2026-01-30\",\r
+
+      \  \"lotNo\": null,\r
+
+      \  \"trxDateFrom\": \"2026-01-30\",\r
+
+      \  \"trxDateTo\": \"2026-01-30\",\r
+
+      \  \"currencyCd\": \"IDR\",\r
+
+      \  \"creditTermsCd\": \"00\",\r
+
+      \  \"discountCd\": \"D1\",\r
+
+      \  \"discountAmt\": 147.89000,\r
+
+      \  \"totalArea\": 147.89000,\r
+
+      \  \"billingRate\": 1,\r
+
+      \  \"billingAmt\": 147.89000,\r
+
+      \  \"billingType\": \"R\",\r
+
+      \  \"billingMethod\": \"F\",\r
+
+      \  \"termsPayment\": \"R\",\r
+
+      \  \"addressCd\": \"01\",\r
+
+      \  \"remarks\": \"Test\",\r
+
+      \  \"lastUpdateStamp\": \"AAAAACk18Io=\"  \r
+
+      }\r\n"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  trxType = VARCHAR(8)
+
+  descs = VARCHAR(150)
+
+  currencyCd = VARCHAR(4)
+
+  creditTerms = VARCHAR(2)
+
+  lotNo = VARCHAR(20)
+
+  discountCd = VARCHAR(5)
+
+  addressCd = VARCHAR(5)
+
+  bllingType = R = Rental, C = SC, F = SF, O = Other, M = Meter, W = Work Order
+
+  billingMethod = F = FullMonth, C = Cut off Date
+
+  termsPayment = R=In Advance, C=In Arrear

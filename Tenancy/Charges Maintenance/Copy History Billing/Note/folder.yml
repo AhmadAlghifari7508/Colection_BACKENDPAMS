@@ -1,0 +1,36 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    **Field** **`trxDateFrom`** **dan** **`trxDateTo`** **bersifat conditional.**
+
+    Alur yang harus diimplementasi di FE:
+
+    1. Saat user memilih Transaction Type,
+        
+    2. Cek data yang dipilih user di (file GetTrxTypeDataRow), cek dua field:
+        
+        - `journalType === "D"` (Deferred)
+            
+        - `amortizeStatus === "A"` (Auto)
+            
+    3. Jika **keduany sama** → **enable** field `trxDateFrom` dan `trxDateTo`, kedua field ini **wajib diisi**
+        
+    4. Jika **salah satu tidak terpenuhi** → **disable + kosongkan** field `trxDateFrom` dan `trxDateTo`, dan **jangan kirim** nilainya ke BE
+        
+
+    **Auto-copy behavior:**
+
+    - Saat `fromApplicationNo` kehilangan fokus (blur) → otomatis copy nilainya ke `toApplicationNo`
+        
+    - Saat `billingDate` kehilangan fokus (blur) → otomatis copy nilainya ke `trxDateFrom` dan `trxDateTo` _(hanya jika field tersebut sedang enabled)_
+        
+
+    **BE tetap akan memvalidasi** kondisi ini server-side. Jika `trxDateFrom`/`trxDateTo` kosong padahal TrxType-nya Deferred + Auto, request akan ditolak dengan error validasi.
+  type: text/markdown

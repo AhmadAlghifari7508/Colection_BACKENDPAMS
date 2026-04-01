@@ -1,0 +1,26 @@
+info:
+  name: Get By Id
+  type: http
+  seq: 11
+
+http:
+  method: GET
+  url: "{{base_Url}}/api/ContractAddendum/detail/{{sequenceNo}}/{{*applicationNo}}"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  CustomerType: O = Owner, T = Tenant, E = Exhibitor
+
+  PeggingRate: Y = Yes, N = No
+
+  ProfitSharingType: S = Stagged, R = Range Scale
+
+  ChargeArea: G = Gross Area, S = SemiGross Area, N = Net Area

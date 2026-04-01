@@ -1,0 +1,36 @@
+info:
+  name: New Request
+  type: http
+  seq: 10
+
+http:
+  method: POST
+  url: "{{base_url}}/api/InsuranceCompany"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"contactID\": \"CIATMDKI\",\r
+
+      \    \"referenceNo\":\"123\",\r
+
+      \    \"startDate\": null,\r
+
+      \    \"status\": \"N\",\r
+
+      \    \"reasonCd\": \"RS01\",\r
+
+      \    \"reasonDescs\": \"RESCHEDULING\",\r
+
+      \    \"remarks\": \"\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

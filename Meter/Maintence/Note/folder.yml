@@ -1,0 +1,22 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    Konsep, cancel ada perubahan dari source code. jika di source code nya itu ada tombol edit. dan mengkonfirmasi bahwa cancel postingnya di bagian cancel Yes dan no. jika, pilih No. seperti tidak ada action sama sekali terhadap data tersebut. Maka, cukup buat satu button untuk konfirmasi cancelnya.
+
+    Status DI Meter Reading
+
+    1. N (New) -> Entry
+        
+    2. Y (Confirmed) -> Confirmation
+        
+    3. P (Posted) -> Setup - Post meter reading
+        
+    4. X (Cancelled) -> menu Maintenance makanya wajib mengisi ReasonCd (Kode Alasan) dan ReasonDescs (Deskripsi Alasan).
+  type: text/markdown

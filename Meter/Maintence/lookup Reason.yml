@@ -1,0 +1,39 @@
+info:
+  name: lookup Reason
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{base_url}}/api/GetLookup/CMReason?ModuleCd=MU&IncludeNull=true"
+  params:
+    - name: page
+      value: "1"
+      type: query
+      disabled: true
+    - name: pageSize
+      value: "20"
+      type: query
+      disabled: true
+    - name: search
+      value: ""
+      type: query
+      disabled: true
+    - name: ModuleCd
+      value: MU
+      type: query
+      description: |
+        Wajib
+    - name: IncludeNull
+      value: "true"
+      type: query
+      description: Wajib
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

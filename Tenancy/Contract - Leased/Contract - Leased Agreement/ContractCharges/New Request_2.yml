@@ -1,0 +1,30 @@
+info:
+  name: New Request_2
+  type: http
+  seq: 17
+
+http:
+  method: DELETE
+  url: "{{base_Url}}/api/ContractCharges"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"applicationNo\": \"PSMR/WTC/26/03/006\",\r
+
+      \    \"chargesSequenceNo\": \"278\",\r
+
+      \    \"trxType\": \"BB\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3Y9w=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

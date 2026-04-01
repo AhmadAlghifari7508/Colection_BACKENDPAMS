@@ -1,0 +1,38 @@
+info:
+  name: New Request
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{base_url}}/api/ChangeLotRate"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"fromLotNo\": \"03F0001-M\",\r
+
+      \  \"toLotNo\": \"03F0003-M\",\r
+
+      \  \"chargeType\": \"R\",\r
+
+      \  \"trxType\": \"BB\",\r
+
+      \  \"fromDate\": \"2026-09-01\",\r
+
+      \  \"toDate\": \"2026-10-31\",\r
+
+      \  \"changeType\": \"R\",\r
+
+      \  \"value\": 200.00\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

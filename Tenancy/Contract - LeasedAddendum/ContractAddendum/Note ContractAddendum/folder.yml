@@ -1,0 +1,150 @@
+info:
+  name: Note ContractAddendum
+  type: folder
+  seq: 9
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    Untuk Metod(Get)
+
+    CustomerType: O = Owner, T = Tenant, E = Exhibitor
+
+    PeggingRate: Y = Yes, N = No
+
+    ProfitSharingType: S = Stagged, R = Range Scale
+
+    ChargeArea: G = Gross Area, S = SemiGross Area, N = Net Area
+
+    Untuk Method(Post)
+
+    CustomerType: O = Owner, T = Tenant, E = Exhibitor
+
+    PeggingRate: Y = Yes, N = No
+
+    ProfitSharingType: S = Stagged, R = Range Scale
+
+    ChargeArea: G = Gross Area, S = SemiGross Area, N = Net Area
+
+    FromQuery nya get value dari value yg di isi oleh user.
+
+    fungsi dari FromQuery di Endpoint ini di gunakan untuk validasi Request StartDate dan EndDate dari User, jika Overlap maka akan di tampilkan pesan error:  
+    {  
+    "success": false,  
+    "message": "New Start Date And End Date For At Least One Lot In This Contract Overlaps Another Contract/Booking/WaitingList"  
+    }
+
+    V = Vachar
+
+    R = Required
+
+    DT = DateTime
+
+    D = Decimal
+
+    NN = Not Null
+
+    AN = Allow Null
+
+    ApplicationNo = V(20), R, NN
+
+    AddendumReffNo = V(20), NN
+
+    AddendumDate = DT, R, NN
+
+    AddendumDescs = V(150), NN
+
+    CustomerType = V(1), AN
+
+    ApplicationDate = DT, AN
+
+    LOINo = V(30), R, AN
+
+    LOIDate = DT, R, AN
+
+    LOISignedNo = V(30), AN
+
+    LOISignedDate = DT, AN
+
+    ContractNo = V(30), AN
+
+    ContractDate = DT, AN
+
+    ContractSignedNo = V(30), AN
+
+    ContractSignedDate = DT, AN
+
+    CurrencyCd = V(4), AN
+
+    ContractAmt = D(21,5), AN
+
+    AddendumContractAmt = D(21,5), NN
+
+    PeggingRate = V(1), AN
+
+    ProfitShareType = V(1), AN
+
+    ContactID = V(20), R, AN
+
+    ReferenceNo = V(20), AN
+
+    MarketingID = V(20), AN
+
+    ReferralFeeAmt = D(21,5), AN
+
+    StartDate = DT, R, AN
+
+    EndDate = DT, R, AN
+
+    LotThemeCd = V(5), AN
+
+    LotClassSequenceNo = D(18,0), AN
+
+    LotCategorySequenceNo = D(18,0), AN
+
+    ChargeArea = V(1), AN
+
+    SequenceNo = D(18,0), AN
+
+    SolicitorId = V(20), AN
+
+    MediaCd = V(5), AN
+
+    DebtorCd = V(10), AN
+
+    UtilitiesStartDate = DT, AN
+
+    UtilitiesEndDate = DT, AN
+
+    RentalComm = DT, AN
+
+    ServiceComm = DT, AN
+
+    SinkingComm = DT, AN
+
+    AvailableDate = DT, AN
+
+    RenewalDate = DT, AN
+
+    FirstRenewal = DT, AN
+
+    SecondRenewal = DT, AN
+
+    NextReviewDate = DT, AN
+
+    HandOverDate = DT, AN
+
+    FitOutFromDate = DT, AN
+
+    FitOutToDate = DT, AN
+
+    OpeningDate = DT, AN
+
+    Remarks = V, AN
+
+    Untuk Method(GET), EndPoint(GetContractAddendum)
+
+    Fungsi Endpoint ini untuk mengisi default value di form Add, ketika user memilih ApplicationNo dari Lookup
+  type: text/markdown

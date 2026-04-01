@@ -1,0 +1,32 @@
+info:
+  name: ValidateTrxType
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_Url}}/api/DataAccessCommon/ValidateTrxType?trxType=AA&trxClass=&journalType="
+  params:
+    - name: trxType
+      value: AA
+      type: query
+    - name: trxClass
+      value: ""
+      type: query
+    - name: journalType
+      value: ""
+      type: query
+  body:
+    type: json
+    data: ""
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: fungsi dari Endpoint ini untuk validasi apakah TxType nya valid. dan jika tidak valid, endpoint ini memunculkan message = Invalid Transaction Type

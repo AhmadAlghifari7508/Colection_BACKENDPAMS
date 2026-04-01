@@ -1,0 +1,27 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar  
+    R = Required  
+    DT = DateTime  
+    D = Decimal  
+    NN = Not Null  
+    AN = Allow Nulls  
+    T = Text
+
+    SequenceNo = D, R  
+    SubPortfolioCd = V(3), R  
+    ContactId = V(20), R  
+    InsuranceCategoryCd = V(5), R  
+    StartDate = DT, NN  
+    EndDate = DT, NN  
+    InsuranceAmt = D, NN  
+    SumInsuredAmt = D, NN
+  type: text/markdown

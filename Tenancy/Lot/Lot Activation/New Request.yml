@@ -1,0 +1,53 @@
+info:
+  name: New Request
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{base_Url}}/api/LotActivation"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"lotNos\": [\"L0014\", \"L0012\"],\r
+
+      \    \"trxDate\": \"2026-03-25\",\r
+
+      \    \"deactivateDate\": \"2026-01-10\",\r
+
+      \    \"parentSequenceNo\": 2,\r
+
+      \    \"reasonCd\": \"RS01\",\r
+
+      \    \"reasonDescs\": \"RESCHEDULING\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  V = Vachar
+
+  R = Required
+
+  DT = DateTime
+
+  LotNo = Value LotNo yang di ceklis,
+
+  TrxType = DT, R
+
+  DeactiveDate = DT, R(VALUE nya ambil dari TrxDate yg ada di data Grid, fungsi nya untuk validasi agar TrxDate yg di isi untuk Activation tidak lebih kecil dari DeactiveDate).
+
+  ParentSequenceNo = Value nya get SequenceNo dari LotNo yang di pilih.
+
+  ReasonCd = V(5), R
+
+  ReasonDescs = V(150), R

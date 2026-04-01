@@ -1,0 +1,78 @@
+info:
+  name: Gas
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{base_url}}/api/GIMeterCalculation/Gas?fromDebitNo=ADV/WTC/12/10/001&toDebitNo=ADV/WTC/12/10/001&fromDebtorCd=ATMBNI&toDebtorCd=ATMBNI&fromDueDate=2024-01-01&toDueDate=2024-01-31&fromPostingDate=2024-01-01&toPostingDate=2024-01-31&format=pdf"
+  params:
+    - name: fromDebitNo
+      value: ADV/WTC/12/10/001
+      type: query
+    - name: toDebitNo
+      value: ADV/WTC/12/10/001
+      type: query
+    - name: fromDebtorCd
+      value: ATMBNI
+      type: query
+    - name: toDebtorCd
+      value: ATMBNI
+      type: query
+    - name: fromDueDate
+      value: 2024-01-01
+      type: query
+    - name: toDueDate
+      value: 2024-01-31
+      type: query
+    - name: fromPostingDate
+      value: 2024-01-01
+      type: query
+    - name: toPostingDate
+      value: 2024-01-31
+      type: query
+    - name: format
+      value: pdf
+      type: query
+  body:
+    type: json
+    data: "{\r
+
+      \    \"FromDebitNo\": \"12\",\r
+
+      \    \"ToDebitNo\": \"12\",\r
+
+      \    \"FromDebtorCd\": \"001\",\r
+
+      \    \"ToDebtorCd\": \"001\",\r
+
+      \    \"FromDueDate\": \"2026-01-01\",\r
+
+      \    \"ToDueDate\": \"2026-02-01\",\r
+
+      \    \"FromPostingDate\": \"2026-02-06\",\r
+
+      \    \"ToPostingDate\": \"2026-02-06\"\r
+
+      }\r\n"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  StartFragment
+
+  1. **Sebelum Generate, pilih type dulu. baru isi data**
+      
+  2. **tiap isi yang form, dan dia kosongongin nilai to. langsung isi dan ambil nilai Formnya. dari GetLook-upnya form.**
+      
+  3. **Jangan lupa form yang date pake format Tanggal aja buat milih.**
+      
+
+  EndFragment

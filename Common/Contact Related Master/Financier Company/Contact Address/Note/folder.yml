@@ -1,0 +1,44 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar  
+    R = Required  
+    DT = DateTime  
+    D = Decimal  
+    NN = Not Null  
+    AN = Allow Nulls  
+    T = Text
+
+    ContactID = V(20), R  
+    AddressCd = V(5), R
+
+    BillingStatus = V(1), NN  
+    MailingStatus = V(1), NN  
+    TaxStatus = V(1), NN  
+    AddressType = V(1), NN
+
+    SalutationCd = V(5), AN  
+    Attention = V(50), NN
+
+    Address1 = V(50), R  
+    Address2 = V(50), NN  
+    Address3 = V(50), NN  
+    Address4 = V(50), NN
+
+    Email = V(50), NN
+
+    CityCd = V(5), AN  
+    ZipCode = V(10), NN
+
+    PhoneNo = V(30), NN  
+    FaxNo = V(30), NN
+
+    Remarks = T, NN
+  type: text/markdown

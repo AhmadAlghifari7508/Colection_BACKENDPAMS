@@ -1,0 +1,474 @@
+info:
+  name: GET ALL
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{base_url}}/api/MeterComponent?page=1&pageSize=5&search="
+  headers:
+    - name: Content-Type
+      value: application/json
+  params:
+    - name: page
+      value: "1"
+      type: query
+    - name: pageSize
+      value: "5"
+      type: query
+    - name: search
+      value: ""
+      type: query
+  body:
+    type: json
+    data: ""
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: GET ALL
+    request:
+      url: "{{base_url}}/api/MeterComponent"
+      method: GET
+      headers:
+        - name: Content-Type
+          value: application/json
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Date
+          value: Tue, 03 Mar 2026 03:34:01 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "success": true,
+              "message": "Success",
+              "data": [
+                  {
+                      "meterComponentCd": "AAA",
+                      "descs": "Rata-Rata jam PKL",
+                      "remarks": "",
+                      "userInput": "danuh",
+                      "userEdit": "danuh",
+                      "timeInput": "2026-02-26T16:41:05.957",
+                      "timeEdit": "2026-02-26T16:42:11.237",
+                      "lastUpdateStamp": "AAAAACk24xo="
+                  },
+                  {
+                      "meterComponentCd": "ABD",
+                      "descs": "ABODEMENd",
+                      "remarks": " ddd",
+                      "userInput": "admin",
+                      "userEdit": "danuh",
+                      "timeInput": "2011-07-01T16:39:15.793",
+                      "timeEdit": "2026-02-18T07:23:01.747",
+                      "lastUpdateStamp": "AAAAACk2Kd8="
+                  },
+                  {
+                      "meterComponentCd": "dafa",
+                      "descs": "dafa",
+                      "remarks": "dafa",
+                      "userInput": "danuh",
+                      "userEdit": "danuh",
+                      "timeInput": "2026-01-12T03:33:43.767",
+                      "timeEdit": "2026-01-12T03:33:43.767",
+                      "lastUpdateStamp": "AAAAACk16lA="
+                  },
+                  {
+                      "meterComponentCd": "ff",
+                      "descs": "ff",
+                      "remarks": "hh",
+                      "userInput": "danuh",
+                      "userEdit": "danuh",
+                      "timeInput": "2025-12-12T04:00:39.527",
+                      "timeEdit": "2025-12-12T04:01:06.58",
+                      "lastUpdateStamp": "AAAAACk1i/g="
+                  },
+                  {
+                      "meterComponentCd": "RRJ",
+                      "descs": "Rata-rata Jam Nyala",
+                      "remarks": "",
+                      "userInput": "EPRO",
+                      "userEdit": "EPRO",
+                      "timeInput": "2012-11-08T15:46:37.297",
+                      "timeEdit": "2012-11-08T15:46:37.297",
+                      "lastUpdateStamp": "AAAAACkxyfA="
+                  },
+                  {
+                      "meterComponentCd": "AMP",
+                      "descs": "Ampere",
+                      "remarks": "",
+                      "userInput": "EPRO",
+                      "userEdit": "EPRO",
+                      "timeInput": "2012-11-08T15:46:04.037",
+                      "timeEdit": "2012-11-08T15:46:04.037",
+                      "lastUpdateStamp": "AAAAACkxye4="
+                  },
+                  {
+                      "meterComponentCd": "BAHE",
+                      "descs": "Batas Hemat",
+                      "remarks": "",
+                      "userInput": "EPRO",
+                      "userEdit": "EPRO",
+                      "timeInput": "2012-11-08T15:45:24.803",
+                      "timeEdit": "2012-11-08T15:45:24.803",
+                      "lastUpdateStamp": "AAAAACkxyew="
+                  },
+                  {
+                      "meterComponentCd": "JNMIN",
+                      "descs": "Jam Nyala Minimum",
+                      "remarks": "",
+                      "userInput": "EPRO",
+                      "userEdit": "EPRO",
+                      "timeInput": "2012-11-08T15:45:03.04",
+                      "timeEdit": "2012-11-08T15:45:03.04",
+                      "lastUpdateStamp": "AAAAACkxyeo="
+                  },
+                  {
+                      "meterComponentCd": "BI",
+                      "descs": "Biaya Invoice",
+                      "remarks": "",
+                      "userInput": "EPRO",
+                      "userEdit": "EPRO",
+                      "timeInput": "2012-11-08T15:44:31.357",
+                      "timeEdit": "2012-11-08T15:44:31.357",
+                      "lastUpdateStamp": "AAAAACkxyeg="
+                  },
+                  {
+                      "meterComponentCd": "PJU",
+                      "descs": "Penerangan Jalan Umum",
+                      "remarks": "",
+                      "userInput": "EPRO",
+                      "userEdit": "EPRO",
+                      "timeInput": "2012-11-08T15:44:18.143",
+                      "timeEdit": "2012-11-08T15:44:18.143",
+                      "lastUpdateStamp": "AAAAACkxyeY="
+                  },
+                  {
+                      "meterComponentCd": "TLSTVCH",
+                      "descs": "Tarif Listrik Voucher",
+                      "remarks": "",
+                      "userInput": "EPRO",
+                      "userEdit": "EPRO",
+                      "timeInput": "2012-11-08T10:05:29.487",
+                      "timeEdit": "2012-11-08T10:05:29.487",
+                      "lastUpdateStamp": "AAAAACkxyLs="
+                  },
+                  {
+                      "meterComponentCd": "PIPE",
+                      "descs": "PIPA",
+                      "remarks": "",
+                      "userInput": "EPRO",
+                      "userEdit": "EPRO",
+                      "timeInput": "2012-11-06T18:04:44.583",
+                      "timeEdit": "2012-11-06T18:04:44.583",
+                      "lastUpdateStamp": "AAAAACkxxO4="
+                  },
+                  {
+                      "meterComponentCd": "CMSPT",
+                      "descs": "CONSUMPTION",
+                      "remarks": "",
+                      "userInput": "EPRO",
+                      "userEdit": "EPRO",
+                      "timeInput": "2012-11-06T18:01:33.783",
+                      "timeEdit": "2012-11-06T18:01:33.783",
+                      "lastUpdateStamp": "AAAAACkxxNg="
+                  },
+                  {
+                      "meterComponentCd": "TLK",
+                      "descs": "TARIF LISTRIK",
+                      "remarks": "",
+                      "userInput": "EPRO",
+                      "userEdit": "EPRO",
+                      "timeInput": "2012-11-06T16:27:35.497",
+                      "timeEdit": "2012-11-06T16:27:35.497",
+                      "lastUpdateStamp": "AAAAACkxxH8="
+                  },
+                  {
+                      "meterComponentCd": "TNG",
+                      "descs": "TAGIHAN NORMAL GEDUNG",
+                      "remarks": " ",
+                      "userInput": "Ringgo",
+                      "userEdit": "Ringgo",
+                      "timeInput": "2011-07-01T16:39:15.827",
+                      "timeEdit": "2011-07-01T16:39:15.827",
+                      "lastUpdateStamp": "AAAAACkUYi8="
+                  },
+                  {
+                      "meterComponentCd": "TP",
+                      "descs": "TAGIHAN PLN",
+                      "remarks": " ",
+                      "userInput": "Ringgo",
+                      "userEdit": "Ringgo",
+                      "timeInput": "2011-07-01T16:39:15.827",
+                      "timeEdit": "2011-07-01T16:39:15.827",
+                      "lastUpdateStamp": "AAAAACkUYjE="
+                  },
+                  {
+                      "meterComponentCd": "TRF",
+                      "descs": "TARIF DAYA",
+                      "remarks": " ",
+                      "userInput": "admin",
+                      "userEdit": "admin",
+                      "timeInput": "2011-07-01T16:39:15.827",
+                      "timeEdit": "2011-07-01T16:39:15.827",
+                      "lastUpdateStamp": "AAAAACkUYjM="
+                  },
+                  {
+                      "meterComponentCd": "TTLB",
+                      "descs": "TTLB",
+                      "remarks": " ",
+                      "userInput": "admin",
+                      "userEdit": "admin",
+                      "timeInput": "2011-07-01T16:39:15.827",
+                      "timeEdit": "2011-07-01T16:39:15.827",
+                      "lastUpdateStamp": "AAAAACkUYjU="
+                  },
+                  {
+                      "meterComponentCd": "WBP",
+                      "descs": "TARIF WBP",
+                      "remarks": " ",
+                      "userInput": "admin",
+                      "userEdit": "admin",
+                      "timeInput": "2011-07-01T16:39:15.827",
+                      "timeEdit": "2011-07-01T16:39:15.827",
+                      "lastUpdateStamp": "AAAAACkUYjc="
+                  },
+                  {
+                      "meterComponentCd": "TC",
+                      "descs": "TRAFO CHARGE",
+                      "remarks": " ",
+                      "userInput": "admin",
+                      "userEdit": "admin",
+                      "timeInput": "2011-07-01T16:39:15.827",
+                      "timeEdit": "2011-07-01T16:39:15.827",
+                      "lastUpdateStamp": "AAAAACkUYik="
+                  },
+                  {
+                      "meterComponentCd": "TDAYA",
+                      "descs": "TARIF DAYA",
+                      "remarks": " ",
+                      "userInput": "admin",
+                      "userEdit": "admin",
+                      "timeInput": "2011-07-01T16:39:15.827",
+                      "timeEdit": "2011-07-01T16:39:15.827",
+                      "lastUpdateStamp": "AAAAACkUYis="
+                  },
+                  {
+                      "meterComponentCd": "TKWH",
+                      "descs": "TARIF KWH",
+                      "remarks": " ",
+                      "userInput": "admin",
+                      "userEdit": "admin",
+                      "timeInput": "2011-07-01T16:39:15.827",
+                      "timeEdit": "2011-07-01T16:39:15.827",
+                      "lastUpdateStamp": "AAAAACkUYi0="
+                  },
+                  {
+                      "meterComponentCd": "RR1",
+                      "descs": "RATE CONSUMTION CHARGE 1",
+                      "remarks": " ",
+                      "userInput": "admin",
+                      "userEdit": "admin",
+                      "timeInput": "2011-07-01T16:39:15.827",
+                      "timeEdit": "2011-07-01T16:39:15.827",
+                      "lastUpdateStamp": "AAAAACkUYiM="
+                  },
+                  {
+                      "meterComponentCd": "RR2",
+                      "descs": "RATE CONSUMTION CHARGE 2",
+                      "remarks": " ",
+                      "userInput": "admin",
+                      "userEdit": "admin",
+                      "timeInput": "2011-07-01T16:39:15.827",
+                      "timeEdit": "2011-07-01T16:39:15.827",
+                      "lastUpdateStamp": "AAAAACkUYiU="
+                  },
+                  {
+                      "meterComponentCd": "RR3",
+                      "descs": "RATE CONSUMTION CHARGE 3",
+                      "remarks": " ",
+                      "userInput": "admin",
+                      "userEdit": "admin",
+                      "timeInput": "2011-07-01T16:39:15.827",
+                      "timeEdit": "2011-07-01T16:39:15.827",
+                      "lastUpdateStamp": "AAAAACkUYic="
+                  },
+                  {
+                      "meterComponentCd": "FM",
+                      "descs": "FAKTOR METER",
+                      "remarks": " ",
+                      "userInput": "admin",
+                      "userEdit": "admin",
+                      "timeInput": "2011-07-01T16:39:15.81",
+                      "timeEdit": "2011-07-01T16:39:15.81",
+                      "lastUpdateStamp": "AAAAACkUYg8="
+                  },
+                  {
+                      "meterComponentCd": "PM",
+                      "descs": "PEMELIHARAAN METERAN",
+                      "remarks": " ",
+                      "userInput": "admin",
+                      "userEdit": "admin",
+                      "timeInput": "2011-07-01T16:39:15.81",
+                      "timeEdit": "2011-07-01T16:39:15.81",
+                      "lastUpdateStamp": "AAAAACkUYhk="
+                  },
+                  {
+                      "meterComponentCd": "PMDS",
+                      "descs": "PERCENT MATAHARI",
+                      "remarks": " ",
+                      "userInput": "Ringgo",
+                      "userEdit": "Ringgo",
+                      "timeInput": "2011-07-01T16:39:15.81",
+                      "timeEdit": "2011-07-01T16:39:15.81",
+                      "lastUpdateStamp": "AAAAACkUYhs="
+                  },
+                  {
+                      "meterComponentCd": "PPJU",
+                      "descs": "PPJ / PPJU",
+                      "remarks": " ",
+                      "userInput": "admin",
+                      "userEdit": "admin",
+                      "timeInput": "2011-07-01T16:39:15.81",
+                      "timeEdit": "2011-07-01T16:39:15.81",
+                      "lastUpdateStamp": "AAAAACkUYh0="
+                  },
+                  {
+                      "meterComponentCd": "RBD",
+                      "descs": "RATE KELEBIHAN BATAS DAYA",
+                      "remarks": " ",
+                      "userInput": "admin",
+                      "userEdit": "admin",
+                      "timeInput": "2011-07-01T16:39:15.81",
+                      "timeEdit": "2011-07-01T16:39:15.81",
+                      "lastUpdateStamp": "AAAAACkUYh8="
+                  },
+                  {
+                      "meterComponentCd": "RC",
+                      "descs": "RETRIBUTION CHARGE",
+                      "remarks": " ",
+                      "userInput": "admin",
+                      "userEdit": "admin",
+                      "timeInput": "2011-07-01T16:39:15.81",
+                      "timeEdit": "2011-07-01T16:39:15.81",
+                      "lastUpdateStamp": "AAAAACkUYiE="
+                  },
+                  {
+                      "meterComponentCd": "EWBP",
+                      "descs": "ENERGI WBP",
+                      "remarks": " ",
+                      "userInput": "Ringgo",
+                      "userEdit": "Ringgo",
+                      "timeInput": "2011-07-01T16:39:15.81",
+                      "timeEdit": "2011-07-01T16:39:15.81",
+                      "lastUpdateStamp": "AAAAACkUYg0="
+                  },
+                  {
+                      "meterComponentCd": "KVA",
+                      "descs": "KILO VOLT AMPERE",
+                      "remarks": " ",
+                      "userInput": "admin",
+                      "userEdit": "admin",
+                      "timeInput": "2011-07-01T16:39:15.81",
+                      "timeEdit": "2011-07-01T16:39:15.81",
+                      "lastUpdateStamp": "AAAAACkUYhE="
+                  },
+                  {
+                      "meterComponentCd": "LWBP",
+                      "descs": "TARIF LWBP",
+                      "remarks": " ",
+                      "userInput": "admin",
+                      "userEdit": "admin",
+                      "timeInput": "2011-07-01T16:39:15.81",
+                      "timeEdit": "2011-07-01T16:39:15.81",
+                      "lastUpdateStamp": "AAAAACkUYhM="
+                  },
+                  {
+                      "meterComponentCd": "PI",
+                      "descs": "PEMELIHARAAN INSTALASI",
+                      "remarks": " ",
+                      "userInput": "admin",
+                      "userEdit": "admin",
+                      "timeInput": "2011-07-01T16:39:15.81",
+                      "timeEdit": "2011-07-01T16:39:15.81",
+                      "lastUpdateStamp": "AAAAACkUYhc="
+                  },
+                  {
+                      "meterComponentCd": "DB",
+                      "descs": "DISINCENTIF DAYA",
+                      "remarks": " ",
+                      "userInput": "Ringgo",
+                      "userEdit": "Ringgo",
+                      "timeInput": "2011-07-01T16:39:15.793",
+                      "timeEdit": "2011-07-01T16:39:15.793",
+                      "lastUpdateStamp": "AAAAACkUYgk="
+                  },
+                  {
+                      "meterComponentCd": "ELWBP",
+                      "descs": "ENERGI LOSES",
+                      "remarks": " ",
+                      "userInput": "Ringgo",
+                      "userEdit": "admin",
+                      "timeInput": "2011-07-01T16:39:15.793",
+                      "timeEdit": "2011-07-01T16:39:15.793",
+                      "lastUpdateStamp": "AAAAACkUYgs="
+                  },
+                  {
+                      "meterComponentCd": "CF",
+                      "descs": "COST FEE DAYA MAX",
+                      "remarks": " ",
+                      "userInput": "admin",
+                      "userEdit": "admin",
+                      "timeInput": "2011-07-01T16:39:15.793",
+                      "timeEdit": "2011-07-01T16:39:15.793",
+                      "lastUpdateStamp": "AAAAACkUYgc="
+                  },
+                  {
+                      "meterComponentCd": "ADM",
+                      "descs": "ADMINISTRATION",
+                      "remarks": " ",
+                      "userInput": "admin",
+                      "userEdit": "admin",
+                      "timeInput": "2011-07-01T16:39:15.793",
+                      "timeEdit": "2011-07-01T16:39:15.793",
+                      "lastUpdateStamp": "AAAAACkUYgE="
+                  },
+                  {
+                      "meterComponentCd": "BB",
+                      "descs": "TARIF KWH",
+                      "remarks": " ",
+                      "userInput": "admin",
+                      "userEdit": "admin",
+                      "timeInput": "2011-07-01T16:39:15.793",
+                      "timeEdit": "2011-07-01T16:39:15.793",
+                      "lastUpdateStamp": "AAAAACkUYgM="
+                  },
+                  {
+                      "meterComponentCd": "BE",
+                      "descs": "BATAS ENERGY",
+                      "remarks": " ",
+                      "userInput": "admin",
+                      "userEdit": "admin",
+                      "timeInput": "2011-07-01T16:39:15.793",
+                      "timeEdit": "2011-07-01T16:39:15.793",
+                      "lastUpdateStamp": "AAAAACkUYgU="
+                  }
+              ],
+              "statusCode": 200
+          }

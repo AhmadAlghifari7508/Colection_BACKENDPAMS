@@ -1,0 +1,11 @@
+info:
+  name: Meter Monthly Consumption Report
+  type: folder
+  seq: 7
+
+request:
+  auth: inherit
+
+docs:
+  content: Wajib liat source code FE. karna ada combo box di coloumn periode month. dan sort by
+  type: text/markdown

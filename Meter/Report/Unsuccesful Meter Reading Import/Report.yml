@@ -1,0 +1,86 @@
+info:
+  name: Report
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_url}}/api/UnsuccesfulMeterReadingImport?format=pdf"
+  params:
+    - name: fromLotNo
+      value: A001
+      type: query
+      disabled: true
+    - name: toLotNo
+      value: A100
+      type: query
+      disabled: true
+    - name: fromMeterTypeCd
+      value: E01
+      type: query
+      disabled: true
+    - name: toMeterTypeCd
+      value: E10
+      type: query
+      disabled: true
+    - name: fromMeterCd
+      value: ""
+      type: query
+      disabled: true
+    - name: toMeterCd
+      value: ""
+      type: query
+      disabled: true
+    - name: fromCutOffDate
+      value: 2024-01-01
+      type: query
+      disabled: true
+    - name: toCutOffDate
+      value: 2024-01-31
+      type: query
+      disabled: true
+    - name: fromBillingDate
+      value: ""
+      type: query
+      disabled: true
+    - name: toBillingDate
+      value: ""
+      type: query
+      disabled: true
+    - name: format
+      value: pdf
+      type: query
+  body:
+    type: json
+    data: "{\r
+
+      \  \"FromLotNo\": \"03F0001-M\",\r
+
+      \  \"ToLotNo\": \"03F0001-M\",\r
+
+      \  \"FromMeterTypeCd\": \"10560VAA\",\r
+
+      \  \"ToMeterTypeCd\": \"10560VAA\",\r
+
+      \  \"FromMeterCd\": \"001\",\r
+
+      \  \"ToMeterCd\": \"001\",\r
+
+      \  \"FromCutOffDate\": \"2020-01-01\",\r
+
+      \  \"ToCutOffDate\": \"2025-12-31\",\r
+
+      \  \"FromBillingDate\": \"2020-01-01\",\r
+
+      \  \"ToBillingDate\": \"2025-12-31\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

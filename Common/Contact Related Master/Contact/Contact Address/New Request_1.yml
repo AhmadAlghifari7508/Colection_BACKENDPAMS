@@ -1,0 +1,60 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/ContactAddress"
+  body:
+    type: json
+    data: "{\r
+
+      \            \"contactID\": \"AR-001/01-2026\",\r
+
+      \            \"addressCd\": \"Test\",\r
+
+      \            \"billingStatus\": \"Y\",\r
+
+      \            \"mailingStatus\": \"Y\",\r
+
+      \            \"taxStatus\": \"Y\",\r
+
+      \            \"addressType\": \"C\",\r
+
+      \            \"salutationCd\": \"02\",\r
+
+      \            \"attention\": \"\",\r
+
+      \            \"address1\": \"Jl. Ampasit VI.\",\r
+
+      \            \"address2\": \"\",\r
+
+      \            \"address3\": \"\",\r
+
+      \            \"address4\": \"\",\r
+
+      \            \"email\": \"rudi.la@gmail.com\",\r
+
+      \            \"cityCd\": null,\r
+
+      \            \"zipCode\": \"\",\r
+
+      \            \"phoneNo\": \"081210001075\",\r
+
+      \            \"faxNo\": \"021-543127\",\r
+
+      \            \"remarks\": \"Test12345\",\r
+
+      \            \"lastUpdateStamp\": \"AAAAACk3Yns=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,30 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/SubPortfolioClass"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"subPortfolioClassCd\": \"Test\",\r
+
+      \    \"descs\": \"Test1\",\r
+
+      \    \"remarks\": \"Test12346\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3Yn4=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

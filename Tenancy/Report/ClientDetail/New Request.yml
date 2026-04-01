@@ -1,0 +1,41 @@
+info:
+  name: New Request
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{base_url}}/api/ClientDetail"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: "{\r
+
+      \    \"lotNoFrom\": \"03F0010-M\",\r
+
+      \    \"lotNoTo\": \"03F0013-M\",\r
+
+      \    \"contactIdFrom\": \"\",\r
+
+      \    \"contactIdTo\": \"\",\r
+
+      \    \"blockCdFrom\": \"\",\r
+
+      \    \"blockCdTo\": \"\",\r
+
+      \    \"floorCdFrom\": \"\",\r
+
+      \    \"floorCdTo\": \"\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

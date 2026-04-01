@@ -1,0 +1,37 @@
+info:
+  name: Update detail
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/MeterClass/detail"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: "{\r
+
+      \    \"MeterClassCd\" : \"BT88\",\r
+
+      \    \"meterComponentCd\": \"RRJ\",\r
+
+      \    \"chargeType\": \"P\",\r
+
+      \    \"chargeValue\": 150.00,\r
+
+      \    \"remarks\": \"Updated fixed charge\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk16pY=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

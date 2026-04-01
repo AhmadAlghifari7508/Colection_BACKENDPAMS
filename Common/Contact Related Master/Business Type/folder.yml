@@ -1,0 +1,7 @@
+info:
+  name: Business Type
+  type: folder
+  seq: 4
+
+request:
+  auth: inherit

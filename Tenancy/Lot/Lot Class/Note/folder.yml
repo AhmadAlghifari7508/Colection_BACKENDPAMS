@@ -1,0 +1,23 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar  
+    R = Required  
+    DT = DateTime  
+    D = Decimal  
+    NN = Not Null  
+    AN = Allow Nulls  
+    T = Text
+
+    LotThemeCd = V(5), R  
+    LotClassCd = V(5), R  
+    LotClassSequenceNo = D, NN  
+    Descs = V(60), R
+  type: text/markdown

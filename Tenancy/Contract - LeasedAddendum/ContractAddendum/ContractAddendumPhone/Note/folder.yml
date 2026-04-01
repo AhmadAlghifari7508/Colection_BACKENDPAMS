@@ -1,0 +1,34 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar
+
+    R = Required
+
+    DT = DateTime
+
+    D = Decimal
+
+    T = Text
+
+    NN = Not Null
+
+    AN = AllowNull
+
+    AddendumSequenceNo = SequenceNo dari data ContractAddendum yang di pilih di data grid
+
+    ApplicationNo = V(20), R
+
+    AddendumSequenceNo = D, R
+
+    PhoneNo = V(30), R
+
+    Descs = V(60), NN
+  type: text/markdown

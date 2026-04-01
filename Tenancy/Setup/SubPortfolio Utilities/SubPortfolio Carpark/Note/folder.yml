@@ -1,0 +1,24 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar  
+    R = Required  
+    DT = DateTime  
+    D = Decimal  
+    NN = Not Null  
+    AN = Allow Nulls  
+    T = Text
+
+    CarparkNo = V(10), R  
+    SubPortfolioCd = V(3), R  
+    CarparkType = V(1), NN  
+    CarparkCategory = V(1), NN  
+    Remarks = T, NN
+  type: text/markdown

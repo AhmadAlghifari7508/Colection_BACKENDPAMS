@@ -1,0 +1,84 @@
+info:
+  name: Create
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{base_url}}/api/metertype/detail"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"MeterTypeCd\": \"TEST005\",\r
+
+      \  \"MeterCd\": \"TEST-NEW-03\",\r
+
+      \  \"Descs\": \"Meter Listrik Lantai 1\",\r
+
+      \  \"LotNo\": \"00001\",\r
+
+      \  \"BillingChargeTo\": \"T\",\r
+
+      \  \"ReferenceNo\": \"REF12345\",\r
+
+      \  \"Status\": \"A\",\r
+
+      \  \"GateID\": \"G01\",\r
+
+      \  \"NID\": \"123123\",\r
+
+      \  \"Remarks\": \"Pemasangan Baru\",\r
+
+      \r
+
+      \  \"PreviousReadingDate\": \"2023-12-01T00:00:00\",\r
+
+      \  \"FirstPreviousReading\": 0,\r
+
+      \  \"SecondPreviousReading\": 0,\r
+
+      \  \r
+
+      \  \"CurrentReadingDate\": \"2024-01-01T00:00:00\",\r
+
+      \  \"FirstCurrentReading\": 150,\r
+
+      \  \"SecondCurrentReading\": 0\r
+
+      \r
+
+      //   \"ComponentValues\": [\r
+
+      //     {\r
+
+      //       \"MeterComponentCd\": \"BB\",\r
+
+      //       \"ChargeType\": \"F\",\r
+
+      //       \"ChargeValue\": 15000000\r
+
+      //     }\r
+
+      //     // {\r
+
+      //     //    \"MeterComponentCd\": \"BPJU\",\r
+
+      //     //    \"ChargeType\": \"P\",\r
+
+      //     //    \"ChargeValue\": 10\r
+
+      //     // }\r
+
+      \  //]\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,64 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 13
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/Currency"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"currencyCd\": \"EURO\",\r
+
+      \    \"operator\": \"*\",\r
+
+      \    \"rate\": \"11.00\",\r
+
+      \    \"realizeForexGainAccountCd\": \"100-010-000\",\r
+
+      \    \"realizeForexGainPrefixCd\": null,\r
+
+      \    \"realizeForexLossAccountCd\": null,\r
+
+      \    \"realizeForexLossPrefixCd\": null,\r
+
+      \    \"unrealizeForexGainAccountCd\": null,\r
+
+      \    \"unrealizeForexGainPrefixCd\": null,\r
+
+      \    \"unrealizeForexLossAccountCd\": null,\r
+
+      \    \"UnrealizeForexLossPrefixCd\": null,\r
+
+      \    \"gLForexGainAccountCd\": null,\r
+
+      \    \"gLForexLossAccountCd\": null,\r
+
+      \    \"t11\": null,\r
+
+      \    \"t2\": \"T2-001\",\r
+
+      \    \"t3\": null,\r
+
+      \    \"t4\": null,\r
+
+      \    \"t5\": null,\r
+
+      \    \"t6\": null,\r
+
+      \    \"t7\": null,\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk25PE=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

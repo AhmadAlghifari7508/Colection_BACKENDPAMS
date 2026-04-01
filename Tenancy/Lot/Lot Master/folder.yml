@@ -1,0 +1,7 @@
+info:
+  name: Lot Master
+  type: folder
+  seq: 12
+
+request:
+  auth: inherit

@@ -1,0 +1,32 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/SubPortfolioPhone"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"subPortfolioCd\": \"001\",\r
+
+      \    \"phoneNo\": \"088213622020\",\r
+
+      \    \"lineNo\": 2,\r
+
+      \    \"remarks\": \"123\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3ZEw=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,30 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/LotPhone"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"lotNo\": \"L0012\",\r
+
+      \    \"phoneNo\": \"088213622000\",\r
+
+      \    \"descs\": \"TEST123\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3ZAo=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

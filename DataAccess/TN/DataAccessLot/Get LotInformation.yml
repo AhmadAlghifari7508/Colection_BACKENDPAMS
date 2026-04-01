@@ -1,0 +1,30 @@
+info:
+  name: Get LotInformation
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_url}}/api/Lot/information?lotNo=00001&fromDate=2025-06-28&toDate=2025-06-28&status=Y"
+  params:
+    - name: lotNo
+      value: "00001"
+      type: query
+    - name: fromDate
+      value: 2025-06-28
+      type: query
+    - name: toDate
+      value: 2025-06-28
+      type: query
+    - name: status
+      value: Y
+      type: query
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJEYW51aCIsInVzZXJOYW1lIjoiZGFudWgiLCJyb2xlIjoiTSIsInN1YlBvcnRmb2xpb0NkIjoiMDAxIiwibmJmIjoxNzY4ODA4NDMxLCJleHAiOjE3Njk0MTMyMzEsImlzcyI6IkFQSSIsImF1ZCI6IlBhbXNDbGllbnQifQ.k-aLLVoVEUbmlTkUF7xSdbJ-PBzLQ-If818Oi6XApfQ
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

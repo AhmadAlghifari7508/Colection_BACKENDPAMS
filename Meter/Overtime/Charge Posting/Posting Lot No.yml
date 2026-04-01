@@ -1,0 +1,34 @@
+info:
+  name: Posting Lot No
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{base_url}}/api/OvertimeChargePosting"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"postingDate\": \"2026-03-25\",\r
+
+      \    \"method\": \"S\",  //Posting Method = (d)Detail OR (S)Summary\r
+
+      \    \"lotNos\": [\r
+
+      \        \"00001\",\r
+
+      \        \"00002\"\r
+
+      \    ]\r
+
+      }\r\n"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

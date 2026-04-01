@@ -1,0 +1,34 @@
+info:
+  name: New Request_2
+  type: http
+  seq: 8
+
+http:
+  method: DELETE
+  url: "{{base_Url}}/api/ContractAddendumCurrencyRate"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"applicationNo\": \"PSLOE/WTC/26/01/003\",\r
+
+      \    \"addendumSequenceNo\": 2,\r
+
+      \    \"currencyCd\": \"IDR\",\r
+
+      \    \"fromDate\": \"2026-02-26\",\r
+
+      \    \"toDate\": \"2026-02-27\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk24wI=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

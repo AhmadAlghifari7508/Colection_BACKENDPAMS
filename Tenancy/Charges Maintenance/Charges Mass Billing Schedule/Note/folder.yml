@@ -1,0 +1,43 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    ### Catatan untuk FE
+
+    1. **Charge Type radio button**
+        
+
+    - **R** → Rental
+        
+    - **C** → Service Contract (SC)
+        
+    - **F** → Service Fee (SF)
+        
+    - **O** → Other
+        
+    - **M** → Meter
+        
+    - **W** → Work Order (WO)
+        
+
+    **2\. Charge Basis radio button** → default value-nya saat page load tentukan dari awal, yaitu A (Area)
+
+    - Pilih `F (Fix)` → enable `billingAmt`, disable `billingRate`.
+        
+    - Pilih `A` (Area) → sebaliknya.
+        
+
+    **3\. DiscountAmt** → jangan bisa diisi manual. Auto-fill dari hasil hit `GET /discount-amount` saat user memilih `discountCd`. Jika `discountCd` dikosongkan, kosongkan juga `discountAmt`. ??
+
+    **4\. BillingDueDate** → auto-calculate saat `billingDate` atau `creditTermsCd` berubah. Tidak bisa diisi manual.
+
+    **5\. TrxDateFrom/To** → sama seperti menu sebelumnya, conditional berdasarkan TrxType. Pakai GetTrxTypeData
+
+    **6\. Auto-copy:** `fromApplicationNo` blur → copy ke `toApplicationNo`. `billingDate` blur → copy ke `trxDateFrom` dan `trxDateTo` _(hanya jika enabled)_.
+  type: text/markdown

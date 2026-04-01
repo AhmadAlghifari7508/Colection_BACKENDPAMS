@@ -1,0 +1,95 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar  
+    R = Required  
+    DT = DateTime  
+    D = Decimal  
+    NN = Not Null  
+    AN = Allow Nulls  
+    T = Text
+
+    BillingSequenceNo = D, NN
+
+    TrxType = V(8), NN
+
+    ApplicationNo = V(20), AN  
+    LotNo = V(20), AN
+
+    DebtorCd = V(10), NN
+
+    Descs = V(150), NN
+
+    BillingDate = DT, NN  
+    BillingDueDate = DT, AN
+
+    TrxDateFrom = DT, AN  
+    TrxDateTo = DT, AN
+
+    CurrencyCd = V(4), NN  
+    CreditTermsCd = V(2), NN
+
+    DiscountCd = V(5), AN  
+    DiscountAmt = D, NN
+
+    TotalArea = D, NN  
+    BillingRate = D, NN  
+    BillingAmt = D, NN
+
+    BillingType = V(1), NN  
+    BillingMethod = V(1), NN  
+    TermsPayment = V(1), NN
+
+    AddressContactID = V(20), AN  
+    AddressCd = V(5), AN
+
+    Remarks = T, NN
+
+    ...
+
+    fungsi dari endpoint GetContractStatus
+
+    if Status = A
+
+    Button Add,Edit, dan Delete = False (Disabled)
+
+    if Status = N
+
+    Button Add,Edit, dan Delete = true (Enabled)
+
+    ...
+
+    fungsi dari endpoint ValidateTrxType
+
+    Untuk mengecek apakah TrxType yang di pilih user valid atau tidak,
+
+    if TrxType nya valid maka return = " ", dan selanjutnya jalankan endpoint GetTrxTypeData untuk mengisi default value Descs dan CurrencyCd.
+
+    if TrxType nya invalid maka return = Invalid Transaction Type, dan tidak lanjut menjalankan endpoint GetTrxTypeData.
+
+    ...  
+    fungsi dari endpoint GetTrxTypeData untuk return Value TrxTypeDescs dan CurrencyCd, untuk mengisi Descs dan CurrencyCd.
+
+    ...
+
+    fungsi dari endpoint GetDiscountAmount untuk mengisi value DiscountAmt ketika DiscountCd nya <> " ".
+
+    param TrxAmt di endpoint ini = BillingAmt.
+
+    ...
+
+    endpoint GetContractDefault
+
+    data contractDefaults fungsi nya untuk mengisi default value CreditTermsCd,CreditTermsDescs, AddressCd, DebtorCd, (AddressContactID dari value ContactId), di form Add atau edit.
+
+    dan untuk mengisi param ContactID di endpoint GetLookup Address.
+
+    data chargesBillingDefaults fungsi nya untuk mengisi value Total Area.
+  type: text/markdown

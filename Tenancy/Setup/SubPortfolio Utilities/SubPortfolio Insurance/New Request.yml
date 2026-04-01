@@ -1,0 +1,36 @@
+info:
+  name: New Request
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/api/SubPortfolioInsurance"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"subPortfolioCd\": \"001\",\r
+
+      \    \"contactId\": \"CIATMDKI\",\r
+
+      \    \"insuranceCategoryCd\": \"RJ\",\r
+
+      \    \"startDate\": \"2026-03-27\",\r
+
+      \    \"endDate\": \"2026-03-28\",\r
+
+      \    \"insuranceAmt\": 10.00,\r
+
+      \    \"sumInsuredAmt\": 100.00\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

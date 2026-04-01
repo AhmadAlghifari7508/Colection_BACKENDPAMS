@@ -1,0 +1,32 @@
+info:
+  name: Get Full By Header and detail
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_url}}/api/metertype/{{MeterTypeCd}}"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Header
+
+  - ReadingType = Single Reading -> S dan Double Reading -> D
+      
+
+  Component header
+
+  - chargeType = (F)Fix dan (P)Percentage
+      
+
+  Detail List
+
+  - Status = A (Active) dan N (Non-Active)

@@ -1,0 +1,32 @@
+info:
+  name: New Request
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/api/SubPortfolioCarpark"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"subPortfolioCd\": \"001\",\r
+
+      \    \"carparkNo\": \"003\",\r
+
+      \    \"carparkType\": \"R\",\r
+
+      \    \"carparkCategory\": \"O\",\r
+
+      \    \"remarks\": \"TEST\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,36 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/CurrencyPegRate"
+  body:
+    type: json
+    data: "{        \r
+
+      \        \r
+
+      \            \"currencyCd\": \"AUD\",\r
+
+      \            \"startDate\": \"2027-05-01\",\r
+
+      \            \"endDate\": \"2027-08-30\",\r
+
+      \            \"rate\": 20.00,\r
+
+      \            \"lastUpdateStamp\": \"AAAAACk25Qw=\"\r
+
+      \    \r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

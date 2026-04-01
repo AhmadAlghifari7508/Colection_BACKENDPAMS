@@ -1,0 +1,32 @@
+info:
+  name: Insert
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{base_url}}/api/ScadaReading"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"MeterTypeCd\": \"10560VAA\",\r
+
+      \    \"MeterCd\": \"MC-L7#123D\",\r
+
+      \    \"ReadingDate\": \"2026-02-04\", //Current Reading Date \r
+
+      \    \"OriginalReading\": \"500000\", //Current Reading\r
+
+      \    \"Remarks\": \"\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

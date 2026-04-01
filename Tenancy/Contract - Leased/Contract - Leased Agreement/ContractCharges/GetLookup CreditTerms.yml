@@ -1,0 +1,27 @@
+info:
+  name: GetLookup CreditTerms
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: "{{base_Url}}/api/GetLookup/CMCreditTerms?search=&page=1&pageSize=20"
+  params:
+    - name: search
+      value: ""
+      type: query
+    - name: page
+      value: "1"
+      type: query
+    - name: pageSize
+      value: "20"
+      type: query
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

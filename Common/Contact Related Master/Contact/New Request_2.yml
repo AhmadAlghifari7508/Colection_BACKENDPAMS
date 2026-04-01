@@ -1,0 +1,29 @@
+info:
+  name: New Request_2
+  type: http
+  seq: 12
+
+http:
+  method: DELETE
+  url: "{{base_url}}/api/Contact"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: "{\r
+
+      \            \"contactID\": \"AR-001/03-2026\",\r
+
+      \            \"lastUpdateStamp\": \"AAAAACk3YhM=\"\r
+
+      \        }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

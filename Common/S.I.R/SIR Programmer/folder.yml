@@ -1,0 +1,7 @@
+info:
+  name: SIR Programmer
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit

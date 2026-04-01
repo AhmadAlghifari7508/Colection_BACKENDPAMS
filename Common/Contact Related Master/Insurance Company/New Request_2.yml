@@ -1,0 +1,26 @@
+info:
+  name: New Request_2
+  type: http
+  seq: 12
+
+http:
+  method: DELETE
+  url: "{{base_url}}/api/InsuranceCompany"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"contactID\": \"CIATMDKI\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACkwaHc=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJEYW51aCIsInVzZXJOYW1lIjoiZGFudWgiLCJyb2xlIjoiTSIsInN1YlBvcnRmb2xpb0NkIjoiMDAxIiwibmJmIjoxNzY3MTczOTU2LCJleHAiOjE3Njc3Nzg3NTYsImlzcyI6IkFQSSIsImF1ZCI6IlBhbXNDbGllbnQifQ.EI5pB7LyeUYhi6TY2jdhvq88WdOBvU0hYIPyJetVswg
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

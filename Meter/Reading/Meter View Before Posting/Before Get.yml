@@ -1,0 +1,101 @@
+info:
+  name: Before Get
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_url}}/api/meterreadingbeforeposting?page=1&pageSize=5&search="
+  params:
+    - name: fromMeterType
+      value: ""
+      type: query
+      disabled: true
+    - name: toMeterType
+      value: ""
+      type: query
+      disabled: true
+    - name: fromMeterCd
+      value: ""
+      type: query
+      disabled: true
+    - name: toMeterCd
+      value: ""
+      type: query
+      disabled: true
+    - name: page
+      value: "1"
+      type: query
+    - name: pageSize
+      value: "5"
+      type: query
+    - name: search
+      value: ""
+      type: query
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Before Get
+    request:
+      url: "{{base_url}}/api/meterreadingbeforeposting"
+      method: GET
+      params:
+        - name: fromMeterType
+          value: ""
+          type: query
+          disabled: true
+        - name: toMeterType
+          value: ""
+          type: query
+          disabled: true
+        - name: fromMeterCd
+          value: ""
+          type: query
+          disabled: true
+        - name: toMeterCd
+          value: ""
+          type: query
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Date
+          value: Mon, 02 Mar 2026 08:08:08 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "success": true,
+              "message": "Success",
+              "data": [
+                  {
+                      "meterSequenceNo": 14,
+                      "meterReadingNo": "WT-ENG/12/11/001",
+                      "subPortfolioCd": "001",
+                      "meterCd": "01-03F0005-M",
+                      "meterTypeCd": "MTWTR01",
+                      "firstCurrentReading": 100,
+                      "secondCurrentReading": 0,
+                      "firstPreviousReading": 0,
+                      "secondPreviousReading": 0,
+                      "timeEdit": "2026-02-23T10:35:44.16",
+                      "lastUpdateStamp": "AAAAACk2ZgE="
+                  }
+              ],
+              "statusCode": 200
+          }

@@ -1,0 +1,23 @@
+info:
+  name: Note LotAnalysisH
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar  
+    R = Required  
+    DT = DateTime  
+    D = Decimal  
+    NN = Not Null  
+    AN = Allow Nulls  
+    T = Text
+
+    LotAnalysisCategory = V(2), R  
+    Descs = V(60), R  
+    ShortDescs = V(30), NN  
+    Remarks = T, NN
+  type: text/markdown

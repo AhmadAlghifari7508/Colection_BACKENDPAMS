@@ -1,0 +1,30 @@
+info:
+  name: New Request
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/api/BillingScheduleRounding"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"currencyCd\": \"IDR\",\r
+
+      \    \"roundingType\": \"U\",\r
+
+      \    \"roundingFactor\": 2,\r
+
+      \    \"remarks\": \"test 4\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

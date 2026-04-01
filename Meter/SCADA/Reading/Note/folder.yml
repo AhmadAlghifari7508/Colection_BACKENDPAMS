@@ -1,0 +1,20 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    Bagian Current Reading. ada 2 nilai yaitu di OriginalReading dan Meter Reading.
+
+    OriginalReading adalah nilai asli meter reading di menu reading bukan di scada. Jika, diubah nilainya di Scada. Maka, yang keubah hanya Meter Reading, nilai di Original tidak keubah.
+
+    Frontend harus menyesuaikan payload berdasarkan operasi yang dilakukan:
+
+    Create (POST): Kirim originalReading (nilai asli).  
+    Update (PUT): Kirim meterReading (nilai yang sudah diedit) DAN wajib menyertakan lastUpdateStamp.  
+    Delete (DELETE): Wajib menyertakan meterCd, readingDate, dan lastUpdateStamp.
+  type: text/markdown

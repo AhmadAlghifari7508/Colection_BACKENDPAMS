@@ -1,0 +1,67 @@
+info:
+  name: New Request
+  type: http
+  seq: 11
+
+http:
+  method: POST
+  url: "{{base_Url}}/api/ContractAddendumOvertime"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"applicationNo\": \"PSLOE/WTC/26/01/003\",\r
+
+      \    \"addendumSequenceNo\": 2,\r
+
+      \    \"overtimeCd\": \"AC\",\r
+
+      \    \"lotNo\": \"03F0008-M\",\r
+
+      \    \"currencyCd\": \"IDR\",\r
+
+      \    \"taxCd\": \"0000\",\r
+
+      \    \"creditTermsCd\": \"00\",\r
+
+      \    \"chargeType\": \"F\",\r
+
+      \    \"chargeValue\": \"100000.00\",\r
+
+      \    \"remarks\": \"\"\r
+
+      \    \r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  V = Varchar
+
+  R = Required
+
+  D = Decimal
+
+  ApplicationNo = V(20), R
+
+  OvertimeCd = V(5), R
+
+  LotNo = V(20), R
+
+  CurrencyCd = V(4), R
+
+  TaxCd = V(4), R
+
+  CreditTermsCd = V(2), R
+
+  ChargeType = V(1), R
+
+  ChargeValue = D(21, 5), R

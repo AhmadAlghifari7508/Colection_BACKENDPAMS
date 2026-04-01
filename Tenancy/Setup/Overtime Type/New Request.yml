@@ -1,0 +1,40 @@
+info:
+  name: New Request
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_Url}}/api/Overtime"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"overtimeCd\": \"05\",\r
+
+      \  \"descs\": \"Overtime Test 5\",\r
+
+      \  \"trxType\": \"BB\",\r
+
+      \  \"currencyCd\": \"IDR\",\r
+
+      \  \"taxCd\": \"0000\",\r
+
+      \  \"creditTermsCd\": \"00\",\r
+
+      \  \"chargeType\": \"H\",\r
+
+      \  \"chargeValue\": 100.00,\r
+
+      \  \"remarks\": \"Testing 5\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,7 @@
+info:
+  name: Meter Component
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit

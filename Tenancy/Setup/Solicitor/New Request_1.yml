@@ -1,0 +1,40 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 10
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/Solicitor"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"contactId\": \"CIATMBRI\",\r
+
+      \    \"referenceNo\": \"123\",\r
+
+      \    \"startDate\": \"2026-12-01\",\r
+
+      \    \"registrationNo\": \"123\",\r
+
+      \    \"status\": \"A\",\r
+
+      \    \"reasonCd\": null,\r
+
+      \    \"reasonDescs\": \"\",\r
+
+      \    \"remarks\": \"TEST123\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3YtA=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

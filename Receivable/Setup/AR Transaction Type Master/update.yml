@@ -1,0 +1,106 @@
+info:
+  name: update
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/ARTransactionTypeMaster"
+  body:
+    type: json
+    data: "{\r
+
+      \        \"trxType\": \"TEST01\",\r
+
+      \        \"moduleCd\": \"AR\",\r
+
+      \        \"descs\": \"Test Transaction Type\",\r
+
+      \        \"shortDescs\": \"Test Trx\",\r
+
+      \        \"trxTypeGroupCd\": \"INV\",\r
+
+      \        \"trxClass\": \"I\",\r
+
+      \        \"runningCd\": \"RUN01\",\r
+
+      \        \"glAmortizationRunningCd\": \"AMORT01\",\r
+
+      \        \"journalType\": \"I\",\r
+
+      \        \"amortizeStatus\": \"A\",\r
+
+      \        \"journalCategory\": \"D\",\r
+
+      \        \"indirectRunningCd\": \"IND01\",\r
+
+      \        \"glTrxType\": \"GL01\",\r
+
+      \        \"glAmortizationTrxType\": \"GLAM01\",\r
+
+      \        \"glModuleCd\": \"GL\",\r
+
+      \        \"currencyCd\": \"USD\",\r
+
+      \        \"fixAmt\": 100.00,\r
+
+      \        \"taxCd\": \"TAX01\",\r
+
+      \        \"taxBasePercent\": 100.00,\r
+
+      \        \"allocPriority\": 1.0,\r
+
+      \        \"stampDuty\": \"Y\",\r
+
+      \        \"debtorCreditorAccountCd\": \"11100\",\r
+
+      \        \"debtorCreditorPrefixCd\": \"A\",\r
+
+      \        \"advanceAccountCd\": \"21100\",\r
+
+      \        \"advancePrefixCd\": \"B\",\r
+
+      \        \"depositAccountCd\": \"21200\",\r
+
+      \        \"depositPrefixCd\": \"C\",\r
+
+      \        \"underPaymentAccountCd\": \"41100\",\r
+
+      \        \"underPaymentPrefixCd\": \"D\",\r
+
+      \        \"overPaymentAccountCd\": \"41200\",\r
+
+      \        \"overPaymentPrefixCd\": \"E\",\r
+
+      \        \"incomeExpenseAccountCd\": \"51100\",\r
+
+      \        \"incomeExpensePrefixCd\": \"F\",\r
+
+      \        \"defferedAccountCd\": \"21300\",\r
+
+      \        \"defferedPrefixCd\": \"G\",\r
+
+      \        \"roundingAccountCd\": \"61100\",\r
+
+      \        \"roundingPrefixCd\": \"H\",\r
+
+      \        \"penaltyStatus\": \"N\",\r
+
+      \        \"t0\": \"YOUR_SUBPORTFOLIO_CD\",\r
+
+      \        \"userInput\": \"USER01\",\r
+
+      \        \"userEdit\": \"USER01\",\r
+
+      \        \"lastUpdateStamp\": null\r
+
+      \    }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

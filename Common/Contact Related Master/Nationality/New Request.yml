@@ -1,0 +1,26 @@
+info:
+  name: New Request
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/api/Nationality"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"nationalityCd\": \"005\",\r
+
+      \    \"descs\": \"Tes\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

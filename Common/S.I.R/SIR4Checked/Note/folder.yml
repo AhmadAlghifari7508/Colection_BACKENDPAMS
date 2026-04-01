@@ -1,0 +1,28 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar  
+    R = Required  
+    DT = DateTime  
+    D = Decimal  
+    NN = Not Null  
+    AN = Allow Nulls  
+    T = Text
+
+    SIRNo = V(8), NN  
+    ReasonCd = V(5), AN  
+    ReasonDescs = V(250), AN  
+    Remarks = T, AN  
+    SIRStatus = V(1), R
+
+    ExpectedDate = DT, R
+
+    AssignTo = V(20), R
+  type: text/markdown

@@ -1,0 +1,49 @@
+info:
+  name: Generate-Inquiry
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{base_url}}/api/ContractInquiry/generate-inquiry"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"fromApplicationDate\": \"2010-01-10\",\r
+
+      \    \"toApplicationDate\": \"2012-01-10\",\r
+
+      \    \"fromApplicationNo\": \"\",\r
+
+      \    \"toApplicationNo\": \"\",\r
+
+      \    \"status\": null\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  V = Vachar
+
+  R = Required
+
+  DT = DateTime
+
+  FromApplicationDate = DT, R
+
+  ToApplicationDate = DT, R
+
+  FromApplicationNo = V(20), R
+
+  ToApplicationNo = V(20), R
+
+  Status = (null = All, Confirm, Pending, Cancel, Terminate)

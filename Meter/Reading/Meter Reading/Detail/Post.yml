@@ -1,0 +1,64 @@
+info:
+  name: Post
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{base_url}}/api/meterreading/detail"
+  body:
+    type: json
+    data: "{\r
+
+      \    //AMBIL DARI HEADER\r
+
+      \    \"meterReadingNo\": \"ACQ-000009\",\r
+
+      \    \"meterTypeCd\": \"10560VAA\",\r
+
+      \    \"meterCd\": \"12345\", //LookUp\r
+
+      \r
+
+      \    //Ambil Nilai Data Acces\r
+
+      \    \"lotNo\": \"03F0001-M\", //auto dari lotNo\r
+
+      \    \"firstCurrentReading\": 450, \r
+
+      \    \"secondCurrentReading\": 0, //auto 0\r
+
+      \    \"previousReadingDate\": \"2012-09-28T00:00:00\", //auto dari currentReadingDate\r
+
+      \    \"firstPreviousReading\": 600.00, //auto dari firstCurrentReading\r
+
+      \    \"secondPreviousReading\": 0, //auto dari secondCurrentReading\r
+
+      \    //Usage = firstCurrentReading - firstPreviousReading -> sudah ditangani BE\r
+
+      \    \"remarks\": \"di postman\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Di Meter Reading bagian detail, ketika post setelah pilih meter code yang Look-Up, isi Nilai** 
+
+  1. **Lot no dari lot no meter code**
+      
+  2. **previousReadingDate dari currentReadingDate meter code**
+      
+  3. **firstPreviousReading dari firstCurrentReading meter code**
+      
+  4. **secondPreviousReading dari secondCurrentReading meter code**
+      
+
+  **selain itu, bagian Usage yang firstCurrentReading dikurang firstPreviousReading -> sudah ditangani BE. jadi, nilai firstCurrentReading harus lebih besar. kalau ga nanti ada pesan erorr, (sudah be lakukan)**

@@ -1,0 +1,29 @@
+info:
+  name: New Request_2
+  type: http
+  seq: 6
+
+http:
+  method: DELETE
+  url: "{{base_url}}/api/SIRReason"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: "{\r
+
+      \    \"reasonCd\": \"TES\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk1m8I=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJEYW51aCIsInVzZXJOYW1lIjoiZGFudWgiLCJyb2xlIjoiTSIsIm5iZiI6MTc2NjM3MTAyNSwiZXhwIjoxNzY2OTc1ODI1LCJpc3MiOiJBUEkiLCJhdWQiOiJQYW1zQ2xpZW50In0.8DgbJiWVkFU5dg_du8WZuM9nBzO76zipJWb0ekX-Auc
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

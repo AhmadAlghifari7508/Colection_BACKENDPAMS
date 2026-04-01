@@ -1,0 +1,31 @@
+info:
+  name: Save
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{base_url}}/api/Specification"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: "{\r
+
+      \t\"contactRunningCd\": \"AP2\",\r
+
+      \t\"remarks\": \"Tes 091\",\r
+
+      \t\"lastUpdateStamp\": \"AAAAACk25Gc=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

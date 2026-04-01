@@ -1,0 +1,26 @@
+info:
+  name: New Request_2
+  type: http
+  seq: 6
+
+http:
+  method: DELETE
+  url: "{{base_url}}/api/LeaseProgressH"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"ProgressCd\": \"Tes\",\r
+
+      \    \"LastUpdateStamp\": \"AAAAACk3X/w=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

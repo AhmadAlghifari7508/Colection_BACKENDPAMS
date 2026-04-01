@@ -1,0 +1,30 @@
+info:
+  name: New Request
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/api/City"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"countryCd\": \"RI\",\r
+
+      \    \"cityCd\": \"TES\",\r
+
+      \    \"descs\": \"Test123\",\r
+
+      \    \"provinceCd\": \"DKI\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,26 @@
+info:
+  name: GetLot
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{base_Url}}/api/DataAccessLot/GetLot/{{lotNo}}?chargeArea=G&isUpdate=false"
+  params:
+    - name: chargeArea
+      value: G
+      type: query
+    - name: isUpdate
+      value: "false"
+      type: query
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: fungsi Endpoint ini untuk Get value GrossArea, SemiGrossArea, dan NetArea. agar user ketika pilih LotNo, akan ter isi otomatis value nya

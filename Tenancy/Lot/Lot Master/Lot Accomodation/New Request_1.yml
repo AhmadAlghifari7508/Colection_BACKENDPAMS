@@ -1,0 +1,36 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/LotAccomodation"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"lotNo\": \"L0012\",\r
+
+      \    \"sequenceNo\": \"1\",\r
+
+      \    \"descs\": \"TEST123\",\r
+
+      \    \"qty\": 20,\r
+
+      \    \"size\": 10,\r
+
+      \    \"remarks\": \"TEST123\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3ZAI=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

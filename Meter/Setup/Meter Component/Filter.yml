@@ -1,0 +1,62 @@
+info:
+  name: Filter
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_url}}/api/MeterComponent/{{MeterComponentCd}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: ""
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Filter
+    request:
+      url: "{{base_url}}/api/MeterComponent/{{MeterComponentCd}}"
+      method: GET
+      headers:
+        - name: Content-Type
+          value: application/json
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Date
+          value: Tue, 03 Mar 2026 03:34:22 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "success": true,
+              "message": "Success",
+              "data": {
+                  "meterComponentCd": "AMP",
+                  "descs": "Ampere",
+                  "remarks": "",
+                  "userInput": "EPRO",
+                  "userEdit": "EPRO",
+                  "timeInput": "2012-11-08T15:46:04.037",
+                  "timeEdit": "2012-11-08T15:46:04.037",
+                  "lastUpdateStamp": "AAAAACkxye4="
+              },
+              "statusCode": 200
+          }

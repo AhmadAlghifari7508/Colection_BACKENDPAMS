@@ -1,0 +1,30 @@
+info:
+  name: New Request_2
+  type: http
+  seq: 7
+
+http:
+  method: DELETE
+  url: "{{base_url}}/api/ContractAddendumPhone"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"applicationNo\": \"PSLOE/WTC/26/01/003\",\r
+
+      \    \"addendumSequenceNo\": 2,\r
+
+      \    \"phoneNo\": \"021-809432847\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk24yM=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

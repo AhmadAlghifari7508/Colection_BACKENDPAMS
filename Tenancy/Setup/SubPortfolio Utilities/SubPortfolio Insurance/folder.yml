@@ -1,0 +1,7 @@
+info:
+  name: SubPortfolio Insurance
+  type: folder
+  seq: 6
+
+request:
+  auth: inherit

@@ -1,0 +1,7 @@
+info:
+  name: Currency Master Rate
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

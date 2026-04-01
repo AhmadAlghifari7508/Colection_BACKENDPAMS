@@ -1,0 +1,71 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 10
+
+http:
+  method: PUT
+  url: "{{base_Url}}/api/ContractOvertime"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"sequenceNo\": 1,\r
+
+      \    \"applicationNo\": \"PSLOE/WTC/26/01/003\",\r
+
+      \    \"overtimeCd\": \"ECL\",\r
+
+      \    \"lotNo\": \"00001\",\r
+
+      \    \"currencyCd\": \"IDR\",\r
+
+      \    \"taxCd\": \"0000\",\r
+
+      \    \"creditTermsCd\": \"19\",\r
+
+      \    \"chargeType\": \"H\",\r
+
+      \    \"chargeValue\": \"200.00\",\r
+
+      \    \"remarks\": \"\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk18MU=\"\r
+
+      \    \r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  V = Varchar
+
+  R = Required
+
+  D = Decimal
+
+  SequenceNo = D(12,0), R
+
+  ApplicationNo = V(20), R
+
+  OvertimeCd = V(5), R
+
+  LotNo = V(20), R
+
+  CurrencyCd = V(4), R
+
+  TaxCd = V(4), R
+
+  CreditTermsCd = V(2), R
+
+  ChargeType = V(1), R
+
+  ChargeValue = D(21, 5), R

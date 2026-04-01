@@ -1,0 +1,63 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar
+
+    R = Required
+
+    DT = DateTime
+
+    D = Decimal
+
+    NN = Not Null
+
+    AN = AllowNull,
+
+    RunningCd = V(5), R
+
+    SubPortfolioCd = V(3), R
+
+    RunningYear = V, AN
+
+    RunningMonth = V, AN
+
+    RunningNo = D
+
+    // Logic
+
+    IF BasedOn nya 'P'
+
+    DisabledSubportfolio()  
+    subPortfolioCd = UserProfile.SubPortfolioUser.SubPortfolioCd
+
+    IF BasedOn nya 'S'
+
+    EnabledSubportfolio()
+
+    User dapat memilih SubPortfolioCd melalui lookup.
+
+    IF ResetOn = 'M'
+
+    RunningMonth .Enabled = True
+
+    RunningYear.Enabled = True
+
+    IF ResetOn = 'Y'
+
+    RunningMonth .Enabled = False
+
+    RunningYear.Enabled = True
+
+    IF ResetOn = 'N'
+
+    RunningMonth .Enabled = False
+
+    RunningYear.Enabled = False
+  type: text/markdown

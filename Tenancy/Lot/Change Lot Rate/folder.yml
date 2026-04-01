@@ -1,0 +1,20 @@
+info:
+  name: Change Lot Rate
+  type: folder
+  seq: 5
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    # Feature Change Lot Rate
+
+    Fitur **Change Lot Rate** mengubah **timeline tarif** per `Lot` (periode `FromDate - ToDate`). Sistem legacy **menyimpan histori** sebagai rentang tanggal di tabel `TN_LotRate`. Stored procedure legacy (`STN_ChangeLotRate_PerLot` & `STN_ChangeLotRate_U`) menjalankan “timeline surgery”; ketika menambahkan rentang baru yang overlap dengan rentang lama, SP **menyesuaikan (split / shift / replace / delete)** baris lama sehingga **tidak ada overlap** tersisa.
+
+    Poin penting:
+
+    - SP mengolah per-lot satu per satu; pesan final dari SP (`"Successfully Change Lot Rate For N Lot"`) berarti SP memproses N lot (cursor iterations), **bukan** jumlah row yang di-insert.
+        
+    - Terdapat sedikit perbaikan PK yang memungkinkan race condition dengan SQL `SEQUENCE` (DB-side). Front-end tidak perlu mengurusi itu, tapi harus menghormati field length & validation.
+  type: text/markdown

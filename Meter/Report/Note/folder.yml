@@ -1,0 +1,28 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    Menu yang ada Coloum Sort By, sudah ditangani BE untuk nilai default. jika FE tidak mengirimkan parameter sortBy (null):
+
+    **1.Monthly Overtime Summary Report,** selain default "**C.ContactId**" antara lain:
+
+    - "**ContactName**" (Mengurutkan berdasarkan nama karyawan)
+        
+
+    **2.Meter Category Master List,** selain default "**B.MeterTypeCd**", yang biasanya bisa diisi:
+
+    - **B.Descs** (desc dari Mtere Type)
+        
+    - "**MeterClassCd**" (Mengurutkan berdasarkan Kelas Meter)
+        
+
+    **3.Meter Category Monthly Consumption Report,** selain default "**A.MeterCategoryCd**"), string yang bisa di- pass biasanya:
+
+    - dsb
+  type: text/markdown

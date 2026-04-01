@@ -1,0 +1,7 @@
+info:
+  name: Portfolio/SubPortfolio
+  type: folder
+  seq: 3
+
+request:
+  auth: inherit

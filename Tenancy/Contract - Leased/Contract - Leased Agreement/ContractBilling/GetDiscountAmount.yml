@@ -1,0 +1,24 @@
+info:
+  name: GetDiscountAmount
+  type: http
+  seq: 14
+
+http:
+  method: GET
+  url: "{{base_Url}}/api/ContractBilling/discount?trxAmt={{BillingAmt}}&discountCd={{DiscountCd}}"
+  params:
+    - name: trxAmt
+      value: "{{BillingAmt}}"
+      type: query
+    - name: discountCd
+      value: "{{DiscountCd}}"
+      type: query
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

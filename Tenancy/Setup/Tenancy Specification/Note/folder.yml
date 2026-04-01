@@ -1,0 +1,39 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar  
+    R = Required  
+    DT = DateTime  
+    D = Decimal  
+    NN = Not Null  
+    AN = Allow Nulls  
+    T = Text
+
+    TenantRunningCd = V(5), AN  
+    OwnerRunningCd = V(5), AN  
+    ExhibitorRunningCd = V(5), AN
+
+    LOITenantRunningCd = V(5), AN  
+    LOIOwnerRunningCd = V(5), AN  
+    LOIExhibitorRunningCd = V(5), AN
+
+    LATenantRunningCd = V(5), AN  
+    LAOwnerRunningCd = V(5), AN  
+    LAExhibitorRunningCd = V(5), AN
+
+    BookingCloseReasonCd = V(5), R  
+    BillingCancelReasonCd = V(5), R
+
+    BillingMonthTolerance = D, R
+
+    SectorFloorPlan = V(1), R
+
+    Remarks = T, NN
+  type: text/markdown

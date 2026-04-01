@@ -1,0 +1,28 @@
+info:
+  name: New Request
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/api/LeaseProgressH"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"ProgressCd\": \"Tes\",\r
+
+      \    \"Descs\": \"Test123\",\r
+
+      \    \"Remarks\": \"\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

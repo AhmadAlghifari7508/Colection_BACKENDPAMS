@@ -1,0 +1,23 @@
+info:
+  name: LotHeader
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{base_Url}}/api/ContractLot/lotheader/{{LotNo}}?chargeArea=S"
+  params:
+    - name: chargeArea
+      value: S
+      type: query
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: Fungsi EndPoint ini untuk mengisi default value GrossArea,SemiGrossArea dan NetArea, ketika user memilih LotNo dari Lookup Lot.

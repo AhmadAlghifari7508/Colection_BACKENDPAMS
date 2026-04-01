@@ -1,0 +1,26 @@
+info:
+  name: New Request_2
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{base_url}}/api/LotCategory"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"lotCategorySequenceNo\": \"32\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3Y/Y=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

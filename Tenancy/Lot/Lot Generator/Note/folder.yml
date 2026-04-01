@@ -1,0 +1,36 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    Fungsi dari fitur ini untuk membuat data Lot baru, yang dimana isi data Lot nya itu mengikuti isi data Lot dari Base Lot yang di pilih.
+
+    ...
+
+    V = Vachar  
+    R = Required  
+    DT = DateTime  
+    D = Decimal  
+    NN = Not Null  
+    AN = Allow Nulls  
+    T = Text
+
+    BaseLotNo = V(20), R
+
+    FormatLot = V(100), R
+
+    OutputLength = D, NN
+
+    NumberOfDigit = D, R
+
+    StartLotNo = D, R
+
+    TotalLot= D, R
+
+    Skip = D, R
+  type: text/markdown

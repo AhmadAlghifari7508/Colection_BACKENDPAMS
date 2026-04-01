@@ -1,0 +1,30 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/SIRProgrammer"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"programmerID\": \"003\",\r
+
+      \    \"name\": \"Ahmad\",\r
+
+      \    \"remarks\": \"Test123\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3YB4=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

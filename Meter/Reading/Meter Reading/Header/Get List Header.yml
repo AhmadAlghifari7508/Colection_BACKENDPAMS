@@ -1,0 +1,29 @@
+info:
+  name: Get List Header
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{base_url}}/api/meterreading?page=1&pageSize=5&search="
+  params:
+    - name: page
+      value: "1"
+      type: query
+    - name: pageSize
+      value: "5"
+      type: query
+    - name: search
+      value: ""
+      type: query
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: Menu ini get Meter Reading, yang statusnya N (New) aja

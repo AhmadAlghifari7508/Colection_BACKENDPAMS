@@ -1,0 +1,24 @@
+info:
+  name: Port In
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{base_url}}/api/ScadaPortIn"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"ReadingDate\": \"2026-02-09T00:00:00\"\r
+
+      }\r\n"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

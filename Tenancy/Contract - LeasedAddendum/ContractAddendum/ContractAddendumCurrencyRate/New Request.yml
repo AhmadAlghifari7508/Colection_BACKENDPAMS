@@ -1,0 +1,36 @@
+info:
+  name: New Request
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{base_Url}}/api/ContractAddendumCurrencyRate"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"applicationNo\": \"PSMR/WTC/26/03/003\",\r
+
+      \    \"addendumSequenceNo\": 2,\r
+
+      \    \"currencyCd\": \"IDR\",\r
+
+      \    \"fromDate\": \"2026-02-26\",\r
+
+      \    \"toDate\": \"2026-02-28\",\r
+
+      \    \"currencyRate\": \"10.000000000\",\r
+
+      \    \"remarks\": \"Test123\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

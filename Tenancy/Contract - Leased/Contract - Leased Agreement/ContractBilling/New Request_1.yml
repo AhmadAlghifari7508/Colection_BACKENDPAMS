@@ -1,0 +1,91 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 16
+
+http:
+  method: PUT
+  url: "{{base_Url}}/api/ContractBilling"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"billingSequenceNo\": \"7120\",\r
+
+      \   \"applicationNo\": \"PSMR/WTC/26/03/006\",\r
+
+      \  \"trxType\": \"BB\",\r
+
+      \  \"descs\": \"BEGINNING BALANCE\",\r
+
+      \  \"billingDate\": \"2026-03-30\",\r
+
+      \  \"billingDueDate\": \"2026-03-30\",\r
+
+      \  \"lotNo\": \"03F0003-M\",\r
+
+      \  \"trxDateFrom\": \"2026-03-30\",\r
+
+      \  \"trxDateTo\": \"2026-03-30\",\r
+
+      \  \"currencyCd\": \"IDR\",\r
+
+      \  \"creditTermsCd\": \"00\",\r
+
+      \  \"totalArea\": 150.00,\r
+
+      \  \"billingRate\": 2.00,\r
+
+      \  \"billingAmt\": 300.00,\r
+
+      \  \"billingType\": \"R\",\r
+
+      \  \"billingMethod\": \"F\",\r
+
+      \  \"termsPayment\": \"R\",\r
+
+      \  \"discountCd\": \"D1\",\r
+
+      \  \"discountAmt\": 30.00,\r
+
+      \  \"addressCd\": \"01\",\r
+
+      \  \"AddressContactID\": \"CIATMBNI\",\r
+
+      \  \"debtorCd\": \"ATMBNI\",\r
+
+      \  \"remarks\": \"\",\r
+
+      \  \"lastUpdateStamp\": \"AAAAACk3Y8w=\"  \r
+
+      }\r\n"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  trxType = VARCHAR(8)
+
+  descs = VARCHAR(150)
+
+  currencyCd = VARCHAR(4)
+
+  creditTerms = VARCHAR(2)
+
+  lotNo = VARCHAR(20)
+
+  discountCd = VARCHAR(5)
+
+  addressCd = VARCHAR(5)
+
+  bllingType = R = Rental, C = SC, F = SF, O = Other, M = Meter, W = Work Order
+
+  billingMethod = F = FullMonth, C = Cut off Date
+
+  termsPayment = R=In Advance, C=In Arrear

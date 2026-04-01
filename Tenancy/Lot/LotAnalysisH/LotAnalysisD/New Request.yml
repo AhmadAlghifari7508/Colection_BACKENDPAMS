@@ -1,0 +1,32 @@
+info:
+  name: New Request
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/api/LotAnalysisD"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"lotAnalysisCategory\": \"L2\",\r
+
+      \    \"lotAnalysisCd\": \"L2-003\",\r
+
+      \    \"descs\": \"Sold\",\r
+
+      \    \"shortDescs\": \"Sold\",\r
+
+      \    \"remarks\": \"\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

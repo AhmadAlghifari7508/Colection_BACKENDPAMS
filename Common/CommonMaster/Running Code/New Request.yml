@@ -1,0 +1,43 @@
+info:
+  name: New Request
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{base_url}}/api/RunningCode"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: "{\r
+
+      \  \"runningCd\": \"\",\r
+
+      \  \"descs\": \"Exhibitor LOI\",\r
+
+      \  \"basedOn\": \"S\",\r
+
+      \  \"resetOn\": \"M\",\r
+
+      \  \"numberDigit\": 3,\r
+
+      \  \"formatType\": \"PSLOE/WTC/$Y/$M/$N\",\r
+
+      \  \"yearFormat\": \"2\",\r
+
+      \  \"moduleCd\": \"TN\",\r
+
+      \  \"remarks\": \"Test\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

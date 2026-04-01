@@ -1,0 +1,7 @@
+info:
+  name: LA Maintenance ( Exhibitor )
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

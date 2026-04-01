@@ -1,0 +1,28 @@
+info:
+  name: Meter
+  type: folder
+  seq: 7
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    setiap Edit, Bagian PK nya di Disable
+
+    **Endpoint, ga di pakai di Menu Utama = Meter All Detailnya (tanpa header)**
+
+    - **Class (ini buat LookUp formula)**
+        
+    - **Type Detail, Split Meter, Reading**
+        
+
+    Meter Reading COnfirmation.  
+    {{base_url}}/api/meterreadingconfirmation/charges?meterReadingNo=EL-ENG/13/04/001  
+    –
+
+    OVERTIME DETAIL TANPA HEADER  
+    {{base_url}}/api/overtimeentry/{{OvertimeSequenceNo}}/details
+
+    MASALAH DI OVERTIME, dan FORM-1 pas generate di Electricity dan Gas.
+  type: text/markdown

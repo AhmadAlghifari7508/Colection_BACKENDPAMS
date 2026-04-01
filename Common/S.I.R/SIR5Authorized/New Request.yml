@@ -1,0 +1,32 @@
+info:
+  name: New Request
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/SIR5Authorized"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"sirNo\": \"00016\",\r
+
+      \    \"sirStatus\": \"D\",\r
+
+      \     \"reasonCd\": null,\r
+
+      \    \"reasonDescs\": \"\",\r
+
+      \    \"remarks\": \"TEST SIR5\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJEYW51aCIsInVzZXJOYW1lIjoiZGFudWgiLCJyb2xlIjoiTSIsInN1YlBvcnRmb2xpb0NkIjoiMDAxIiwibmJmIjoxNzY3OTQ4NzIwLCJleHAiOjE3Njg1NTM1MjAsImlzcyI6IkFQSSIsImF1ZCI6IlBhbXNDbGllbnQifQ.IM0HaUxD9c_kuMigtEVXTyigrUtQ-mct7QWOqbUanRQ
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

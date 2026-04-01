@@ -1,0 +1,53 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_Url}}/api/ContractDocument"
+  headers:
+    - name: Content-Type
+      value: multipart/form-data
+  body:
+    type: multipart-form
+    data:
+      - name: sequenceNo
+        type: text
+        value: "1"
+      - name: applicationNo
+        type: text
+        value: PSLOE/WTC/26/01/003
+      - name: descs
+        type: text
+        value: Test
+      - name: pictureFile
+        type: file
+        value:
+          - /C:/Users/HYPE AMD/Downloads/images.jpg
+      - name: remarks
+        type: text
+        value: ""
+      - name: lastUpdateStamp
+        type: text
+        value: AAAAACk18No=
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  V = VARCHAR
+
+  R = Required
+
+  Descs = V(150), R
+
+  PictureFile = R
+
+  sequenceNo = R

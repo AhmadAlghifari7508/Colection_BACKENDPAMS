@@ -1,0 +1,36 @@
+info:
+  name: New Request
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{base_Url}}/api/GenerateProfitSharing"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"fromApplicationNo\": \"PSLOE/WTC/26/01/003\",\r
+
+      \    \"toApplicationNo\": \"PSLOE/WTC/26/01/003\",\r
+
+      \    \"fromTrxDate\": \"2026-02-24\",\r
+
+      \    \"toTrxDate\": \"2026-02-26\",\r
+
+      \    \"billingDate\": \"2026-02-24\",\r
+
+      \    \"remarks\": \"\"\r
+
+      \r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,38 @@
+info:
+  name: PUT
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/overtimeentry/detail"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"overtimeSequenceNo\": 1,\r
+
+      \    \"overtimeDetailSequenceNo\": 1,\r
+
+      \    \"overtimeCd\": \"AC\",\r
+
+      \    \"startDate\": \"2026-01-29T14:00:00\",\r
+
+      \    \"endDate\": \"2026-01-29T20:00:00\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk25DQ=\"\r
+
+      }\r
+
+      \r
+
+      //(Tidak perlu mengalkulasi totalHours atau chargeValue di FE. Cukup lemparkan tanggal Start & End terbaru, Backend & SP akan otomatis melakukan kalkulasi ulang)\r\n"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

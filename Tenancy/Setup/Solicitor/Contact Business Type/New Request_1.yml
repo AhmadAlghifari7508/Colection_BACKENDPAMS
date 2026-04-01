@@ -1,0 +1,37 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/ContactBusinessType"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: "{\r
+
+      \    \"contactID\": \"AR-001/01-2026\",\r
+
+      \    \"businessTypeCd\": \"IT\",\r
+
+      \    \"coreBusiness\": \"Y\",\r
+
+      \    \"businessName\": \"Wisesa123\",\r
+
+      \    \"remarks\": \"Test123\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3Yog=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

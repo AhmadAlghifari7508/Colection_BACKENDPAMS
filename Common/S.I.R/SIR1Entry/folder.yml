@@ -1,0 +1,7 @@
+info:
+  name: SIR1Entry
+  type: folder
+  seq: 3
+
+request:
+  auth: inherit

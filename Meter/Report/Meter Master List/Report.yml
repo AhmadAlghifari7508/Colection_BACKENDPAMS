@@ -1,0 +1,59 @@
+info:
+  name: Report
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_url}}/api/Reports/MeterCategoryMasterList?fromMeterCategoryCd=&toMeterCategoryCd=&fromMeterTypeCd=&toMeterTypeCd=&fromMeterCd=&toMeterCd=&fromLotNo=&toLotNo=&fromMeterClassCd=&toMeterClassCd=&fromMeterComponentCd&toMeterComponentCd&sortBy=A.MeterCategoryCd&format=pdf"
+  params:
+    - name: fromMeterCategoryCd
+      value: ""
+      type: query
+    - name: toMeterCategoryCd
+      value: ""
+      type: query
+    - name: fromMeterTypeCd
+      value: ""
+      type: query
+    - name: toMeterTypeCd
+      value: ""
+      type: query
+    - name: fromMeterCd
+      value: ""
+      type: query
+    - name: toMeterCd
+      value: ""
+      type: query
+    - name: fromLotNo
+      value: ""
+      type: query
+    - name: toLotNo
+      value: ""
+      type: query
+    - name: fromMeterClassCd
+      value: ""
+      type: query
+    - name: toMeterClassCd
+      value: ""
+      type: query
+    - name: fromMeterComponentCd
+      value: ""
+      type: query
+    - name: toMeterComponentCd
+      value: ""
+      type: query
+    - name: sortBy
+      value: A.MeterCategoryCd
+      type: query
+      description: 'Menentukan urutan. Default (jika tidak diisi): "B.MeterTypeCd" (sesuai instruksi dari RDLC aslinya).'
+    - name: format
+      value: pdf
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

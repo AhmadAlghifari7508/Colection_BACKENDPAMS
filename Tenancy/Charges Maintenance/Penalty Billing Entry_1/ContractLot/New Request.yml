@@ -1,0 +1,52 @@
+info:
+  name: New Request
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{base_Url}}/api/ContractLot"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"applicationNo\": \"PSLOE/WTC/26/01/003\",\r
+
+      \  \"lotNo\": \"03F0008-M\",\r
+
+      \  \"grossArea\": 75.00000,\r
+
+      \  \"semiGrossArea\": 75.00000,\r
+
+      \  \"netArea\": 75.00000,\r
+
+      \  \"rentalCurrencyCd\": \"IDR\",\r
+
+      \  \"rentalRate\": 0,\r
+
+      \  \"rentalAmt\": 0,\r
+
+      \  \"serviceCurrencyCd\": \"IDR\",\r
+
+      \  \"serviceRate\": 0,\r
+
+      \  \"serviceAmt\": 0,\r
+
+      \  \"sinkingCurrencyCd\": \"IDR\",\r
+
+      \  \"sinkingRate\": 0,\r
+
+      \  \"sinkingAmt\": 0,\r
+
+      \  \"remarks\": \"\"\r
+
+      }\r\n"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

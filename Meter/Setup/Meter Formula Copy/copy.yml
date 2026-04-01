@@ -1,0 +1,26 @@
+info:
+  name: copy
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{base_url}}/api/MeterFormulaCopy"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"fromMeterFormulaCd\": \"FLS10KVA\",\r
+
+      \    \"toMeterFormulaCd\": \"MF002\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

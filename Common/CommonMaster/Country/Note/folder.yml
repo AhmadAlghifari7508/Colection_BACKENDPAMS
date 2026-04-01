@@ -1,0 +1,28 @@
+info:
+  name: Note
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar
+
+    R = Required
+
+    DT = DateTime
+
+    D = Decimal
+
+    NN = Not Null
+
+    AN = Allow Nulls
+
+    T = Text
+
+    CountryCdc= V(5), R
+
+    Descs = V(60), R
+  type: text/markdown

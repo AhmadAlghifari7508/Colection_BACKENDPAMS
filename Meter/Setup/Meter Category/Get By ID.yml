@@ -1,0 +1,56 @@
+info:
+  name: Get By ID
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_url}}/api/MeterCategory/{{MeterCategoryCd}}"
+  body:
+    type: text
+    data: ""
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Get By ID
+    request:
+      url: "{{base_url}}/api/MeterCategory/{{MeterCategoryCd}}"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Date
+          value: Tue, 03 Mar 2026 03:33:39 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "success": true,
+              "message": "Success",
+              "data": {
+                  "meterCategoryCd": "ELECT",
+                  "descs": "ELECTRICITY",
+                  "remarks": " ",
+                  "userInput": "admin",
+                  "userEdit": "danuh",
+                  "timeInput": "2011-07-01T16:39:15.31",
+                  "timeEdit": "2026-01-12T02:35:18.43",
+                  "lastUpdateStamp": "AAAAACk16kc="
+              },
+              "statusCode": 200
+          }

@@ -1,0 +1,38 @@
+info:
+  name: Proforma Invoice No/Direct Invoice
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{base_url}}/api/GetLookup/ARDebitNoListing?Source=I, G"
+  params:
+    - name: Source
+      value: I, G
+      type: query
+      description: |-
+        WAJIB 
+
+
+        (BATCH_MASTER_ENTRY_TYPE_INVOICE DAN BATCH_MASTER_ENTRY_TYPE_INVOICE_GENERATED)
+    - name: page
+      value: "1"
+      type: query
+      disabled: true
+    - name: pageSize
+      value: "5"
+      type: query
+      disabled: true
+    - name: search
+      value: ""
+      type: query
+      disabled: true
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

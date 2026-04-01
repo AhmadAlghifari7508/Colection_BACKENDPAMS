@@ -1,0 +1,22 @@
+info:
+  name: GetAddendumStatus
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: "{{base_Url}}/api/DataAccessContractAddendum/GetAddendumStatus/{{sequenceNo}}/{{*applicationNo}}"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Endpoint ini fungsi nya untuk mengecek apakah Status nya "A" atau bukan. kalo A maka menjadi False, dan jika bukan "A" maka menjadi True.  
+    
+  Jika status nya A maka tidak dapat menambah, mengedit dan menghapus. jadikan disabled Tab Navigation nya

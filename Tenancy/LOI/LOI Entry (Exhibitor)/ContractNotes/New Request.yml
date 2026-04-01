@@ -1,0 +1,45 @@
+info:
+  name: New Request
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_Url}}/api/ContractNotes"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"applicationNo\": \"PSLOE/WTC/26/01/003\",\r
+
+      \    \"notesDate\": \"2026-02-04\",\r
+
+      \    \"subject\": \"Test Note\",\r
+
+      \    \"remarks\": \"123\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  V = VARCHAR
+
+  R = Required
+
+  NN = Not Null
+
+  DT = DateTime
+
+  NotesDate = DT, R
+
+  Subject = V(150), R
+
+  Remarks = NN

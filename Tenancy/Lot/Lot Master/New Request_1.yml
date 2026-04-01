@@ -1,0 +1,163 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 25
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/Lot"
+  headers:
+    - name: Content-Type
+      value: multipart/form-data
+  body:
+    type: multipart-form
+    data:
+      - name: LotNo
+        type: text
+        value: L0015
+      - name: LotType
+        type: text
+        value: MALL2
+      - name: blockCd
+        type: text
+        value: Mall
+      - name: floorCd
+        type: text
+        value: MEZZ
+      - name: descs
+        type: text
+        value: Test123
+      - name: address1
+        type: text
+        value: Jln Ampasit
+      - name: address2
+        type: text
+        value: ""
+        disabled: true
+      - name: address3
+        type: text
+        value: ""
+        disabled: true
+      - name: address4
+        type: text
+        value: ""
+        disabled: true
+      - name: cityCd
+        type: text
+        value: RIJKT
+        disabled: true
+      - name: zipCode
+        type: text
+        value: ""
+        disabled: true
+      - name: lotThemeCd
+        type: text
+        value: ""
+        disabled: true
+      - name: lotClassSequenceNo
+        type: text
+        value: "0"
+        disabled: true
+      - name: lotCategorySequenceNo
+        type: text
+        value: "0"
+        disabled: true
+      - name: lotClassCd
+        type: text
+        value: ""
+        disabled: true
+      - name: lotCategoryCd
+        type: text
+        value: ""
+        disabled: true
+      - name: ownerId
+        type: text
+        value: ""
+        disabled: true
+      - name: directionCd
+        type: text
+        value: ""
+        disabled: true
+      - name: sectorCd
+        type: text
+        value: ""
+        disabled: true
+      - name: viewCd
+        type: text
+        value: ""
+        disabled: true
+      - name: areaCd
+        type: text
+        value: ""
+        disabled: true
+      - name: measurementCd
+        type: text
+        value: ""
+        disabled: true
+      - name: grossArea
+        type: text
+        value: "100.00"
+      - name: semiGrossArea
+        type: text
+        value: "100.00"
+      - name: netArea
+        type: text
+        value: "100.00"
+      - name: chargeArea
+        type: text
+        value: N
+      - name: furnished
+        type: text
+        value: U
+      - name: totalRoom
+        type: text
+        value: "0"
+        disabled: true
+      - name: yearDevelopment
+        type: text
+        value: "0"
+        disabled: true
+      - name: insuranceNo
+        type: text
+        value: ""
+        disabled: true
+      - name: parkingLot
+        type: text
+        value: "0"
+        disabled: true
+      - name: electricity
+        type: text
+        value: "0"
+        disabled: true
+      - name: l0
+        type: text
+        value: ""
+        disabled: true
+      - name: l1
+        type: text
+        value: ""
+        disabled: true
+      - name: l2
+        type: text
+        value: ""
+        disabled: true
+      - name: l3
+        type: text
+        value: ""
+        disabled: true
+      - name: pictureFile
+        type: file
+        value:
+          - /C:/Users/HYPE AMD/Downloads/images.jpg
+      - name: lastUpdateStamp
+        type: text
+        value: AAAAACk3YsU=
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

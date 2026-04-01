@@ -1,0 +1,33 @@
+info:
+  name: New Request
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/api/Greeting"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: "{\r
+
+      \    \"greetingCd\": \"TESS\",\r
+
+      \    \"descs\": \"Test123\",\r
+
+      \    \"basedOn\": \"B\",\r
+
+      \    \"greetingDate\": \"2025-12-23\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

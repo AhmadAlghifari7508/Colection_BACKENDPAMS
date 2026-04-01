@@ -1,0 +1,28 @@
+info:
+  name: New Request_2
+  type: http
+  seq: 7
+
+http:
+  method: DELETE
+  url: "{{base_url}}/api/LotPhone"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"lotNo\": \"L0012\",\r
+
+      \    \"phoneNo\": \"088213622000\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3ZAs=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,21 @@
+info:
+  name: Search
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{base_url}}/api/TaxSubPortfolioD/001/2102?search=WHT  EXCLUSIVE"
+  params:
+    - name: search
+      value: WHT  EXCLUSIVE
+      type: query
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJEYW51aCIsInVzZXJOYW1lIjoiZGFudWgiLCJyb2xlIjoiTSIsInN1YlBvcnRmb2xpb0NkIjoiMDAxIiwibmJmIjoxNzY3NzczMjQyLCJleHAiOjE3NjgzNzgwNDIsImlzcyI6IkFQSSIsImF1ZCI6IlBhbXNDbGllbnQifQ.Sgr4kEWtGxN5nTHWa6KZPJBQNEWJ4vPyJWTzJuOrgyM
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

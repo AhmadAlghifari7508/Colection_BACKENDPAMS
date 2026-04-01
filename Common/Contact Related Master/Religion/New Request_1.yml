@@ -1,0 +1,28 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/Religion"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"religionCd\": \"003\",\r
+
+      \    \"descs\": \"Test1243\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3YBM=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

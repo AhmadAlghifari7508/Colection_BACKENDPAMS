@@ -1,0 +1,40 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 10
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/Marketing"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"contactID\": \"CIATMBNI\",\r
+
+      \    \"referenceNo\": \"123\",\r
+
+      \    \"marketingAgent\": \"CIATMDANAMON\",\r
+
+      \    \"startDate\": null,\r
+
+      \    \"status\": \"A\",\r
+
+      \    \"reasonCd\": null,\r
+
+      \    \"reasonDescs\": \"\",\r
+
+      \    \"remarks\": \"\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3Ys0=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

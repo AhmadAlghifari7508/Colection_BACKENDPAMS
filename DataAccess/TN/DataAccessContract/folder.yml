@@ -1,0 +1,7 @@
+info:
+  name: DataAccessContract
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

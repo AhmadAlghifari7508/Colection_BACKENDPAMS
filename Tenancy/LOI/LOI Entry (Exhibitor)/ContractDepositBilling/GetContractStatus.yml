@@ -1,0 +1,24 @@
+info:
+  name: GetContractStatus
+  type: http
+  seq: 11
+
+http:
+  method: GET
+  url: "{{base_Url}}/api/DataAccessContract/GetContractStatus/{{*applicationNo}}"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Untuk mengambil value status dari data ApplicationNo yang di pilih di data grid.
+
+  jika status nya = 'A', maka tidak bisa melakukan Add, Edit, dan Delete.
+
+  jika status nya selain 'A' maka bisa melakukan Add, Edit, dan Delete.

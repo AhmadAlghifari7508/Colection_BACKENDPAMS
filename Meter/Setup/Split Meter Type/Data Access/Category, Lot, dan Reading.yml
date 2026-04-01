@@ -1,0 +1,57 @@
+info:
+  name: Category, Lot, dan Reading
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{base_url}}/api/MUDataAccess/split-meter?meterTypeCd={{MeterTypeCd}}&meterCd={{MeterCd}}"
+  params:
+    - name: meterTypeCd
+      value: "{{MeterTypeCd}}"
+      type: query
+    - name: meterCd
+      value: "{{MeterCd}}"
+      type: query
+  body:
+    type: text
+    data: "{\r
+
+      \  \"MeterSplitSequenceNo\": 5,\r
+
+      \  \"MeterTypeCd\": \"01\",\r
+
+      \  \"MeterCd\": \"03F0012-M\",\r
+
+      \  \"Descs\": \"Non-active update\",\r
+
+      \    //   \"Status\": \"N\",\r
+
+      \    //   \"ReasonCd\": null,        // HARUS NULL untuk Status Active\r
+
+      \    //   \"ReasonDescs\": \"\",       // Bisa string kosong\r
+
+      \r
+
+      \  \"Status\": \"N\", //A: WAJIB [ReasonCd], [ReasonDescs] = null\r
+
+      \  \"ReasonCd\": \"RS09\",  \r
+
+      \  \"ReasonDescs\": \"CACAT/ RUSAK\", \r
+
+      \  \r
+
+      \  \"Remarks\": \"Updated remarks\",\r
+
+      \  \"LastUpdateStamp\": \"AAAAACk16uE=\"\r
+
+      }\r\n"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

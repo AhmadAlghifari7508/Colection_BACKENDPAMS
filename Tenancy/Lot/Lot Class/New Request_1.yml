@@ -1,0 +1,32 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/LotClass"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"lotClassSequenceNo\": \"32\",\r
+
+      \    \"lotThemeCd\": \"LTM05\",\r
+
+      \    \"lotClassCd\": \"LTM17\",\r
+
+      \    \"descs\": \"TEST1\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3Y/M=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

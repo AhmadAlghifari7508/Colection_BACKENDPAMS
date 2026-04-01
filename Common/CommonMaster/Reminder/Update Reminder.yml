@@ -1,0 +1,35 @@
+info:
+  name: Update Reminder
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/Reminder"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: "{\r
+
+      \t\"sequenceNo\": 19,\r
+
+      \t\"reminderDate\": \"2026-03-01T15:10\",\r
+
+      \t\"descs\": \"Test Reminder123\",\r
+
+      \t\"remarks\": \"\",\r
+
+      \t\"lastUpdateStamp\": \"AAAAACk25LM=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

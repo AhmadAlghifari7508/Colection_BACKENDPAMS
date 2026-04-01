@@ -1,0 +1,28 @@
+info:
+  name: Add
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{base_url}}/api/MeterCategory"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"meterCategoryCd\": \"MC0006\",\r
+
+      \  \"descs\": \"Meter Air\",\r
+
+      \  \"remarks\": \"\"\r
+
+      }\r\n"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

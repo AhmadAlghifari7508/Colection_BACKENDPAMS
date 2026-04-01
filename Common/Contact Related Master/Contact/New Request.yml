@@ -1,0 +1,44 @@
+info:
+  name: New Request
+  type: http
+  seq: 10
+
+http:
+  method: POST
+  url: "{{base_url}}/api/Contact"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"contactClassCd\": \"TN\",\r
+
+      \  \"parentID\": null,\r
+
+      \  \"category\": \"P\",\r
+
+      \  \"government\": \"N\",\r
+
+      \  \"name\": \"PT Wisecon Technology Indonesia12345\",\r
+
+      \  \"website\": \"www.wisecon.co.id\",\r
+
+      \  \"taxNo\": \"123\",\r
+
+      \  \"taxReferenceNo\": \"Ref\",\r
+
+      \  \"taxRegistrationDate\": \"2025-01-15\",\r
+
+      \  \"taxCollectable\": \"Y\",\r
+
+      \  \"remarks\": \"\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

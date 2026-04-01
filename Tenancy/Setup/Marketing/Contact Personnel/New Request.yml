@@ -1,0 +1,123 @@
+info:
+  name: New Request
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: "{{base_url}}/api/ContactPersonnel"
+  body:
+    type: multipart-form
+    data:
+      - name: contactID
+        type: text
+        value: AR-001/01-2026
+      - name: contactPersonnelID
+        type: text
+        value: "123"
+      - name: contacttype
+        type: text
+        value: ""
+        disabled: true
+      - name: salutationCd
+        type: text
+        value: "02"
+      - name: fullName
+        type: text
+        value: Test
+      - name: familyName
+        type: text
+        value: ""
+        disabled: true
+      - name: address1
+        type: text
+        value: Jl. HR Rasuna Said
+      - name: address2
+        type: text
+        value: ""
+        disabled: true
+      - name: address3
+        type: text
+        value: ""
+        disabled: true
+      - name: address4
+        type: text
+        value: ""
+        disabled: true
+      - name: cityCd
+        type: text
+        value: ""
+      - name: zipCode
+        type: text
+        value: ""
+        disabled: true
+      - name: phoneNo
+        type: text
+        value: ""
+        disabled: true
+      - name: faxNo
+        type: text
+        value: ""
+        disabled: true
+      - name: handPhone
+        type: text
+        value: ""
+        disabled: true
+      - name: email
+        type: text
+        value: ""
+        disabled: true
+      - name: jobTitle
+        type: text
+        value: ""
+        disabled: true
+      - name: birthDate
+        type: text
+        value: ""
+      - name: nationalityCd
+        type: text
+        value: ""
+      - name: religionCd
+        type: text
+        value: ""
+      - name: gender
+        type: text
+        value: M
+      - name: maritalStatus
+        type: text
+        value: S
+      - name: children
+        type: text
+        value: "0"
+      - name: icNo
+        type: text
+        value: ""
+        disabled: true
+      - name: passportNo
+        type: text
+        value: ""
+        disabled: true
+      - name: kimsNo
+        type: text
+        value: ""
+        disabled: true
+      - name: kitaNo
+        type: text
+        value: ""
+        disabled: true
+      - name: remarks
+        type: text
+        value: Test
+      - name: pictureFile
+        type: file
+        value:
+          - /C:/Users/HYPE AMD/Downloads/images (2).jpg
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,31 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar  
+    R = Required  
+    DT = DateTime  
+    D = Decimal  
+    NN = Not Null  
+    AN = Allow Nulls  
+    T = Text
+
+    SubPortfolioCd = V(3),R  
+    SIRNo = V(8), NN  
+    SIRDate = DT, NN  
+    SIRType = V(1), NN
+
+    ReferenceNo = V(50), NN  
+    RequestName = V(60), RR  
+    ModuleCd = V(2), RR  
+    FormCd = V(30), RR
+
+    Descs = T, NN  
+    Reason = V(255), AN
+  type: text/markdown

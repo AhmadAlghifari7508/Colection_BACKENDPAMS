@@ -1,0 +1,26 @@
+info:
+  name: Confirm
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{base_url}}/api/MeterFormulaConfirmation/confirm"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"meterFormulaCd\": \"MF001\",\r
+
+      \    \"lastUpdateStamp\": \"\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

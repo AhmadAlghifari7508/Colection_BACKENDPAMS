@@ -1,0 +1,86 @@
+info:
+  name: Update
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/metertype/detail"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"MeterTypeCd\": \"TEST001\",\r
+
+      \  \"MeterCd\": \"TEST-NEW-01\",\r
+
+      \  \"Descs\": \"Meter Listrik Update 2\",\r
+
+      \  \"LotNo\": \"00001\",\r
+
+      \  \"BillingChargeTo\": \"T\",\r
+
+      \  \"ReferenceNo\": \"REF12345\",\r
+
+      \  \"Status\": \"A\",\r
+
+      \  \"GateID\": \"G01\",\r
+
+      \  \"NID\": \"123123\",\r
+
+      \  \"Remarks\": \"Update Data\",\r
+
+      \  \"LastUpdateStamp\": \"AAAAACk17PA=\", \r
+
+      \  \r
+
+      \  \"PreviousReadingDate\": \"2023-12-01T00:00:00\",\r
+
+      \  \"FirstPreviousReading\": 0,\r
+
+      \  \"SecondPreviousReading\": 0,\r
+
+      \  \r
+
+      \  \"CurrentReadingDate\": \"2024-01-01T00:00:00\",\r
+
+      \  \"FirstCurrentReading\": 150,\r
+
+      \  \"SecondCurrentReading\": 0,\r
+
+      \r
+
+      \  \"ComponentValues\": [\r
+
+      \    {\r
+
+      \       \"MeterComponentCd\": \"BB\",\r
+
+      \                \"ChargeType\": \"F\",\r
+
+      \                \"ChargeValue\": 300000.00000\r
+
+      \    },\r
+
+      \    {\r
+
+      \       \"MeterComponentCd\": \"FM\",\r
+
+      \                \"ChargeType\": \"F\",\r
+
+      \                \"ChargeValue\": 5.00000\r
+
+      \    }\r
+
+      \  ]\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

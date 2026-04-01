@@ -1,0 +1,35 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/Province"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: "{\r
+
+      \    \"provinceCd\": \"TESS\",\r
+
+      \    \"countryCd\": \"RI\",\r
+
+      \    \"descs\": \"TEST123456\",\r
+
+      \    \"remarks\": \"TEST123\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3YAE=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

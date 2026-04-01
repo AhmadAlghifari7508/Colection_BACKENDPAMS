@@ -1,0 +1,30 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/LotFacility"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"lOtNo\": \"L0012\",\r
+
+      \    \"facilityCd\": \"TLP\",\r
+
+      \    \"remarks\": \"TEST123\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3Y/0=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

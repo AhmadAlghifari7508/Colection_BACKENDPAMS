@@ -1,0 +1,28 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/Facility"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"facilityCd\": \"TESS\",\r
+
+      \    \"descs\": \"TESTT\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3YCY=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

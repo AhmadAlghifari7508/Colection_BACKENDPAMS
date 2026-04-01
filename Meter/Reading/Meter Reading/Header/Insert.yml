@@ -1,0 +1,36 @@
+info:
+  name: Insert
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{base_url}}/api/meterreading"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"runningCd\": \"ACQ\", \r
+
+      \  \"meterTypeCd\": \"10560VAA\", \r
+
+      \  \"descs\": \"Period January 2026 testing\",\r
+
+      \  \"cutoffDate\": \"2026-01-20T00:00:00\",\r
+
+      \  \"billingDate\": \"2026-02-01T00:00:00\",\r
+
+      \  \"billingDueDate\": \"2026-02-15T00:00:00\",\r
+
+      \  \"remarks\": \"Generated Reading\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

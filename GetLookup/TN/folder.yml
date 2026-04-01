@@ -1,0 +1,7 @@
+info:
+  name: TN
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit

@@ -1,0 +1,6 @@
+name: Local
+variables:
+  - name: base_url
+    value: https://localhost:7046
+  - name: token
+    value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJEYW51aCIsInVzZXJOYW1lIjoiZGFudWgiLCJ1c2VyTGV2ZWwiOiJNIiwic3ViUG9ydGZvbGlvQ2QiOiIwMDEiLCJuYmYiOjE3NzUwMjQyMjEsImV4cCI6MTc3NTYyOTAyMSwiaXNzIjoiQVBJIiwiYXVkIjoiUGFtc0NsaWVudCJ9.W2_KREGILBIfC_YXcrdDcjPNMw9SfqzjcDvY-n6GW7s

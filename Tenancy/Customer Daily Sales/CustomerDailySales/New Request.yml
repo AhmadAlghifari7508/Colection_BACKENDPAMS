@@ -1,0 +1,30 @@
+info:
+  name: New Request
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{base_Url}}/api/CustomerDailySales"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"applicationNo\": \"PPJB/WTC/12/03/0004\",\r
+
+      \    \"trxDate\": \"2026-02-13\",\r
+
+      \    \"trxAmt\": 200.00,\r
+
+      \    \"remarks\": \"\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

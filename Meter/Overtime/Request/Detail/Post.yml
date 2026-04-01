@@ -1,0 +1,116 @@
+info:
+  name: Post
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{base_url}}/api/overtimeentry/detail"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"OvertimeSequenceNo\": \"3\",\r
+
+      \    \"OvertimeCd\": \"ECL\",\r
+
+      \    \"startDate\": \"2026-01-29T13:30:00\",\r
+
+      \    \"endDate\": \"2026-01-29T14:00:00\"\r
+
+      }\r
+
+      \r
+
+      //(Tidak perlu mengalkulasi totalHours atau chargeValue di FE. Cukup lemparkan tanggal Start & End terbaru, Backend & SP akan otomatis melakukan kalkulasi)"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Jika ga sesuai range jam
+    request:
+      url: "{{base_url}}/api/overtimeentry/detail"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \    \"OvertimeSequenceNo\": \"3\",\r
+
+          \    \"OvertimeCd\": \"AC\",\r
+
+          \    \"startDate\": \"2026-01-29T13:30:00\",\r
+
+          \    \"endDate\": \"2026-01-29T14:00:00\"\r
+
+          }\r
+
+          \r
+
+          //(Tidak perlu mengalkulasi totalHours atau chargeValue di FE. Cukup lemparkan tanggal Start & End terbaru, Backend & SP akan otomatis melakukan kalkulasi)"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Date
+          value: Wed, 25 Mar 2026 08:28:05 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "success": false,
+              "message": "Detail range (2026-01-28 13.30 - 2026-01-28 14.00) must be within Header range (2026-01-29 12.00 - 2026-01-29 18.00)."
+          }
+  - name: Post
+    request:
+      url: "{{base_url}}/api/overtimeentry/detail"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \    \"OvertimeSequenceNo\": \"3\",\r
+
+          \    \"OvertimeCd\": \"ECL\",\r
+
+          \    \"startDate\": \"2026-01-29T13:30:00\",\r
+
+          \    \"endDate\": \"2026-01-29T14:00:00\"\r
+
+          }\r
+
+          \r
+
+          //(Tidak perlu mengalkulasi totalHours atau chargeValue di FE. Cukup lemparkan tanggal Start & End terbaru, Backend & SP akan otomatis melakukan kalkulasi)"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Date
+          value: Wed, 25 Mar 2026 08:29:41 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "success": false,
+              "message": "Invalid Overtime Code or Contract."
+          }

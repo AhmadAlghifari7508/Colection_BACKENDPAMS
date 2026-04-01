@@ -1,0 +1,43 @@
+info:
+  name: Post
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{base_url}}/api/ScadaReadingConfirmation"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"RunningCd\": \"MRWTR\",\r
+
+      \    \"BillingDate\": \"2026-02-11\",\r
+
+      \    \"DueDate\": \"2026-02-11\",\r
+
+      \    \"Month\": \"02\",\r
+
+      \    \"Year\": \"2026\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  StartFragment
+
+  1. **Reading COnfirmation Mengubah nilai N jadi Y**
+      
+
+  **Dan mengubah nilai ReadingDatenya jadi Mount dan Year inputan**
+
+    
+  EndFragment

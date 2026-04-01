@@ -1,0 +1,29 @@
+info:
+  name: ValidateTrxType
+  type: http
+  seq: 11
+
+http:
+  method: GET
+  url: "{{base_Url}}/api/DataAccessCommonss/ValidateTrxType?trxType=AA&trxClass=&journalType="
+  params:
+    - name: trxType
+      value: AA
+      type: query
+    - name: trxClass
+      value: ""
+      type: query
+    - name: journalType
+      value: ""
+      type: query
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: Untuk validasi TrxType di Service layer sebelum Create/UpdateEnd.jadi jika TrxType yang di masukan nya tidak ada di dalam Table CM_TransactionTypeMaster, maka muncul validasi "Invalid Transaction Type"

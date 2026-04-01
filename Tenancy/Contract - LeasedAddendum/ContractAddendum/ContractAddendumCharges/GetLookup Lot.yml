@@ -1,0 +1,33 @@
+info:
+  name: GetLookup Lot
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{base_Url}}/api/GetLookup/TNLotAndLotAddendum?page=1&pageSize=5&applicationNo=PSLOE/WTC/26/01/003&sequenceNo=2&search="
+  params:
+    - name: page
+      value: "1"
+      type: query
+    - name: pageSize
+      value: "5"
+      type: query
+    - name: applicationNo
+      value: PSLOE/WTC/26/01/003
+      type: query
+    - name: sequenceNo
+      value: "2"
+      type: query
+    - name: search
+      value: ""
+      type: query
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

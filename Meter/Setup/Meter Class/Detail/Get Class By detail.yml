@@ -1,0 +1,63 @@
+info:
+  name: Get Class By detail
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_url}}/api/MeterClass/{{MeterClassCd}}/detail/{{MeterComponentCd}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: ""
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Get Detail Class
+    request:
+      url: "{{base_url}}/api/MeterClass/{{MeterClassCd}}/{{MeterComponentCd}}"
+      method: GET
+      headers:
+        - name: Content-Type
+          value: application/json
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Date
+          value: Tue, 03 Mar 2026 03:35:09 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "success": true,
+              "message": "Success",
+              "data": {
+                  "meterComponentCd": "AMP",
+                  "meterComponentDescs": "Ampere",
+                  "chargeType": "F",
+                  "chargeValue": 40,
+                  "remarks": "",
+                  "userInput": "EPRO",
+                  "userEdit": "EPRO",
+                  "timeEdit": "2012-11-08T15:49:37.417",
+                  "lastUpdateStamp": "AAAAACkxyg4="
+              },
+              "statusCode": 200
+          }

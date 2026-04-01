@@ -1,0 +1,59 @@
+info:
+  name: New Request
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{base_Url}}/api/ContractLeaseProgressMonitoring"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"sequenceNo\": 73,\r
+
+      \    \"applicationNo\": \"PSLOE/WTC/26/01/003\",\r
+
+      \    \"actualStartDate\": \"2026-02-06\",\r
+
+      \    \"status\": \"N\",\r
+
+      \    \"reasonCd\": null,\r
+
+      \    \"reasonDescs\": \"\",\r
+
+      \    \"remarks\": \"\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3ZEQ=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  V = Vachar
+
+  R = Required
+
+  DT = DateTime
+
+  D = Decimal
+
+  NN = Not Null
+
+  ActualStartDate = DT, R
+
+  Status= V(1)
+
+  ReasonCd = V(5)
+
+  ReasonDescs = V(150)
+
+  Remarks = NN

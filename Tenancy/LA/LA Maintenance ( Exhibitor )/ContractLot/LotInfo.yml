@@ -1,0 +1,17 @@
+info:
+  name: LotInfo
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{base_Url}}/api/ContractLot/lookup-LotInfo/03F0008-M"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

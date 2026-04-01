@@ -1,0 +1,38 @@
+info:
+  name: Report
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_url}}/api/MonthlyOvertimeSummaryReport?fromContactId&toContactId&monthPeriod=3&yearPeriod=2026&sortBy=C.ContactId&format=pdf"
+  params:
+    - name: fromContactId
+      value: ""
+      type: query
+    - name: toContactId
+      value: ""
+      type: query
+    - name: monthPeriod
+      value: "3"
+      type: query
+      description: "Periode Bulan (1 - 12).\t"
+    - name: yearPeriod
+      value: "2026"
+      type: query
+      description: Periode Tahun (angka 4 digit).
+    - name: sortBy
+      value: C.ContactId
+      type: query
+      description: C.ContactId | ContactName
+    - name: format
+      value: pdf
+      type: query
+      description: pdf atau excel
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

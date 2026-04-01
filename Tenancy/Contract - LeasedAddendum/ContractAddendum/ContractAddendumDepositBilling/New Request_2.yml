@@ -1,0 +1,32 @@
+info:
+  name: New Request_2
+  type: http
+  seq: 14
+
+http:
+  method: DELETE
+  url: "{{base_Url}}/api/ContractAddendumDepositBilling"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"addendumDepositSequenceNo\": 6,\r
+
+      \    \"addendumSequenceNo\": 2,\r
+
+      \    \"sequenceNo\": 0,\r
+
+      \    \"applicationNo\": \"PSLOE/WTC/26/01/003\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk242k=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

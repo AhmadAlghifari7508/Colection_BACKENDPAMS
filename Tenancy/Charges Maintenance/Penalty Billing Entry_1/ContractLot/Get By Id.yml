@@ -1,0 +1,21 @@
+info:
+  name: Get By Id
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_Url}}/api/ContractLot/detail/PSLOE/WTC/26/01/003?lotNo=03F0001-M"
+  params:
+    - name: lotNo
+      value: 03F0001-M
+      type: query
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

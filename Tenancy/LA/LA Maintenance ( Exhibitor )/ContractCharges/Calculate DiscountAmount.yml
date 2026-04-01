@@ -1,0 +1,33 @@
+info:
+  name: Calculate DiscountAmount
+  type: http
+  seq: 10
+
+http:
+  method: GET
+  url: "{{base_Url}}/api/ContractCharges/discountAmount?trxAmt=1&discountCd=D2"
+  params:
+    - name: trxAmt
+      value: "1"
+      type: query
+    - name: discountCd
+      value: D2
+      type: query
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  trx-Amt = BillingAmt
+
+  fungsi Endpoint ini untuk mengisi default value DiscountAmt ketika trxAmt dan discountCd nya di isi oleh user.
+
+  DiscountAmt nya isi default value dari response "data".
+
+  { "success": true, "data": 20.00000, "message": "Success"}

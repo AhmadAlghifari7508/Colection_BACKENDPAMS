@@ -1,0 +1,28 @@
+info:
+  name: Delete Reminder
+  type: http
+  seq: 6
+
+http:
+  method: DELETE
+  url: "{{base_url}}/api/Reminder"
+  body:
+    type: json
+    data: "{\r
+
+      \     \"sequenceNo\": 22,\r
+
+      \     \"lastUpdateStamp\": \"AAAAACk25MA=\"\r
+
+      \r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

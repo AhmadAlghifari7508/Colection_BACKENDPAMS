@@ -1,0 +1,17 @@
+info:
+  name: Get By detail
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_url}}/api/splitmetercharges/{{MeterSplitCd}}/detail/{{MeterSplitDetailCd}}"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

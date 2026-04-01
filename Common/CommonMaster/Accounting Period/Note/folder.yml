@@ -1,0 +1,32 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar
+
+    R = Required
+
+    DT = DateTime
+
+    D = Decimal
+
+    NN = Not Null
+
+    T = Text
+
+    FinYear = D, R
+
+    FinPeriod = D, R
+
+    StartDate = DT, R
+
+    EndDate = DT, R
+
+    Remarks = T, NN
+  type: text/markdown

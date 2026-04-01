@@ -1,0 +1,22 @@
+info:
+  name: NOTE
+  type: folder
+  seq: 3
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    // STATUS LOGIC:  
+    // - Jika Status = "A" (Active):  
+    // \* ReasonCd harus NULL  
+    // \* ReasonDescs bisa NULL atau string kosong  
+    //  
+    // - Jika Status = "N" (Non-Active):  
+    // \* ReasonCd WAJIB diisi dengan kode yang valid dari CM_Reason  
+    // \* ReasonDescs bisa diisi atau akan otomatis diambil dari CM_Reason
+
+    "S" => "Single Reading",  
+    "D" => "Double Reading",
+  type: text/markdown

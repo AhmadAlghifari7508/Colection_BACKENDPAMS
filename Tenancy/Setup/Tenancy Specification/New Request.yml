@@ -1,0 +1,54 @@
+info:
+  name: New Request
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{base_url}}/api/TenancySpecification"
+  body:
+    type: json
+    data: "{\r
+
+      \        \"tenantRunningCd\": \"PSMRT\",\r
+
+      \        \"ownerRunningCd\": \"PPJB\",\r
+
+      \        \"exhibitorRunningCd\": \"PSMRE\",\r
+
+      \        \"loiTenantRunningCd\": \"LOI-T\",\r
+
+      \        \"loiOwnerRunningCd\": \"LOI-O\",\r
+
+      \        \"loiExhibitorRunningCd\": \"LOI-X\",\r
+
+      \        \"laTenantRunningCd\": \"LOI-T\",\r
+
+      \        \"laOwnerRunningCd\": \"LA-O\",\r
+
+      \        \"laExhibitorRunningCd\": \"LA-X\",\r
+
+      \        \"bookingCloseReasonCd\": \"RS02\",\r
+
+      \        \"billingCancelReasonCd\": \"RS04\",\r
+
+      \        \"billingMonthTolerance\": 10,\r
+
+      \        \"sectorFloorPlan\": \"Y\",\r
+
+      \        \"remarks\": \"TEST123\",\r
+
+      \        \"lastUpdateStamp\": \"AAAAACk3Ygk=\"\r
+
+      \r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

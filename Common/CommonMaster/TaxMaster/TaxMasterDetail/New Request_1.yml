@@ -1,0 +1,72 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 8
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/TaxMasterD"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"taxCd\": \"2102\",\r
+
+      \            \"taxType\": \"TES\",\r
+
+      \            \"descs\": \"VAT EXCLUSIV12345\",\r
+
+      \            \"taxRate\": 10.00000,\r
+
+      \            \"taxClass\": \"V\",\r
+
+      \            \"vatReversalFlag\": \"N\",\r
+
+      \            \"vatAccountCd\": \"200-020-001\",\r
+
+      \            \"vatPrefixCd\": null,\r
+
+      \            \"vatReversalAccountCd\": null,\r
+
+      \            \"vatReversalPrefixCd\": null,\r
+
+      \            \"prepaidWithholdingAccountCd\": null,\r
+
+      \            \"prepaidWithholdingPrefixCd\": null,\r
+
+      \            \"expenseWithholdingAccountCd\": null,\r
+
+      \            \"expenseWithholdingPrefixCd\": null,\r
+
+      \            \"accruedWithholdingAccountCd\": null,\r
+
+      \            \"accruedWithholdingPrefixCd\": null,\r
+
+      \            \"accruedWithholdingOthersAccountCd\": null,\r
+
+      \            \"accruedWithholdingOthersPrefixCd\": null,\r
+
+      \            \"t2\": \"T2-002\",\r
+
+      \            \"t3\": null,\r
+
+      \            \"t4\": null,\r
+
+      \            \"t5\": null,\r
+
+      \            \"t6\": null,\r
+
+      \            \"t7\": null,\r
+
+      \            \"lastUpdateStamp\": \"AAAAACk1tHo=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJEYW51aCIsInVzZXJOYW1lIjoiZGFudWgiLCJyb2xlIjoiTSIsInN1YlBvcnRmb2xpb0NkIjoiMDAxIiwibmJmIjoxNzY3NzczMjQyLCJleHAiOjE3NjgzNzgwNDIsImlzcyI6IkFQSSIsImF1ZCI6IlBhbXNDbGllbnQifQ.Sgr4kEWtGxN5nTHWa6KZPJBQNEWJ4vPyJWTzJuOrgyM
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,49 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_Url}}/api/ContractNotes"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"applicationNo\": \"PSLOE/WTC/26/01/003\",\r
+
+      \    \"sequenceNo\": 1,\r
+
+      \    \"notesDate\": \"2026-02-04\",\r
+
+      \    \"subject\": \"Test Note\",\r
+
+      \    \"remarks\": \"Test123\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk18Po=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  V = VARCHAR
+
+  R = Required
+
+  NN = Not Null
+
+  DT = DateTime
+
+  NotesDate = DT, R
+
+  Subject = V(150), R
+
+  Remarks = NN

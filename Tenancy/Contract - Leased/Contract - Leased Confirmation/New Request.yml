@@ -1,0 +1,26 @@
+info:
+  name: New Request
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{base_Url}}/api/ContractConfirmation2"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"applicationNos\": [\"PSMR/WTC/26/03/002\", \"PSMR/WTC/26/03/003\"]\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: ApplicationNos = Application yang di centang untuk di Confirm

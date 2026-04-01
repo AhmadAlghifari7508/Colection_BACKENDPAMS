@@ -1,0 +1,32 @@
+info:
+  name: New Request
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/api/AccountingPeriod"
+  body:
+    type: json
+    data: "{\r
+
+      \t\"finYear\": 2030,\r
+
+      \t\"finPeriod\": 11,\r
+
+      \t\"startDate\": \"2031-12-01\",\r
+
+      \t\"endDate\": \"2032-12-14\",\r
+
+      \t\"remarks\": \"\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

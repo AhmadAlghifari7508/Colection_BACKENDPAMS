@@ -1,0 +1,26 @@
+info:
+  name: Delete
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{base_url}}/api/metertype"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"meterTypeCd\": \"TEST001\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk163w=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

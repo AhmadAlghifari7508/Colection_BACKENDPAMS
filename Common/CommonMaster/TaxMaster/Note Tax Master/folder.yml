@@ -1,0 +1,32 @@
+info:
+  name: Note Tax Master
+  type: folder
+  seq: 3
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    V = Vachar
+
+    R = Required
+
+    DT = DateTime
+
+    D = Decimal
+
+    NN = Not Null
+
+    AN = Allow Nulls
+
+    T = Text
+
+    TaxCd = V(4), R
+
+    Descs = V(60), R
+
+    Category = V(1), NN. I = Inclusive dan U = Exclusive
+
+    JoinLevel = D, NN
+  type: text/markdown

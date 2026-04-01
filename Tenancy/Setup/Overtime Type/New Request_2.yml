@@ -1,0 +1,28 @@
+info:
+  name: New Request_2
+  type: http
+  seq: 6
+
+http:
+  method: DELETE
+  url: "{{base_Url}}/api/Overtime"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"overtimeCd\": \"05\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3ZD4=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: Field `subPortfolioCd` jangan ditampilkan di end-user

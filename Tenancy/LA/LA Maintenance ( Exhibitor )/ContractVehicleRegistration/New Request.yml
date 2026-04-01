@@ -1,0 +1,41 @@
+info:
+  name: New Request
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{base_Url}}/api/ContractVehicleRegistration"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"applicationNo\": \"PSLOE/WTC/26/01/003\",\r
+
+      \    \"vehicleNo\": \"123\",\r
+
+      \    \"carparkNo\": \"002\",\r
+
+      \    \"descs\": \"\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  V = VARCHAR
+
+  R = Required
+
+  VehicleNo = V(10), R
+
+  CarparkNo = V(!0), R
+
+  Descs = V(150)

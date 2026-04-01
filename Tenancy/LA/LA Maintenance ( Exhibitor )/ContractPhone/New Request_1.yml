@@ -1,0 +1,39 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: "{{base_Url}}/api/ContractPhone"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"applicationNo\": \"PSLOE/WTC/26/01/003\",\r
+
+      \    \"phoneNo\": \"08821362\",\r
+
+      \    \"descs\": \"Test\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk18Mw=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  V = VARCHAR
+
+  R = Required
+
+  PhoneNo = V(30), R
+
+  Descs = V(60)

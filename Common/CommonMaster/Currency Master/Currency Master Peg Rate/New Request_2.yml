@@ -1,0 +1,30 @@
+info:
+  name: New Request_2
+  type: http
+  seq: 6
+
+http:
+  method: DELETE
+  url: "{{base_url}}/api/CurrencyMasterPegRate"
+  body:
+    type: json
+    data: "{\r
+
+      \            \"currencyCd\": \"TES\",\r
+
+      \            \"startDate\": \"2026-05-01T00:00:00\",\r
+
+      \            \"endDate\": \"2027-04-30T00:00:00\",\r
+
+      \            \"lastUpdateStamp\": \"AAAAACk25O4=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

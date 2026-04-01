@@ -1,0 +1,131 @@
+info:
+  name: New Request
+  type: http
+  seq: 16
+
+http:
+  method: POST
+  url: "{{base_Url}}/api/ContractCharges"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"applicationNo\": \"PSLOE/WTC/26/01/003\",\r
+
+      \  \"lotNo\": \"03F0001-M\",\r
+
+      \  \"defaultChargeType\": \"R\",\r
+
+      \  \"trxType\": \"BB\",\r
+
+      \  \"descs\": \"BEGINNING BALANCE Lot No. 03F0001-M\",\r
+
+      \  \"currencyCd\": \"IDR\",\r
+
+      \  \"creditTermsCd\": \"00\",\r
+
+      \  \"chargeBasis\": \"A\",\r
+
+      \  \"billingCycle\": \"M\",\r
+
+      \  \"billingPeriodDescs\": \"Y\",\r
+
+      \  \"billingNumberingDescs\": \"Y\",\r
+
+      \  \"billingMethod\": \"F\",\r
+
+      \  \"billingInterval\": 1,\r
+
+      \  \"billingDay\": 27,\r
+
+      \  \"billingPeriodMod\": 0,\r
+
+      \  \"billingFixedDay\": 0,\r
+
+      \  \"billingFixedPeriodAhead\": 0,\r
+
+      \  \"totalArea\": 72.89000,\r
+
+      \  \"billingRate\": 1,\r
+
+      \  \"billingPercent\": 0,\r
+
+      \  \"billingFrequency\": 0,\r
+
+      \  \"billingAmt\": 72.89000,\r
+
+      \  \"termsPayment\": \"R\",\r
+
+      \  \"discountCd\": \"D1\",\r
+
+      \  \"discountAmt\": 57.31000,\r
+
+      \  \"startDate\": \"2026-02-01\",\r
+
+      \  \"endDate\": \"2027-01-31\",\r
+
+      \  \"addressCd\": \"01\",\r
+
+      \  \"focStart\": null,\r
+
+      \  \"focEnd\": null,\r
+
+      \  \"focAmt\": 0,\r
+
+      \  \"remarks\": \"Standard rental charge123\",\r
+
+      \  \"applyAllLot\": false\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ApplicationNo = VARCHAR(20).IsRequired()
+
+  LotNo = VARCHAR(20)
+
+  TrxType = VARCHAR(8).IsRequired()
+
+  Descs = VARCHAR(150)
+
+  CurrencyCd = VARCHAR(4).IsRequired()
+
+  CreditTermsCd = VARCHAR(2).IsRequired()
+
+  TotalArea = decimal(21, 5)
+
+  BillingRate = decimal(21, 5).IsRequired(()
+
+  BillingPercent = decimal(21, 5)
+
+  BillingFrequency = decimal(12, 0)
+
+  BillingAmt = decimal(21, 5)
+
+  DiscountAmt = decimal(21, 5)
+
+  FOCAmt = decimal(21, 5)
+
+  BillingInterval = decimal (12, 0), IsRequired()
+
+  BillingDay = decimal (12, 0), IsRequired()
+
+  BillingPeriodMod = decimal(12, 0)
+
+  BillingFixedDay = decimal(12, 0)
+
+  BillingFixedPeriodAhead = decimal(12, 0)
+
+  BillingInterval = Default value Month
+
+  BillingDay = Default value Day
+
+  BillingAmt = BillingInterval \* TotalArea \* BillingRate

@@ -1,0 +1,28 @@
+info:
+  name: delete
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{base_url}}/api/overtimeentry/detail"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"overtimeSequenceNo\": 1,\r
+
+      \    \"overtimeDetailSequenceNo\": 1,\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk25DQ=\"\r
+
+      }\r\n"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

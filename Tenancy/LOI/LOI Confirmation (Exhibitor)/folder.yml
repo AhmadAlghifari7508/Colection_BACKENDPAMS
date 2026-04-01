@@ -1,0 +1,7 @@
+info:
+  name: LOI Confirmation (Exhibitor)
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

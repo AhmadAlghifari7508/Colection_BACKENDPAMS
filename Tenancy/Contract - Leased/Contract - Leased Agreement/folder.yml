@@ -1,0 +1,7 @@
+info:
+  name: Contract / Leased Agreement
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

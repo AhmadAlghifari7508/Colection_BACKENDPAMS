@@ -1,0 +1,38 @@
+info:
+  name: Base Meter Code
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_url}}/api/GetLookup/MUMeterCode?MeterTypeCd=BT88&Status=A"
+  params:
+    - name: MeterTypeCd
+      value: BT88
+      type: query
+      description: WAJIB - Sesuai dengan MeterType yang dipilih
+    - name: Status
+      value: A
+      type: query
+      description: WAJIB
+    - name: page
+      value: "1"
+      type: query
+      disabled: true
+    - name: pageSize
+      value: "20"
+      type: query
+      disabled: true
+    - name: search
+      value: ""
+      type: query
+      disabled: true
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

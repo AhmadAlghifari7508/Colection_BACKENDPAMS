@@ -1,0 +1,26 @@
+info:
+  name: New Request
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/api/Direction"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"directionCd\": \"TESS\",\r
+
+      \    \"descs\": \"TEST123\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

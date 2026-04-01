@@ -1,0 +1,39 @@
+info:
+  name: NOTE
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    Menu ini adalah form filter / inquiry (bukan form transaksi).  
+    Artinya user tidak wajib mengisi semua field — kombinasi filter bebas.
+
+    1\. Path A — Pilih Meter Type dulu, lalu Meter Code
+
+    - User mengisi From Meter Type dan/atau To Meter Type  
+        GetMeterCodeLookup() dipanggil → filter MeterCode berdasarkan MeterType yang dipilih
+        
+    - Jika hanya From diisi → filter MeterTypeCd = ''  
+        Jika hanya To diisi → filter MeterTypeCd = ''  
+        Jika keduanya diisi → filter MeterTypeCd = '' OR MeterTypeCd = ''
+        
+    - Lookup MeterCode hanya menampilkan kode yang relevan dengan MeterType tersebut  
+        User pilih MeterCode dari pilihan yang sudah terfilter
+        
+
+    2\. Path B — Langsung pilih Meter Code (tanpa Meter Type)
+
+    - User biarkan From Meter Type dan To Meter Type kosong
+        
+    - GetMeterCodeLookup() dipanggil → filter hanya berdasarkan SubPortfolioCd
+        
+    - Lookup MeterCode menampilkan semua kode dalam SubPortfolio
+        
+    - User pilih MeterCode bebas tanpa batasan type
+        
+
+    **CEK Doc, LookUp Meter Code**
+  type: text/markdown

@@ -1,0 +1,34 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/LotAnalysisD"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"lotAnalysisCategory\": \"L2\",\r
+
+      \    \"lotAnalysisCd\": \"L2-003\",\r
+
+      \    \"descs\": \"Sold\",\r
+
+      \    \"shortDescs\": \"Sold\",\r
+
+      \    \"remarks\": \"\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3ZBw=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

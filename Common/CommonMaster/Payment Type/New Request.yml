@@ -1,0 +1,35 @@
+info:
+  name: New Request
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/api/PaymentType"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: "{\r
+
+      \    \"paymentCd\": \"Cash\",\r
+
+      \    \"descs\": \"Test\",\r
+
+      \    \"paymentType\": \"C\",\r
+
+      \    \"remarks\": \"Test123\"\r
+
+      \    \r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

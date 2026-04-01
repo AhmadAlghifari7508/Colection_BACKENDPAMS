@@ -1,0 +1,28 @@
+info:
+  name: New Request
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/api/LotTheme"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"lotThemeCd\": \"TEST1\",\r
+
+      \    \"descs\": \"Test123\",\r
+
+      \    \"remarks\": \"Test12345\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

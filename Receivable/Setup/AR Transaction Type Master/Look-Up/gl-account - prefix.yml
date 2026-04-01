@@ -1,0 +1,39 @@
+info:
+  name: gl-account - prefix
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{base_url}}/api/GetLookup/gl-account/prefix"
+  params:
+    - name: search
+      value: ""
+      type: query
+      disabled: true
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  - Debtor Account Prefix
+      
+  - Advance Account Prefix
+      
+  - Deposit Account Prefix
+      
+  - Under Payment Account Prefix
+      
+  - Over Payment Account Prefix
+      
+  - Income Account Prefix
+      
+  - Deferred Account Prefix
+      
+  - Rounding Correction Account Prefi

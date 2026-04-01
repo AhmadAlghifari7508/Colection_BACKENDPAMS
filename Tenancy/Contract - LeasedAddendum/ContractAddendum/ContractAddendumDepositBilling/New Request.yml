@@ -1,0 +1,46 @@
+info:
+  name: New Request
+  type: http
+  seq: 12
+
+http:
+  method: POST
+  url: "{{base_Url}}/api/ContractAddendumDepositBilling"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"applicationNo\": \"PSLOE/WTC/26/01/003\",\r
+
+      \    \"addendumSequenceNo\": 2,\r
+
+      \    \"trxType\": \"AA\",\r
+
+      \    \"descs\": \"Invoice Deposit\",\r
+
+      \    \"billingDate\": \"2026-02-05\",\r
+
+      \    \"billingDueDate\": \"2026-02-06\",\r
+
+      \    \"creditTermsCd\": \"00\",\r
+
+      \    \"AddressCd\": \"01\",\r
+
+      \    \"currencyCd\": \"IDR\",\r
+
+      \    \"depositAmt\": 10.00,\r
+
+      \    \"refundDate\": \"2026-02-06\",\r
+
+      \    \"remarks\": \"\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

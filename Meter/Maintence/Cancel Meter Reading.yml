@@ -1,0 +1,30 @@
+info:
+  name: Cancel Meter Reading
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/CancelReadingAfterPosting"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"MeterreadingNo\": \"EL-ENG/13/04/001\",\r
+
+      \    \"ReasonCd\": \"RS01\",\r
+
+      \    \"ReasonDesc\": \"RESCHEDULING - Update cancel reading\",\r
+
+      \    \"lastupdatestamp\": \"AAAAACk2Zfo=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

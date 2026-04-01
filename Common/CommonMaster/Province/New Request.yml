@@ -1,0 +1,33 @@
+info:
+  name: New Request
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{base_url}}/api/Province"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: "{\r
+
+      \    \"provinceCd\": \"TESS\",\r
+
+      \    \"countryCd\": \"RI\",\r
+
+      \    \"descs\": \"TEST123\",\r
+
+      \    \"remarks\": \"Test\"   \r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

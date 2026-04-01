@@ -1,0 +1,40 @@
+info:
+  name: Update
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/meterreading"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"runningCd\": \"ACQ\",\r
+
+      \  \"MeterReadingNo\": \"ACQ-000008\",\r
+
+      \  \"meterTypeCd\": \"10560VAA\",\r
+
+      \  \"descs\": \"Period January 2026 Update\",\r
+
+      \  \"cutoffDate\": \"2026-01-20T00:00:00\",\r
+
+      \  \"billingDate\": \"2026-02-01T00:00:00\",\r
+
+      \  \"billingDueDate\": \"2025-02-15T00:00:00\",\r
+
+      \  \"remarks\": \"Generated Update\",\r
+
+      \  \"lastUpdateStamp\": \"AAAAACk17fQ=\" \r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

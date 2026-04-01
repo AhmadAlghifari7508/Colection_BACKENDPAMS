@@ -1,0 +1,42 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 8
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/MarketingAgent"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"contactId\": \"CIATMBNI\",\r
+
+      \    \"referenceNo\": \"123\",\r
+
+      \    \"startDate\": \"2026-12-01\",\r
+
+      \    \"commissionType\": \"F\",\r
+
+      \    \"commissionValue\": 20.00,\r
+
+      \    \"status\": \"A\",\r
+
+      \    \"reasonCd\": null,\r
+
+      \    \"reasonDescs\": \"\",\r
+
+      \    \"remarks\": \"TEST\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3Yso=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

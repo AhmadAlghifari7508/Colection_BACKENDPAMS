@@ -1,0 +1,35 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/City"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: "{\r
+
+      \    \"countryCd\": \"RI\",\r
+
+      \    \"cityCd\": \"JB\",\r
+
+      \    \"descs\": \"Test123\",\r
+
+      \    \"provinceCd\": \"JABAR\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk1m8s=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJEYW51aCIsInVzZXJOYW1lIjoiZGFudWgiLCJyb2xlIjoiTSIsIm5iZiI6MTc2NTk0Mzk1OCwiZXhwIjoxNzY2NTQ4NzU4LCJpc3MiOiJBUEkiLCJhdWQiOiJQYW1zQ2xpZW50In0.cqeCLTy7r5Qby8BxJBUoaE_K6I_CXQc8HnF_Q-b9Us8
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

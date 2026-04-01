@@ -1,0 +1,26 @@
+info:
+  name: New Request_2
+  type: http
+  seq: 13
+
+http:
+  method: DELETE
+  url: "{{base_url}}/api/CurrencyMaster"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"currencyCd\": \"TES2\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk25NU=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

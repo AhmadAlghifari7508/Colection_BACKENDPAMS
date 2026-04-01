@@ -1,0 +1,132 @@
+info:
+  name: Insert
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{base_url}}/api/overtimeentry"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"lotNo\": \"00001\",\r
+
+      \  \"billingChargeTo\": \"T\",\r
+
+      \  \"requestDate\": \"2026-01-28\",\r
+
+      \  \"requestBy\": \"fira\",\r
+
+      \  \"descs\": \"test create header\",\r
+
+      \  \"startDate\": \"2026-01-28T13:00:00\",\r
+
+      \  \"endDate\": \"2026-01-28T15:30:00\", \r
+
+      \  \"remarks\": \"Pekerjaan urgent\"\r
+
+      }\r\n"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Insert
+    request:
+      url: "{{base_url}}/api/overtimeentry"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"lotNo\": \"00001\",\r
+
+          \  \"billingChargeTo\": \"T\",\r
+
+          \  \"requestDate\": \"2026-01-28\",\r
+
+          \  \"requestBy\": \"fira\",\r
+
+          \  \"descs\": \"test create header\",\r
+
+          \  \"startDate\": \"2026-01-28T14:00:00\",\r
+
+          \  \"endDate\": \"2026-01-28T13:30:00\", \r
+
+          \  \"remarks\": \"Pekerjaan urgent\"\r
+
+          }\r\n"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Date
+          value: Tue, 03 Mar 2026 07:07:30 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "success": true,
+              "message": "Overtime entry created successfully.",
+              "data": 3,
+              "statusCode": 200
+          }
+  - name: end date lebih besar
+    request:
+      url: "{{base_url}}/api/overtimeentry"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"lotNo\": \"00001\",\r
+
+          \  \"billingChargeTo\": \"T\",\r
+
+          \  \"requestDate\": \"2026-01-28\",\r
+
+          \  \"requestBy\": \"fira\",\r
+
+          \  \"descs\": \"test create header\",\r
+
+          \  \"startDate\": \"2026-01-28T14:00:00\",\r
+
+          \  \"endDate\": \"2026-01-28T13:30:00\", \r
+
+          \  \"remarks\": \"Pekerjaan urgent\"\r
+
+          }\r\n"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Date
+          value: Wed, 25 Mar 2026 08:33:36 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "success": false,
+              "message": "End Date must be after Start Date."
+          }
+
+docs: bagian request date, default pake getDate(), tapi bisa di ganti sesuai user

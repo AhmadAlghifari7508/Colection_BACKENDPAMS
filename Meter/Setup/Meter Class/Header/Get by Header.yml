@@ -1,0 +1,169 @@
+info:
+  name: Get by Header
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_url}}/api/MeterClass/{{MeterClassCd}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: ""
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Get by MeterClassCD (FULL header dan detail)
+    request:
+      url: "{{base_url}}/api/MeterClass/{{MeterClassCd}}"
+      method: GET
+      headers:
+        - name: Content-Type
+          value: application/json
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Date
+          value: Tue, 03 Mar 2026 04:05:37 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "success": true,
+              "message": "Success",
+              "data": {
+                  "header": {
+                      "meterClassCd": "BT88",
+                      "descs": "Test Formula Baru",
+                      "status": "Y",
+                      "remarks": "",
+                      "userInput": "EPRO",
+                      "userEdit": "EPRO",
+                      "timeEdit": "2012-11-08T15:50:08.833",
+                      "lastUpdateStamp": "AAAAACkxyhY="
+                  },
+                  "details": [
+                      {
+                          "meterComponentCd": "ADM",
+                          "meterComponentDescs": "ADMINISTRATION",
+                          "chargeType": "P",
+                          "chargeValue": 0,
+                          "userEdit": "EPRO",
+                          "timeEdit": "2012-11-08T15:48:31.393",
+                          "lastUpdateStamp": "AAAAACkxygU="
+                      },
+                      {
+                          "meterComponentCd": "AMP",
+                          "meterComponentDescs": "Ampere",
+                          "chargeType": "F",
+                          "chargeValue": 40,
+                          "userEdit": "EPRO",
+                          "timeEdit": "2012-11-08T15:49:37.417",
+                          "lastUpdateStamp": "AAAAACkxyg4="
+                      },
+                      {
+                          "meterComponentCd": "BAHE",
+                          "meterComponentDescs": "Batas Hemat",
+                          "chargeType": "P",
+                          "chargeValue": 50,
+                          "userEdit": "EPRO",
+                          "timeEdit": "2012-11-08T15:49:24.373",
+                          "lastUpdateStamp": "AAAAACkxygs="
+                      },
+                      {
+                          "meterComponentCd": "BI",
+                          "meterComponentDescs": "Biaya Invoice",
+                          "chargeType": "F",
+                          "chargeValue": 4000,
+                          "userEdit": "EPRO",
+                          "timeEdit": "2012-11-08T15:48:03.633",
+                          "lastUpdateStamp": "AAAAACkxyf4="
+                      },
+                      {
+                          "meterComponentCd": "FM",
+                          "meterComponentDescs": "FAKTOR METER",
+                          "chargeType": "F",
+                          "chargeValue": 1,
+                          "userEdit": "EPRO",
+                          "timeEdit": "2012-11-08T15:50:08.833",
+                          "lastUpdateStamp": "AAAAACkxyhQ="
+                      },
+                      {
+                          "meterComponentCd": "JNMIN",
+                          "meterComponentDescs": "Jam Nyala Minimum",
+                          "chargeType": "F",
+                          "chargeValue": 40,
+                          "userEdit": "EPRO",
+                          "timeEdit": "2012-11-08T15:48:43.097",
+                          "lastUpdateStamp": "AAAAACkxygg="
+                      },
+                      {
+                          "meterComponentCd": "KVA",
+                          "meterComponentDescs": "KILO VOLT AMPERE",
+                          "chargeType": "F",
+                          "chargeValue": 8.8,
+                          "userEdit": "EPRO",
+                          "timeEdit": "2012-11-08T15:48:18.123",
+                          "lastUpdateStamp": "AAAAACkxygI="
+                      },
+                      {
+                          "meterComponentCd": "LWBP",
+                          "meterComponentDescs": "TARIF LWBP",
+                          "chargeType": "F",
+                          "chargeValue": 900,
+                          "userEdit": "EPRO",
+                          "timeEdit": "2012-11-08T15:47:40.473",
+                          "lastUpdateStamp": "AAAAACkxyfg="
+                      },
+                      {
+                          "meterComponentCd": "PJU",
+                          "meterComponentDescs": "Penerangan Jalan Umum",
+                          "chargeType": "P",
+                          "chargeValue": 3,
+                          "userEdit": "EPRO",
+                          "timeEdit": "2012-11-08T15:47:51.07",
+                          "lastUpdateStamp": "AAAAACkxyfs="
+                      },
+                      {
+                          "meterComponentCd": "RRJ",
+                          "meterComponentDescs": "Rata-rata Jam Nyala",
+                          "chargeType": "F",
+                          "chargeValue": 133,
+                          "userEdit": "EPRO",
+                          "timeEdit": "2012-11-08T15:49:55.98",
+                          "lastUpdateStamp": "AAAAACkxyhE="
+                      },
+                      {
+                          "meterComponentCd": "WBP",
+                          "meterComponentDescs": "TARIF WBP",
+                          "chargeType": "F",
+                          "chargeValue": 1380,
+                          "userEdit": "EPRO",
+                          "timeEdit": "2012-11-08T15:47:28.863",
+                          "lastUpdateStamp": "AAAAACkxyfU="
+                      }
+                  ]
+              },
+              "statusCode": 200
+          }
+
+docs: |-
+  Case "N" = "New"  
+  Case "Y" = "Confirmed"

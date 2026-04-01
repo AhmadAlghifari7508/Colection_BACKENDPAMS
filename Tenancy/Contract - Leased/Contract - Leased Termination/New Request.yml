@@ -1,0 +1,53 @@
+info:
+  name: New Request
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: "{{base_Url}}/api/ContractTermination"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"applicationNo\": \"PPJB/WTC/12/12/0007\",\r
+
+      \    \"terminatedDate\": \"2026-02-09\",\r
+
+      \    \"reasonCd\": \"RS02\",\r
+
+      \    \"reasonDescs\": \"BECOMING CONTRACT (LOI)\",\r
+
+      \    \"remarks\": \"\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACkyQhU=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  V = Vachar
+
+  R = Required
+
+  DT = DateTime
+
+  D = Decimal
+
+  NN = Not Null
+
+  TerminateDate = DT, R
+
+  ReasonCd = V(5), R
+
+  ReasonDescs = V(150), R
+
+  Remarks = NN

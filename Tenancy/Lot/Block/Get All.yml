@@ -1,0 +1,27 @@
+info:
+  name: Get All
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_url}}/api/Block?page&pageSize&search"
+  params:
+    - name: page
+      value: ""
+      type: query
+    - name: pageSize
+      value: ""
+      type: query
+    - name: search
+      value: ""
+      type: query
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

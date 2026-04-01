@@ -1,0 +1,31 @@
+info:
+  name: Get By ApplicationNo
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{base_Url}}/api/ContractDetailBillingInquiry/{{*applicationNo}}"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Status = Case "Y"  
+  Return "Billed Posted"  
+  Case "T"  
+  Return "Billed Unposted"  
+  Case "N"  
+  Return "New / Pending"  
+  Case "X"  
+  Return "Cancel"  
+  Case "P"  
+  Return "Posted"  
+  Case Else  
+  Return status

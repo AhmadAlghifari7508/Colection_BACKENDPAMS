@@ -1,0 +1,38 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 11
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/FinancierCompany"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"contactID\": \"AP-001/12-2025\",\r
+
+      \    \"referenceNo\": \"12345\",\r
+
+      \    \"startDate\": null,\r
+
+      \    \"status\": \"N\",\r
+
+      \    \"reasonCd\": \"RS01\",\r
+
+      \    \"reasonDescs\": \"RESCHEDULING\",\r
+
+      \    \"remarks\": \"\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3YqM=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

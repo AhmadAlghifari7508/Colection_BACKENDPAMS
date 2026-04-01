@@ -1,0 +1,28 @@
+info:
+  name: New Request_1
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/Measurement"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"measurementCd\": \"TESS\",\r
+
+      \    \"descs\": \"Test123\",\r
+
+      \    \"lastUpdateStamp\": \"AAAAACk3IZU=\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

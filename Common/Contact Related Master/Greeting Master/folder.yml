@@ -1,0 +1,7 @@
+info:
+  name: Greeting Master
+  type: folder
+  seq: 3
+
+request:
+  auth: inherit

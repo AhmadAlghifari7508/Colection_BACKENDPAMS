@@ -1,0 +1,32 @@
+info:
+  name: New Request
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{base_url}}/api/SIR3Approved"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"sirNo\": \"00016\",\r
+
+      \    \"sirStatus\": \"C\",\r
+
+      \    \"reasonCd\": null,\r
+
+      \    \"reasonDescs\": \"\",\r
+
+      \    \"remarks\": \"TEST SIR3\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
