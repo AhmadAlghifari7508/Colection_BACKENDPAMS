@@ -1,0 +1,38 @@
+info:
+  name: lookup-Address
+  type: http
+  seq: 8
+
+http:
+  method: GET
+  url: "{{base_Url}}/api/GetLookup/CMContactAndAddress?page=1&pageSize=20&search=&ContactId={{ContactId}}&ApplicationNo={{ApplicationNo}}"
+  params:
+    - name: page
+      value: "1"
+      type: query
+    - name: pageSize
+      value: "20"
+      type: query
+    - name: search
+      value: ""
+      type: query
+    - name: ContactId
+      value: "{{ContactId}}"
+      type: query
+    - name: ApplicationNo
+      value: "{{ApplicationNo}}"
+      type: query
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+runtime:
+  variables:
+    - name: ContactId
+      value: CIATMBNI
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

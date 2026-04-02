@@ -1,11 +1,14 @@
 info:
-  name: Get By ApplicationNo
+  name: Get All
   type: http
   seq: 1
 
 http:
   method: GET
-  url: "{{base_Url}}/api/ContractAddendumCharges/{{sequenceNo}}/{{*applicationNo}}?page=1&pageSize=5&search"
+  url: "{{base_Url}}/api/ContractAddendumLot/{{AddendumSequenceNo}}/{{ApplicationNo}}?page=1&pageSize=5&search="
+  headers:
+    - name: Content-Type
+      value: application/json
   params:
     - name: page
       value: "1"
@@ -19,6 +22,13 @@ http:
   auth:
     type: bearer
     token: "{{token}}"
+
+runtime:
+  variables:
+    - name: AddendumSequenceNo
+      value: "3"
+    - name: SequenceNo
+      value: "3"
 
 settings:
   encodeUrl: true

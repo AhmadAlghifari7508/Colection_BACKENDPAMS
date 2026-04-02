@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{base_Url}}/api/ContractExhibition/detail/{{sequenceNo}}/{{*applicationNo}}"
+  url: "{{base_Url}}/api/ContractExhibition/detail/{{sequenceNo}}/{{ApplicationNo}}"
   auth:
     type: bearer
     token: "{{token}}"

@@ -4,3 +4,9 @@ variables:
     value: https://localhost:7046
   - name: token
     value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJEYW51aCIsInVzZXJOYW1lIjoiZGFudWgiLCJ1c2VyTGV2ZWwiOiJNIiwic3ViUG9ydGZvbGlvQ2QiOiIwMDEiLCJuYmYiOjE3NzUwMjQyMjEsImV4cCI6MTc3NTYyOTAyMSwiaXNzIjoiQVBJIiwiYXVkIjoiUGFtc0NsaWVudCJ9.W2_KREGILBIfC_YXcrdDcjPNMw9SfqzjcDvY-n6GW7s
+  - name: ApplicationNo
+    value: PSMR/WTC/26/03/003
+  - name: base_Url
+    value: https://localhost:7046
+  - name: LotNo
+    value: 03F0002-M

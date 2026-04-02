@@ -1,0 +1,22 @@
+info:
+  name: Get ContractAddendum Default
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{base_Url}}/api/ContractAddendumLot/defaults/{{SequenceNo}}/{{ApplicationNo}}"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+runtime:
+  variables:
+    - name: SequenceNo
+      value: "3"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

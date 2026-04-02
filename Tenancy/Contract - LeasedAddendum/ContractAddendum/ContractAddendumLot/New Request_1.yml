@@ -1,48 +1,32 @@
 info:
   name: New Request_1
   type: http
-  seq: 10
+  seq: 9
 
 http:
   method: PUT
   url: "{{base_Url}}/api/ContractAddendumLot"
   body:
     type: json
-    data: "{\r
-
-      \  \"applicationNo\": \"PSLOE/WTC/26/01/003\",\r
-
-      \  \"addendumSequenceNo\": 2,\r
-
-      \  \"lotNo\": \"03F0070-M\",\r
-
-      \  \"grossArea\": 15.72000,\r
-
-      \  \"semiGrossArea\": 15.72000,\r
-
-      \  \"netArea\": 15.72000,\r
-
-      \  \"rentalCurrencyCd\": \"IDR\",\r
-
-      \  \"rentalRate\": 1.00000,\r
-
-      \  \"rentalAmt\": 15.72000,\r
-
-      \  \"serviceCurrencyCd\": null,\r
-
-      \  \"serviceRate\": 0,\r
-
-      \  \"serviceAmt\": 0,\r
-
-      \  \"sinkingCurrencyCd\": null,\r
-
-      \  \"sinkingRate\": 0,\r
-
-      \  \"sinkingAmt\": 0,\r
-
-      \  \"remarks\": \"Test\"\r
-
-      }\r\n"
+    data: |
+      {
+        "applicationNo": "PSMR/WTC/26/03/003",
+        "addendumSequenceNo": 3,
+        "lotNo": "03F0002-M",
+        "grossArea": 75.00,
+        "semiGrossArea": 75.00,
+        "netArea": 75.00,
+        "rentalCurrencyCd": "IDR",
+        "rentalRate": 1.00,
+        "rentalAmt": 75,
+        "serviceCurrencyCd": "IDR",
+        "serviceRate": 1.00,
+        "serviceAmt": 75,
+        "sinkingCurrencyCd": "IDR",
+        "sinkingRate": 1.00,
+        "sinkingAmt": 75,
+        "remarks": "Test"
+      }
   auth:
     type: bearer
     token: "{{token}}"

@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{base_Url}}/api/ContractProfitSharing/{{*ApplicationNo}}?page=1&pageSize=5&search"
+  url: "{{base_Url}}/api/ContractProfitSharing/{{ApplicationNo}}?page=1&pageSize=5&search"
   params:
     - name: page
       value: "1"

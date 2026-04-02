@@ -1,0 +1,47 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    fungsi dari endpoint GetContractStatus
+
+    if Status = A
+
+    Button Add,Edit, dan Delete = False (Disabled)
+
+    if Status = N
+
+    Button Add,Edit, dan Delete = true (Enabled)
+
+    ...
+
+    fungsi dari endpoint ValidateTrxType
+
+    Untuk mengecek apakah TrxType yang di pilih user valid atau tidak,
+
+    if TrxType nya valid maka return = " ", dan selanjutnya jalankan endpoint GetTrxTypeData untuk mengisi default value Descs dan CurrencyCd.
+
+    if TrxType nya invalid maka return = Invalid Transaction Type, dan tidak lanjut menjalankan endpoint GetTrxTypeData.
+
+    ...  
+    fungsi dari endpoint GetTrxTypeData untuk return Value TrxTypeDescs dan CurrencyCd, untuk mengisi Descs dan CurrencyCd.
+
+    ...
+
+    fungsi dari endpoint GetDiscountAmount untuk mengisi value DiscountAmt ketika DiscountCd nya <> " ".
+
+    param TrxAmt di endpoint ini = BillingAmt.
+
+    ...
+
+    endpoint GetContractDefault
+
+    data contractDefaults fungsi nya untuk mengisi default value CreditTerms, StartDate, EndDate, AddressCd, (AddressContactID dari value ContactId) di form Add atau edit. dan untuk mengisi param ContactID di endpoint GetLookup Address.
+
+    data chargesBillingDefaults fungsi nya untuk mengisi value Total Area, CurrencyCd, CurrencyDescs, BillingRate, dan BillingAmt, value nya sesuai dari ChargeType yang dipilih.
+  type: text/markdown

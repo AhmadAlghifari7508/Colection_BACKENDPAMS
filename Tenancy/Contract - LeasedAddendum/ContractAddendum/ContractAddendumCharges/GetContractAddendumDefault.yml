@@ -1,14 +1,23 @@
 info:
   name: GetContractAddendumDefault
   type: http
-  seq: 10
+  seq: 9
 
 http:
   method: GET
-  url: "{{base_Url}}/api/DataAccessContractAddendum/GetContractAddendumDefault/{{sequenceNo}}/{{*applicationNo}}"
+  url: "{{base_Url}}/api/ContractAddendumCharges/defaults/{{sequenceNo}}/{{ApplicationNo}}?LotNo={{LotNo}}"
+  params:
+    - name: LotNo
+      value: "{{LotNo}}"
+      type: query
   auth:
     type: bearer
     token: "{{token}}"
+
+runtime:
+  variables:
+    - name: sequenceNo
+      value: "3"
 
 settings:
   encodeUrl: true

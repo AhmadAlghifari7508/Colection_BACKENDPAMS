@@ -5,10 +5,15 @@ info:
 
 http:
   method: GET
-  url: "{{base_Url}}/api/ContractProfitSharing/detail/{{sequenceNo}}/{{*applicationNo}}"
+  url: "{{base_Url}}/api/ContractProfitSharing/detail/{{SequenceNo}}/{{ApplicationNo}}"
   auth:
     type: bearer
     token: "{{token}}"
+
+runtime:
+  variables:
+    - name: SequenceNo
+      value: "1"
 
 settings:
   encodeUrl: true

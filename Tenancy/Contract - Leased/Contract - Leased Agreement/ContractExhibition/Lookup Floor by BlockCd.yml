@@ -1,7 +1,7 @@
 info:
   name: Lookup Floor by BlockCd
   type: http
-  seq: 5
+  seq: 4
 
 http:
   method: GET

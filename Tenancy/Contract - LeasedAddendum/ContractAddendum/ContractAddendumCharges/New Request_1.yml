@@ -1,86 +1,52 @@
 info:
   name: New Request_1
   type: http
-  seq: 15
+  seq: 14
 
 http:
   method: PUT
   url: "{{base_Url}}/api/ContractAddendumCharges"
   body:
     type: json
-    data: "{\r
-
-      \  \"applicationNo\": \"PSLOE/WTC/26/01/003\",\r
-
-      \  \"sequenceNo\": 2,\r
-
-      \  \"chargesSequenceNo\": 306,\r
-
-      \  \"lotNo\": \"03F0001-M\",\r
-
-      \  \"defaultChargeType\": \"R\",\r
-
-      \  \"trxType\": \"BFD\",\r
-
-      \  \"descs\": \"BOOKING FEE Lot No. 03F0001-M\",\r
-
-      \  \"currencyCd\": \"IDR\",\r
-
-      \  \"creditTermsCd\": \"00\",\r
-
-      \  \"chargeBasis\": \"A\",\r
-
-      \  \"billingCycle\": \"M\",\r
-
-      \  \"billingPeriodDescs\": \"Y\",\r
-
-      \  \"billingNumberingDescs\": \"Y\",\r
-
-      \  \"billingMethod\": \"F\",\r
-
-      \  \"billingInterval\": 1,\r
-
-      \  \"billingDay\": 16,\r
-
-      \  \"billingPeriodMod\": 0,\r
-
-      \  \"billingFixedDay\": 0,\r
-
-      \  \"billingFixedPeriodAhead\": 0,\r
-
-      \  \"totalArea\": 72.89000,\r
-
-      \  \"billingRate\": 1,\r
-
-      \  \"billingPercent\": 0,\r
-
-      \  \"billingFrequency\": 0,\r
-
-      \  \"billingAmt\": 72.89000,\r
-
-      \  \"termsPayment\": \"R\",\r
-
-      \  \"discountCd\": null,\r
-
-      \  \"discountAmt\": 0.00,\r
-
-      \  \"startDate\": \"2026-01-26\",\r
-
-      \  \"endDate\": \"2026-01-26\",\r
-
-      \  \"addressCd\": \"01\",\r
-
-      \  \"focStart\": null,\r
-
-      \  \"focEnd\": null,\r
-
-      \  \"focAmt\": 0,\r
-
-      \  \"remarks\": \"Standard rental charge123\",\r
-
-      \  \"lastUpdateStamp\": \"AAAAACk2KTw=\"\r
-
-      }"
+    data: |-
+      {
+        "chargesSequenceNo": 331,
+        "applicationNo": "PSMR/WTC/26/03/003",
+        "sequenceNo": 3,
+        "lotNo": "03F0002-M",
+        "defaultChargeType": "R",
+        "trxType": "BFD",
+        "descs": "BOOKING FEE Lot No. 03F0002-M",
+        "currencyCd": "IDR",
+        "creditTermsCd": "00",
+        "chargeBasis": "A",
+        "billingCycle": "M",
+        "billingPeriodDescs": "Y",
+        "billingNumberingDescs": "Y",
+        "billingMethod": "C",
+        "billingInterval": 1,
+        "billingDay": 1,
+        "billingPeriodMod": 0,
+        "billingFixedDay": 0,
+        "billingFixedPeriodAhead": 0,
+        "totalArea": 75.00,
+        "billingRate": 10.00,
+        "billingPercent": 0,
+        "billingFrequency": 0,
+        "billingAmt": 750,
+        "termsPayment": "R",
+        "discountCd": null,
+        "discountAmt": 0.00,
+        "startDate": "2026-01-26",
+        "endDate": "2026-01-26",
+        "addressCd": "01",
+        "addressContactID": "CIATMBNI",
+        "focStart": null,
+        "focEnd": null,
+        "focAmt": 0,
+        "remarks": "Test",
+        "lastUpdateStamp": "AAAAACk3ZIo="
+      }
   auth:
     type: bearer
     token: "{{token}}"

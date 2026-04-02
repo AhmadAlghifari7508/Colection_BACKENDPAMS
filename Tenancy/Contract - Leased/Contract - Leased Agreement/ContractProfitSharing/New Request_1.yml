@@ -1,42 +1,29 @@
 info:
   name: New Request_1
   type: http
-  seq: 8
+  seq: 7
 
 http:
   method: PUT
   url: "{{base_Url}}/api/ContractProfitSharing"
   body:
     type: json
-    data: "{\r
-
-      \    \"applicationNo\": \"PSLOE/WTC/26/01/003\",\r
-
-      \    \"sequenceNo\": 2,\r
-
-      \    \"referenceNo\": \"Test123\",\r
-
-      \    \"trxType\": \"BB\",\r
-
-      \    \"currencyCd\": \"IDR\",\r
-
-      \    \"taxCd\": \"0000\",\r
-
-      \    \"fromAmt\": 8.00,\r
-
-      \    \"toAmt\": 9.00,\r
-
-      \    \"chargeType\": \"F\",\r
-
-      \    \"chargeValue\": 10.00,\r
-
-      \    \"minimumAmt\": 8.00,\r
-
-      \    \"remarks\": \"Test123\",\r
-
-      \    \"lastUpdateStamp\": \"AAAAACk18Kk=\"\r
-
-      }"
+    data: |-
+      {
+          "applicationNo": "PSMR/WTC/26/03/006",
+          "sequenceNo": 1,
+          "referenceNo": "Test123",
+          "trxType": "BB",
+          "currencyCd": "IDR",
+          "taxCd": "0000",
+          "fromAmt": 10.00,
+          "toAmt": 100.00,
+          "chargeType": "F",
+          "chargeValue": 10.00,
+          "minimumAmt": 8.00,
+          "remarks": "",
+          "lastUpdateStamp": "AAAAACk3ZHI="
+      }
   auth:
     type: bearer
     token: "{{token}}"

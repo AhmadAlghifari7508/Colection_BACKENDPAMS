@@ -5,10 +5,21 @@ info:
 
 http:
   method: GET
-  url: "{{base_Url}}/api/ContractAddendumCharges/detail/{{chargesSequenceNo}}/{{sequenceNo}}/{{*applicationNo}}"
+  url: "{{base_Url}}/api/ContractAddendumCharges/detail/{{ChargesSequenceNo}}/{{SequenceNo}}/{{ApplicationNo}}"
   auth:
     type: bearer
     token: "{{token}}"
+
+runtime:
+  variables:
+    - name: chargesSequenceNo
+      value: "331"
+    - name: sequenceNo
+      value: "3"
+    - name: ChargesSequenceNo
+      value: "331"
+    - name: SequenceNo
+      value: "3"
 
 settings:
   encodeUrl: true

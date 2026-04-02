@@ -1,0 +1,28 @@
+info:
+  name: Note
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    SequenceNo = D, R
+    ReferenceNo = V(20), NN
+
+    TrxType = V(8), R
+
+    CurrencyCd = V(4), R
+    TaxCd = V(4), R
+
+    FromAmt = D, R
+    ToAmt = D, R
+
+    ChargeType = V(1), NN
+    ChargeValue = D, R
+
+    MinimumAmt = D, NN
+
+    Remarks = T, NN
+  type: text/markdown
